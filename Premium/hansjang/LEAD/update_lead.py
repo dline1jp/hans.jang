@@ -8,6 +8,7 @@
   4. 경기순환사이클 하락 및 주가 바닥 가능시기(BUY_PERIODS)에만 매수 타점을 적용한다.
   5. 선행지수 전월비 하락폭을 2달 이상 줄인 뒤 그 전후 시기, QQQ 일봉 RSI(14) 30 이탈 3회 뒤 35 이하(30 위) 저점에서 +2 반등하면 분할 매수한다.
   6. 하락폭을 2달 이상 줄인 구간(사이클)마다 첫 타점 하나만 남긴다.
+  7. 예외조항: 연준의 증시 상승 지원 약속·금리인하 선언 같은 유동성 장세 이벤트(예: 2018-12-24)가 나오면 즉시 매수한다.
 
 데이터
   - G20 CLI 월별: OECD SDMX(2000-01~) + Supabase(hangjang-table) 최신값을 덮어쓴다.
@@ -68,6 +69,13 @@ BUY_PERIODS = [
     (2029, 2031),
     (2033, 2035),
 ]
+
+# 유동성 장세 이벤트 예외 타점(규칙 7): 연준의 증시 상승 지원 약속·금리인하 선언 같은 유동성 장세
+# 이벤트가 나온 날은 RSI +REBOUND 반등을 기다리지 않고 그 날 즉시 매수한다.
+# {기준 월(YYYY-MM): {"date": 즉시 매수일(YYYY-MM-DD), "note": 사유}}
+LIQUIDITY_EVENTS = {
+    "2018-12": {"date": "2018-12-24", "note": "연준 증시 상승 지원 약속·금리인하 시사(유동성 장세)"},
+}
 
 
 def get(url, headers=None, timeout=60):
@@ -542,6 +550,21 @@ def main():
             seen.add(key)
         buy_days.append(buy)
 
+    # 유동성 장세 이벤트 예외(규칙 7): 해당 달 타점을 이벤트 발생일(즉시 매수일)로 바꾼다.
+    daily_index = {bar[0]: index for index, bar in enumerate(daily)}
+    for buy in buy_days:
+        event = LIQUIDITY_EVENTS.get(buy["period"])
+        if not event:
+            continue
+        index = daily_index.get(event["date"])
+        if index is None or daily_rsi[index] is None:
+            continue
+        buy["date"] = event["date"]
+        buy["rsi"] = round(daily_rsi[index], 2)
+        buy["price"] = daily[index][4]
+        buy["event"] = event["note"]
+    buy_days.sort(key=lambda item: item["date"])
+
     # 차트용 30 이탈(strict) / 35 이하·30 위 저점 목록
     dip_pool = [{"start": dip["start"], "end": dip["end"], "low": dip["low"], "strict": 1} for dip in dips30]
     dip_pool += [{"start": dip["start"], "end": dip["end"], "low": dip["low"], "strict": 0}
@@ -605,7 +628,8 @@ def main():
         key = "%d-%d" % (start_year, end_year)
         marks = [buy for buy in buy_days if buy["window"] == key]
         print("  %-9s %s" % (key, ", ".join(
-            "%s (RSI %.2f, %d회 이탈)" % (buy["date"], buy["rsi"], buy["dips"]) for buy in marks) or "타점 없음"))
+            "%s (RSI %.2f, %d회 이탈%s)" % (buy["date"], buy["rsi"], buy["dips"],
+                                            ", 유동성 이벤트" if buy.get("event") else "") for buy in marks) or "타점 없음"))
 
 
 if __name__ == "__main__":
