@@ -8,11 +8,13 @@
   4. Case A(천장->1쌍바닥 4개월 초과 ~ 18개월 미만): 2쌍이 1쌍보다 낮음 -> 2쌍이 1쌍을 뚫은 뒤부터 카운트 -> 4단계 매수.
      Case B(4개월 이하 또는 18개월 이상): 1쌍이 더 낮음 -> 2쌍 시작(전고점)부터 카운트 -> 3단계 매수.
   5. 계단식 하락법: 일봉 하락률을 절대치 크기순으로 카운트(1단계=최대 하락, 2단계=2번째 ...).
+  6. CLI 2달 축소 시그널은 필수다. 사례 구간에 시그널이 없으면 계단식 단계가 차도 매수 타점을 인정하지 않는다.
 
 v1 가정(검증 필요)
   - 천장/바닥: QQQ 일봉 종가 지그재그(반전 ZIGZAG_PCT).
   - 쌍바닥: 케이스 구간의 마지막 두 스윙 저점.
-  - CLI: G20 전월비를 소수점 한자리(Rule 7)로 반올림해 2달 연속 축소를 판정.
+  - CLI: G20 전월비를 소수점 두자리(Rule 7)로 반올림해 2달 연속 축소를 판정.
+  - CLI 2달 축소 시그널은 필수: 사례 구간에 시그널이 없으면 매수 타점을 인정하지 않는다.
 
 데이터: G20 CLI(LEAD와 동일) + QQQ 일봉(Yahoo).
     python Premium/hansjang/TURN/update_turn.py
@@ -29,7 +31,7 @@ import update_lead as lead  # noqa: E402
 DATA = HERE / "turn-data.js"
 TICKER = "QQQ"
 ZIGZAG_PCT = 0.08       # 스윙(천장/바닥) 판정 반전폭
-CLI_DECIMALS = 1        # Rule 7: CLI 는 소수점 한자리
+CLI_DECIMALS = 2        # Rule 7: CLI 는 소수점 두자리
 MAX_STEP = 6            # 계단식 단계 표시 상한
 
 # 사례(폭락) 구간. anchor 는 문서에 나온 확정 천장/쌍바닥 날짜, ref 는 엑셀 Sheet1 참고값(검증용).
@@ -199,8 +201,10 @@ def build_case(bars, pivots, cli_state, case):
 
     steps = staircase(bars, start_idx, second)     # 2쌍바닥까지 카운트
     target = 3                                     # 문서 기준: 3번째 큰 하락폭에서 매수
-    buy = next((s for s in steps if s["step"] >= target), None)
     signals = sorted(p for p, n in cli_state.items() if n >= 2 and case["from"][:7] <= p <= case["to"][:7])
+    # CLI 2달 축소 시그널은 필수(규칙 6): 사례 구간에 시그널이 없으면 계단식 단계가 차도 매수하지 않는다.
+    cli_ok = bool(signals)
+    buy = next((s for s in steps if s["step"] >= target), None) if cli_ok else None
 
     return {
         "key": case["key"],
@@ -217,6 +221,7 @@ def build_case(bars, pivots, cli_state, case):
         "target": target, "buy": buy,
         "steps": steps,
         "signals": signals,
+        "cliOk": cli_ok,
         "pivotLows": [{"date": bars[i][0], "price": bars[i][4]} for i in lows],
         "ref": case.get("ref", {}),
     }
@@ -246,10 +251,10 @@ def main():
     for c in cases:
         buy = c["buy"]
         buy_text = ("%d단계 %s (%.2f%%)" % (buy["step"], buy["date"], buy["pct"])) if buy else "미도달"
-        print("  %-16s 천장 %s | 1쌍 %s %.2f | 2쌍 %s %.2f | Case %s | 낮은쪽 %s | 신호 %s | 매수 %s"
+        print("  %-16s 천장 %s | 1쌍 %s %.2f | 2쌍 %s %.2f | Case %s | 낮은쪽 %s | 신호 %s%s | 매수 %s"
               % (c["key"], c["peak"]["date"], c["first"]["date"], c["first"]["price"],
                  c["second"]["date"], c["second"]["price"], c["caseKind"], c["lower"],
-                 ",".join(c["signals"]) or "-", buy_text))
+                 ",".join(c["signals"]) or "-", "" if c["cliOk"] else " (CLI 없음)", buy_text))
         print("      카운트 시작 %s (%s)" % (c["startDate"], c["startNote"]))
 
 
