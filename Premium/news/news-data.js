@@ -1,7 +1,7 @@
 /* Premium/news/update_news.py 가 매시간 다시 만듭니다. 직접 고치지 마세요. */
 window.HANS_NEWS = {
- "updated": "2026-11-29T18:59+09:00",
- "updatedLabel": "2026-11-29 18:59",
+ "updated": "2026-11-29T18:58+09:00",
+ "updatedLabel": "2026-11-29 18:58",
  "groups": [
   {
    "id": "einfomax",
@@ -125,6 +125,12 @@ window.HANS_NEWS = {
      "name": "오늘 주요 뉴스",
      "items": [
       {
+       "title": "[2027 전망] ② ’돈 버는 AI’ 시험대…금융 경계령·美 301조 압박에 선 K-반도체",
+       "url": "https://kr.investing.com/news/stock-market-news/article-2192321",
+       "time": "09:46",
+       "meta": "인베스팅닷컴"
+      },
+      {
        "title": "파키스탄, 역내 안보 우려 고조에 사우디아라비아에 병력 파견",
        "url": "https://kr.investing.com/news/economy-news/article-2192318",
        "time": "09:24",
@@ -158,12 +164,6 @@ window.HANS_NEWS = {
        "title": "[2027 전망] ① 메모리 시장 갈림길…고점론 경계 속 삼전닉스 ’D램 독주’ 지속",
        "url": "https://kr.investing.com/news/stock-market-news/article-2192304",
        "time": "05:11",
-       "meta": "인베스팅닷컴"
-      },
-      {
-       "title": "시간이 얼마 남지 않았다: InvestingPro 60% 할인, 사이버 먼데이가 마지막 기회",
-       "url": "https://kr.investing.com/news/stock-market-news/article-2192301",
-       "time": "04:56",
        "meta": "인베스팅닷컴"
       }
      ]
@@ -245,8 +245,8 @@ window.HANS_NEWS = {
        "meta": "한국경제"
       },
       {
-       "title": "'월가의 암살자' 파미 콰디르 \"한국 중소형주는 저평가\"",
-       "url": "https://www.hankyung.com/article/2026112972621",
+       "title": "반도체 호황에 더 번 돈 576조…기업 57%·정부 31%·가계 7% 돌아가",
+       "url": "https://www.hankyung.com/article/2026112972661",
        "time": "18:15",
        "meta": "한국경제"
       },
@@ -275,15 +275,15 @@ window.HANS_NEWS = {
        "meta": "한국경제"
       },
       {
-       "title": "한동훈 \"제명 무효소송, 국힘 복귀할 것\"",
-       "url": "https://www.hankyung.com/article/2026112972771",
-       "time": "18:14",
+       "title": "'월가의 암살자' 파미 콰디르 \"한국 중소형주는 저평가\"",
+       "url": "https://www.hankyung.com/article/2026112972621",
+       "time": "18:15",
        "meta": "한국경제"
       },
       {
-       "title": "李 대통령 \"핵심지 부동산 놀랄정도로 하락…전월세 장기적 안정\"",
-       "url": "https://www.hankyung.com/article/2026112971197",
-       "time": "16:41",
+       "title": "한동훈 \"제명 무효소송, 국힘 복귀할 것\"",
+       "url": "https://www.hankyung.com/article/2026112972771",
+       "time": "18:14",
        "meta": "한국경제"
       }
      ]
@@ -355,28 +355,31 @@ window.HANS_NEWS = {
    "url": "https://finance.yahoo.com/",
    "blocks": [
     {
-     "name": "뉴스 (제목 한글 번역)",
+     "name": "뉴스 (본문 한글 번역)",
      "items": [
       {
        "title": "도널드 트럼프 대통령은 최근 \"인플레이션은 해결됐다\"고 선언했지만 경제학자들과 여러 경제 데이터 포인트는 이에 크게 동의하지 않습니다.",
        "url": "https://www.fool.com/investing/2026/11/29/donald-trump-recently-proclaimed-inflation-is-solved-economists-several-economic-data-points-strongly-disagree/?.tsrc=rss",
        "time": "18:26",
        "meta": "야후파이낸스",
-       "original": "President Donald Trump Recently Proclaimed That \"Inflation Is Solved\" -- but Economists and Several Economic Data Points Strongly Disagree"
+       "original": "President Donald Trump Recently Proclaimed That \"Inflation Is Solved\" -- but Economists and Several Economic Data Points Strongly Disagree",
+       "body": true
       },
       {
        "title": "주식 시장 조정: 역사에 따르면 이 단 하나의 결정을 내리는 투자자가 승리할 것입니다.",
        "url": "https://www.fool.com/investing/2026/11/29/stock-market-correction-history-says-investors-who-make-this-1-decision-will-win/?.tsrc=rss",
        "time": "18:22",
        "meta": "야후파이낸스",
-       "original": "Stock Market Correction: History Says Investors Who Make This 1 Decision Will Win."
+       "original": "Stock Market Correction: History Says Investors Who Make This 1 Decision Will Win.",
+       "body": true
       },
       {
        "title": "주식 시장 랠리가 지속되지 않을 수 있다고 월스트리트 전략가에게 경고하고 S&P 500이 7,000을 다시 테스트하는 것을 보고 — '우리가 위기에서 벗어난 것 같지 않습니다'",
        "url": "https://stocktwits.com/news-articles/markets/equity/stock-market-rally-may-not-last-jay-woods-sp500-retest-7000/cNR5GCAR9n0?.tsrc=rss",
        "time": "17:18",
        "meta": "야후파이낸스",
-       "original": "Stock Market Rally May Not Last, Warns Wall Street Strategist, Sees S&P 500 Retesting 7,000 — ‘I Don’t Think We’re Out Of The Woods’"
+       "original": "Stock Market Rally May Not Last, Warns Wall Street Strategist, Sees S&P 500 Retesting 7,000 — ‘I Don’t Think We’re Out Of The Woods’",
+       "body": true
       },
       {
        "title": "Nvidia의 격동적인 주간은 시장에 더 큰 위험을 노출한다고 El-Erian은 경고합니다 — '놀라운 변동성'",
@@ -390,7 +393,8 @@ window.HANS_NEWS = {
        "url": "https://www.fool.com/investing/2026/11/28/warren-buffett-said-mr-market-is-there-to-serve-you-not-to-guide-you-it-s-the-best-rule-i-know-for-a-stock-market-correction/?.tsrc=rss",
        "time": "13:43",
        "meta": "야후파이낸스",
-       "original": "Warren Buffett Said \"Mr. Market Is There to Serve You, Not to Guide You.\" It's the Best Rule I Know for a Stock Market Correction."
+       "original": "Warren Buffett Said \"Mr. Market Is There to Serve You, Not to Guide You.\" It's the Best Rule I Know for a Stock Market Correction.",
+       "body": true
       },
       {
        "title": "Bank of America는 시장 하락 후 2027 S&P 500 목표를 재설정합니다.",
@@ -404,7 +408,8 @@ window.HANS_NEWS = {
        "url": "https://www.fool.com/investing/2026/11/28/the-s-and-p-500-index-recently-fell-to-its-lowest-level-since-the-2022-bear-market-here-s-what-history-says-about-whether-you-should-buy-stocks-right-now/?.tsrc=rss",
        "time": "11:26",
        "meta": "야후파이낸스",
-       "original": "The S&P 500 Index Recently Fell to Its Lowest Level Since the 2022 Bear Market. Here's What History Says About Whether You Should Buy Stocks Right Now."
+       "original": "The S&P 500 Index Recently Fell to Its Lowest Level Since the 2022 Bear Market. Here's What History Says About Whether You Should Buy Stocks Right Now.",
+       "body": true
       }
      ]
     }

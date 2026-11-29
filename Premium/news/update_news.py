@@ -11,12 +11,13 @@
 3. 인베스팅닷컴  https://kr.investing.com/rss/news.rss → 오늘 주요 뉴스 7개
 4. 머니투데이    https://www.mt.co.kr/stock            → 오늘 주요 뉴스 7개
 5. 네이버증권    https://stock.naver.com/news          → 많이 본 뉴스 4개 + 해외 뉴스 3개
-6. 야후파이낸스  https://feeds.finance.yahoo.com/rss/2.0/headline → 뉴스 7개 (제목 한글 번역)
+6. 야후파이낸스  https://feeds.finance.yahoo.com/rss/2.0/headline → 뉴스 7개 (제목·본문 한글 번역)
 7. 한국경제      https://www.hankyung.com/             → 헤드라인(주요뉴스) 9개
 
 출력
-- news-data.json : 페이지가 fetch 로 다시 읽는 데이터 (매시간 새로고침)
-- news-data.js   : 위와 같은 내용을 window.HANS_NEWS 로 감싼 파일 (첫 렌더링용)
+- news-data.json     : 페이지가 fetch 로 다시 읽는 데이터 (매시간 새로고침)
+- news-data.js       : 위와 같은 내용을 window.HANS_NEWS 로 감싼 파일 (첫 렌더링용)
+- news-articles.json : 야후파이낸스 기사 본문 번역 (article.html 이 읽어 갑니다)
 
 한 곳이라도 수집에 실패하면 직전 파일의 해당 묶음을 그대로 유지합니다.
 """
@@ -30,6 +31,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from urllib.parse import urlparse
 
 import requests
 
@@ -37,6 +39,7 @@ HERE = Path(__file__).resolve().parent
 DATA_JSON = HERE / "news-data.json"
 DATA_JS = HERE / "news-data.js"
 CACHE_JSON = HERE / "translation-cache.json"
+ARTICLES_JSON = HERE / "news-articles.json"
 
 KST = timezone(timedelta(hours=9))
 NOW = datetime.now(KST)
@@ -367,7 +370,7 @@ def fetch_yahoo():
             items.append(make_item(row["title"], row["link"], parse_dt(row["date"]), "야후파이낸스"))
     items = dedupe(items)
     log("  야후파이낸스: 후보 %d건" % len(items))
-    return [{"name": "뉴스 (제목 한글 번역)", "items": pick(items, 7)}]
+    return [{"name": "뉴스 (본문 한글 번역)", "items": pick(items, 7)}]
 
 
 # ------------------------------------------------------------------- 한국경제
@@ -521,6 +524,229 @@ def translate_groups(groups, cache):
                 item["original"] = original
 
 
+# --------------------------------------------------------------- 기사 본문 번역
+# 야후파이낸스 링크는 매체가 제각각(fool.com, yahoo 자체 기사 등)이라
+# <article> 안의 <p> 를 우선 쓰고, 없으면 caas-body, 그래도 없으면 페이지 전체를 씁니다.
+ARTICLE_KEEP = 40        # 저장해 둘 기사 수(최근 순)
+ARTICLE_NEW_LIMIT = 7    # 한 번 실행에서 새로 번역할 기사 수
+ARTICLE_PARA_LIMIT = 30  # 기사당 문단 상한
+ARTICLE_PARA_CHARS = 900  # 문단 길이 상한
+ARTICLE_CHUNK = 1000     # 한 요청에 묶어 보낼 글자 수
+ARTICLE_BLOCK = re.compile(r'<div class="caas-body">(.*?)</div>\s*</div>', re.S)
+ARTICLE_TAG = re.compile(r"<article\b.*?</article>", re.S)
+PARA_TAG = re.compile(r"<p\b[^>]*>(.*?)</p>", re.S)
+MARKUP_TAG = re.compile(r"<[^>]+>")
+# 본문이 아닌 안내 문구/광고 줄
+ARTICLE_JUNK = re.compile(
+    r"^(share|share on|summarize|key points|image source|read more|advertisement|advertise|"
+    r"subscribe|sign up|sign in|log in|terms of|privacy|follow us|more from|related|"
+    r"download the|get the|listen to|they just revealed|stock advisor|the motley fool|fool\.com)",
+    re.I,
+)
+# 본문이 끝나는 지점(저작권·광고 안내). 여기서부터는 문단을 모으지 않습니다.
+ARTICLE_STOP = re.compile(
+    r"^(©|copyright|all rights reserved|disclosure|stocktwits, inc|the motley fool|fool\.com|"
+    r"this article was originally|image: |photo: )",
+    re.I,
+)
+# 문단 어디에 있든 빼야 하는 광고/구독 유도 문구
+ARTICLE_PROMO = re.compile(r"stock advisor|motley fool|fool\.com|disclosure policy|has a disclosure", re.I)
+# 봇 차단(403)으로 본문을 못 받는 매체를 위한 텍스트 리더 + 마크다운에서 건너뛸 줄
+JINA_READER = "https://r.jina.ai/%s"
+MARKDOWN_SKIP = re.compile(
+    r"^(#|!|\[|title:|url source:|published time:|markdown content:|warning:|image)", re.I
+)
+
+
+def article_key(url):
+    """추적용 쿼리(?tsrc=rss 등)를 떼어 캐시 키로 씁니다."""
+    return url.split("?")[0].split("#")[0]
+
+
+def html_paragraphs(markup):
+    """마크업에서 읽을 만한 문단만 골라냅니다."""
+    paragraphs = []
+    seen = set()
+    for raw in PARA_TAG.findall(markup):
+        text = html.unescape(MARKUP_TAG.sub(" ", raw))
+        text = re.sub(r"\s+", " ", text).strip()
+        if ARTICLE_STOP.match(text):
+            break
+        if len(text) < 80 or ARTICLE_JUNK.match(text) or ARTICLE_PROMO.search(text) or text in seen:
+            continue
+        seen.add(text)
+        paragraphs.append(text[:ARTICLE_PARA_CHARS])
+    return paragraphs
+
+
+def article_paragraphs(url):
+    """기사 페이지에서 본문 문단을 뽑습니다. 실패하면 빈 목록."""
+    try:
+        page = http_get(url, tries=2).text
+    except Exception as exc:  # noqa: BLE001 - 본문을 못 읽어도 링크는 살립니다.
+        log("    본문 조회 실패: %s" % exc)
+        return []
+    paragraphs = []
+    block = ARTICLE_BLOCK.search(page)
+    if block:
+        paragraphs = html_paragraphs(block.group(1))
+    if not paragraphs:
+        tag = ARTICLE_TAG.search(page)
+        if tag:
+            paragraphs = html_paragraphs(tag.group(0))
+    if not paragraphs:
+        paragraphs = html_paragraphs(page)
+    return paragraphs[:ARTICLE_PARA_LIMIT]
+
+
+def markdown_paragraphs(markdown):
+    """r.jina.ai 가 돌려준 마크다운에서 문단을 골라냅니다."""
+    paragraphs = []
+    seen = set()
+    for block in re.split(r"\n\s*\n", markdown):
+        lines = [line.strip() for line in block.splitlines() if line.strip()]
+        if not lines or MARKDOWN_SKIP.match(lines[0]):
+            continue
+        text = re.sub(r"\s+", " ", " ".join(lines)).strip()
+        if ARTICLE_STOP.match(text):
+            break
+        # 링크 목록·목차·표 같은 잡음은 걸러냅니다.
+        if "](" in text or text.count("http") > 1 or text.startswith(("*", "-", "|", ">")):
+            continue
+        if len(text) < 80 or ARTICLE_JUNK.match(text) or ARTICLE_PROMO.search(text) or text in seen:
+            continue
+        seen.add(text)
+        paragraphs.append(text[:ARTICLE_PARA_CHARS])
+    return paragraphs
+
+
+def article_body(url, title=""):
+    """본문 문단을 모읍니다. 봇 차단(403)으로 막힌 매체는 r.jina.ai 리더로 한 번 더 시도합니다."""
+    paragraphs = article_paragraphs(url)
+    if len(paragraphs) < 2:
+        try:
+            markdown = http_get(JINA_READER % url, timeout=45, tries=2).text
+        except Exception as exc:  # noqa: BLE001 - 대체 경로도 실패하면 원문 링크만 남깁니다.
+            log("    본문 대체 조회 실패: %s" % exc)
+        else:
+            paragraphs = markdown_paragraphs(markdown)[:ARTICLE_PARA_LIMIT] or paragraphs
+    # 본문 첫머리에 제목이 한 번 더 나오는 경우가 있어 걸러냅니다.
+    head = clean_text(title)[:40]
+    return [para for para in paragraphs if not head or clean_text(para)[:40] != head]
+
+
+def translate_chunk(paragraphs, cache):
+    """문단 여러 개를 한 번에 번역합니다. 문단 수가 안 맞으면 하나씩 다시 합니다."""
+    if not paragraphs:
+        return []
+    if len(paragraphs) == 1:
+        return [translate(paragraphs[0], cache)]
+    joined = "\n\n".join(paragraphs)
+    result = translate(joined, cache)
+    parts = [part.strip() for part in result.split("\n") if part.strip()]
+    if len(parts) == len(paragraphs) and result != joined:
+        return parts
+    return [translate(paragraph, cache) for paragraph in paragraphs]
+
+
+def translate_paragraphs(paragraphs, cache):
+    """요청 수를 줄이려고 1000자 안팎으로 묶어 번역합니다."""
+    translated = []
+    chunk = []
+    size = 0
+    for paragraph in paragraphs:
+        if size and size + len(paragraph) > ARTICLE_CHUNK:
+            translated.extend(translate_chunk(chunk, cache))
+            chunk = []
+            size = 0
+        chunk.append(paragraph)
+        size += len(paragraph) + 2
+    translated.extend(translate_chunk(chunk, cache))
+    # 같은 문단이 두 번 나오는 매체(요약 + 본문)가 있어 번역 결과에서 한 번 더 걸러냅니다.
+    unique = []
+    seen = set()
+    for paragraph in translated:
+        marker = clean_text(paragraph)
+        if marker and marker not in seen:
+            seen.add(marker)
+            unique.append(paragraph)
+    return unique
+
+
+def load_articles():
+    try:
+        data = json.loads(ARTICLES_JSON.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    rows = data.get("articles") if isinstance(data, dict) else None
+    if not isinstance(rows, dict):
+        return {}
+    return {key: value for key, value in rows.items() if isinstance(value, dict)}
+
+
+def save_articles(articles):
+    """바뀐 내용이 있을 때만 파일을 다시 씁니다(불필요한 커밋 방지)."""
+    rows = dict(list(articles.items())[-ARTICLE_KEEP:])
+    try:
+        previous = json.loads(ARTICLES_JSON.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous = {}
+    if isinstance(previous, dict) and previous.get("articles") == rows:
+        return False
+    payload = {
+        "updated": NOW.isoformat(timespec="minutes"),
+        "updatedLabel": NOW.strftime("%Y-%m-%d %H:%M"),
+        "articles": rows,
+    }
+    ARTICLES_JSON.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
+    return True
+
+
+def prepare_articles(groups, cache, articles):
+    """야후파이낸스 기사 본문을 번역해 모아 둡니다. 이미 있는 기사는 건너뜁니다.
+
+    문단 번역은 제목용 번역 캐시(translation-cache.json)를 부풀리지 않도록
+    매번 새 사전을 씁니다. 번역 결과는 news-articles.json 에 기사별로 남습니다.
+    """
+    fresh = 0
+    for group in groups:
+        if group.get("id") != "yahoo":
+            continue
+        for block in group["blocks"]:
+            for item in block["items"]:
+                url = item.get("url") or ""
+                key = article_key(url)
+                if not key:
+                    continue
+                entry = articles.get(key)
+                if entry and entry.get("paras"):
+                    entry["title"] = item["title"]
+                    entry["original"] = item.get("original") or entry.get("original") or item["title"]
+                    item["body"] = True
+                    continue
+                if fresh >= ARTICLE_NEW_LIMIT:
+                    continue
+                fresh += 1
+                paragraphs = article_body(url, item.get("original") or item["title"])
+                if not paragraphs:
+                    log("    본문 없음: %s" % item["title"][:28])
+                    continue
+                translated = translate_paragraphs(paragraphs, {})
+                if not translated:
+                    continue
+                articles[key] = {
+                    "title": item["title"],
+                    "original": item.get("original") or item["title"],
+                    "source": urlparse(url).netloc,
+                    "fetched": NOW.strftime("%Y-%m-%d %H:%M"),
+                    "paras": translated,
+                }
+                item["body"] = True
+                log("    본문 번역: %s (%d문단)" % (item["title"][:28], len(translated)))
+
+
 # -------------------------------------------------------------------- 실행
 SOURCES = [
     ("einfomax", "연합인포맥스", "https://news.einfomax.co.kr/news/articleList.html", fetch_einfomax),
@@ -566,6 +792,7 @@ def main():
         if isinstance(group, dict)
     }
     cache = load_cache()
+    articles = load_articles()
 
     groups = []
     for key, name, url, fetcher in SOURCES:
@@ -585,7 +812,10 @@ def main():
         groups.append({"id": key, "name": name, "url": url, "blocks": blocks})
 
     translate_groups(groups, cache)
+    prepare_articles(groups, cache, articles)
     save_cache(cache)
+    if save_articles(articles):
+        log("저장 완료: %s" % ARTICLES_JSON.name)
 
     total = sum(len(block["items"]) for group in groups for block in group["blocks"])
     log("  기사 합계: %d건" % total)

@@ -380,6 +380,11 @@ body.menu-open { overflow: hidden; }
       var row = make("li");
       var link = makeLink(item.title, item.url);
       if (item.original) { link.title = item.original; }
+      if (item.body) {
+        // 본문 한글 번역이 준비된 기사는 사이트 안 번역 페이지로 엽니다.
+        link.href = "Premium/news/article.html?u=" + encodeURIComponent(item.url);
+        link.title = (item.original || item.title) + " — 본문 한글 번역";
+      }
       row.appendChild(link);
       var time = make("span", "news-time");
       if (group.id === "naver" && item.meta) {
