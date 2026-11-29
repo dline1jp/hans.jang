@@ -235,6 +235,50 @@ body.menu-open { overflow: hidden; }
   #hotissue .heads li { font-size: 20px; }
 }
 </style>
+<style id="news-css">
+.news-board { max-width: 1400px; margin: 6px auto 34px; }
+.news-board h2 { margin: 0 0 6px; font-size: 34px; color: #1a6f8a; text-align: center; }
+.news-board .news-meta { margin: 0 0 18px; text-align: center; font-size: 17px; color: #8a8178; }
+.news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.news-card {
+  background: #fffdf8; border: 3px solid #c4b39a; border-radius: 14px;
+  padding: 14px 16px 8px; box-shadow: 0 6px 0 #e4d8c4; min-width: 0;
+}
+.news-card > h3 {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  margin: 0 0 8px; font-size: 22px; color: #008C95;
+}
+.news-card > h3 a { color: inherit; text-decoration: none; }
+.news-card > h3 a:hover { text-decoration: underline; }
+.news-card .news-go { font-size: 14px; font-weight: 700; color: #a5988a; white-space: nowrap; }
+.news-block + .news-block { margin-top: 10px; border-top: 1px dashed #e2d7c5; padding-top: 10px; }
+.news-block-name { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #b0641f; }
+.news-list { list-style: none; margin: 0; padding: 0; }
+.news-list li { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; border-bottom: 1px solid #f2ebdf; min-width: 0; }
+.news-list li:last-child { border-bottom: 0; }
+.news-list a {
+  flex: 1 1 auto; min-width: 0; color: #2c2824; text-decoration: none; font-size: 18px; line-height: 1.4;
+  word-break: keep-all; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.news-list a:hover { color: #008C95; text-decoration: underline; }
+.news-list .news-time { flex: 0 0 auto; color: #9a9187; font-size: 15px; white-space: nowrap; }
+.news-list .news-src { color: #b0641f; font-weight: 700; }
+.news-board .news-empty { margin: 0; padding: 8px 0; color: #8a8178; font-size: 17px; }
+.news-board .news-error { margin: 14px 0 0; text-align: center; color: #b3261e; font-size: 17px; }
+@media (max-width: 1100px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .news-board h2 { font-size: 22px; }
+  .news-board .news-meta { font-size: 14px; margin-bottom: 10px; }
+  .news-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .news-card { padding: 10px 12px 6px; border-width: 2px; box-shadow: 0 4px 0 #e4d8c4; }
+  .news-card > h3 { font-size: 18px; }
+  .news-card .news-go { font-size: 12px; }
+  .news-block-name { font-size: 13px; }
+  .news-list a { font-size: 16px; }
+  .news-list .news-time { font-size: 13px; }
+}
+</style>
 </head> <body>
 <div class="menu-bar">
   <button type="button" class="hamburger" id="hamburger" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="menu-panel">
@@ -289,6 +333,111 @@ body.menu-open { overflow: hidden; }
 </nav>
      
  <h1><img src="3.png" alt="한스장랩"></h1>
+<section class="news-board" aria-labelledby="news-title">
+  <h2 id="news-title">주요 뉴스</h2>
+  <p class="news-meta"><span id="news-stamp">불러오는 중</span> · 매시간 자동 갱신</p>
+  <div class="news-grid" id="news-grid"></div>
+  <p class="news-error" id="news-error" hidden>뉴스를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>
+</section>
+<script src="Premium/news/news-data.js"></script>
+<script>
+(function () {
+  var grid = document.getElementById("news-grid");
+  var stamp = document.getElementById("news-stamp");
+  var errorBox = document.getElementById("news-error");
+  if (!grid) { return; }
+
+  var DATA_URL = "Premium/news/news-data.json";
+  var shown = false;
+
+  function make(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) { node.className = className; }
+    if (text !== undefined && text !== null) { node.textContent = text; }
+    return node;
+  }
+
+  function makeLink(text, url) {
+    var link = make("a", null, text);
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    return link;
+  }
+
+  function renderBlock(group, block) {
+    var wrap = make("div", "news-block");
+    var items = block.items || [];
+    if (block.name) { wrap.appendChild(make("p", "news-block-name", block.name)); }
+    if (!items.length) {
+      wrap.appendChild(make("p", "news-empty", "표시할 기사가 없습니다."));
+      return wrap;
+    }
+    var list = make("ul", "news-list");
+    for (var i = 0; i < items.length; i += 1) {
+      var item = items[i];
+      if (!item || !item.title || !item.url) { continue; }
+      var row = make("li");
+      var link = makeLink(item.title, item.url);
+      if (item.original) { link.title = item.original; }
+      row.appendChild(link);
+      var time = make("span", "news-time");
+      if (group.id === "naver" && item.meta) {
+        time.appendChild(make("span", "news-src", item.meta));
+        time.appendChild(document.createTextNode(" "));
+      }
+      time.appendChild(document.createTextNode(item.time || ""));
+      row.appendChild(time);
+      list.appendChild(row);
+    }
+    wrap.appendChild(list);
+    return wrap;
+  }
+
+  function render(data) {
+    if (!data || !data.groups || !data.groups.length) { return; }
+    while (grid.firstChild) { grid.removeChild(grid.firstChild); }
+    for (var g = 0; g < data.groups.length; g += 1) {
+      var group = data.groups[g];
+      var card = make("article", "news-card");
+      var head = make("h3");
+      head.appendChild(makeLink(group.name, group.url));
+      head.appendChild(make("span", "news-go", "사이트로 ↗"));
+      card.appendChild(head);
+      var blocks = group.blocks || [];
+      if (!blocks.length) {
+        card.appendChild(make("p", "news-empty", "표시할 기사가 없습니다."));
+      }
+      for (var b = 0; b < blocks.length; b += 1) {
+        card.appendChild(renderBlock(group, blocks[b]));
+      }
+      grid.appendChild(card);
+    }
+    if (data.updatedLabel) { stamp.textContent = data.updatedLabel + " 기준"; }
+    shown = true;
+  }
+
+  function load() {
+    if (!window.fetch) { return; }
+    fetch(DATA_URL + "?ts=" + new Date().getTime(), { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) { throw new Error("HTTP " + response.status); }
+        return response.json();
+      })
+      .then(function (data) {
+        render(data);
+        if (errorBox) { errorBox.hidden = true; }
+      })
+      .catch(function () {
+        if (!shown && errorBox) { errorBox.hidden = false; }
+      });
+  }
+
+  if (window.HANS_NEWS) { render(window.HANS_NEWS); }
+  load();
+  window.setInterval(load, 1800000);
+})();
+</script>
 <section class="cycle-now" aria-label="현재 경기 상태">
   <h2><a href="Premium/cycle/index.html" target="_blank">현재 경기 상태</a></h2>
   <div class="cycle-now-grid" id="cycle-now">

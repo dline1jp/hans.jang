@@ -1,0 +1,27 @@
+name: Update major news links
+on:
+  workflow_dispatch:
+  schedule:
+    # 매시간 5분 UTC = 매시 05분 KST. 여섯 곳 뉴스 목록을 다시 긁어 갱신합니다.
+    - cron: "5 * * * *"
+permissions:
+  contents: write
+concurrency:
+  group: update-news
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python Premium/news/update_news.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Premium/news/news-data.js Premium/news/news-data.json Premium/news/translation-cache.json
+          git diff --cached --quiet || git commit -m "Update hourly news links"
+          git push
