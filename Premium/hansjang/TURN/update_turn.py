@@ -4,8 +4,10 @@
 규칙 출처: 첫책핵심 -CLI.xlsx(바닥시그널 시트) + 주가바닥잡기및계단식법비결.docx
   1. G20 CLI 전월비(mom) 하락폭이 커지다가 2달 연속 줄어들면 매수 시그널.
   2. 시그널 후 4개월 이내 주가 하락이 오면 쌍바닥을 찾는다.
-  3. Rule 10(매수): 2번째 쌍바닥에서 1쌍 골(1쌍 종가)보다 낮아지면, 그로부터 3거래일 뒤 매수한다.
-  4. Case A/B 와 계단식 하락법 단계는 흐름 확인용 참고값이다(매수 판정은 Rule 10).
+  3. 매수 타점: 쌍바닥의 2번째 바닥(2쌍) 날짜에서 매수한다.
+  4. 닷컴버블2(IT2차)만 2차 하락 대비 룰(규칙 9·10)을 적용한다: CLI 2회 이상 하락 후 2번째
+     쌍바닥에서 1쌍 골을 하회하면, 그로부터 3거래일 뒤 매수한다.
+     Case A/B 와 계단식 하락법 단계는 흐름 확인용 참고값이다.
      - Case A(천장->1쌍바닥 4개월 초과 ~ 18개월 미만): 2쌍이 1쌍보다 낮음.
      - Case B(4개월 이하 또는 18개월 이상): 1쌍이 더 낮음.
   5. 계단식 하락법: 일봉 하락률을 절대치 크기순으로 카운트(1단계=최대 하락, 2단계=2번째 ...).
@@ -44,6 +46,7 @@ CASES = [
      "ref": {"case": "A", "lower": "2쌍"}},
     {"key": "닷컴버블2(IT2차)", "from": "2002-01-01", "to": "2003-06-30",
      "anchor": {"first": "2002-07-23", "second": "2002-10-07"},
+     "secondDecline": True,   # 2차 하락 대비(규칙 9·10): 바닥 후 5개월 지나도 쌍바닥 사이 전고점을 못 넘음
      "ref": {"lower": "2쌍", "to1": "6개월"}},
     {"key": "리먼쇼크", "from": "2007-06-01", "to": "2009-12-31",
      "anchor": {"peak": "2007-10-31", "first": "2008-11-20", "second": "2009-03-09"},
@@ -237,8 +240,14 @@ def build_case(bars, pivots, cli_state, case):
     signals = sorted(p for p, n in cli_state.items() if n >= 2 and case["from"][:7] <= p <= case["to"][:7])
     # CLI 2달 축소 시그널은 필수(규칙 6): 사례 구간에 시그널이 없으면 매수하지 않는다.
     cli_ok = bool(signals)
-    # Rule 10(매수): 1쌍 골을 처음 하회한 날부터 3거래일 뒤 매수.
-    buy = rule10_buy(bars, first, to_idx, cli_ok)
+    # 기본 매수 타점 = 쌍바닥의 2번째 바닥(2쌍) 날짜.
+    buy = {"date": second_date, "price": bars[second][4]} if cli_ok else None
+    # 닷컴버블2(IT2차)만 2차 하락 대비 룰(규칙 9·10): 1쌍 골을 하회한 뒤 3거래일 후 매수.
+    if cli_ok and case.get("secondDecline"):
+        rule_buy = rule10_buy(bars, first, to_idx, cli_ok)
+        if rule_buy:
+            rule_buy["secondDecline"] = True
+            buy = rule_buy
 
     return {
         "key": case["key"],
@@ -286,7 +295,12 @@ def main():
     print("bars=%d %s..%s  zigzag=%d%%" % (len(bars), bars[0][0], bars[-1][0], int(ZIGZAG_PCT * 100)))
     for c in cases:
         buy = c["buy"]
-        buy_text = ("Rule10 %s (1쌍골 %.2f 하회 %s)" % (buy["date"], buy["firstPrice"], buy["crossDate"])) if buy else "미도달"
+        if not buy:
+            buy_text = "매수 없음"
+        elif buy.get("secondDecline"):
+            buy_text = "2차하락대비 %s (1쌍골 %.2f 하회 %s +3일)" % (buy["date"], buy["firstPrice"], buy["crossDate"])
+        else:
+            buy_text = "2쌍바닥 %s" % buy["date"]
         print("  %-16s 천장 %s | 1쌍 %s %.2f | 2쌍 %s %.2f | Case %s | 낮은쪽 %s | 신호 %s%s | 매수 %s"
               % (c["key"], c["peak"]["date"], c["first"]["date"], c["first"]["price"],
                  c["second"]["date"], c["second"]["price"], c["caseKind"], c["lower"],

@@ -37,7 +37,7 @@
 <body>
   <p><a class="home" href="../index.html">← 한스장 타점</a></p>
   <h1>선행지수 쌍바닥 계단식 타점</h1>
-  <p class="warn">투자 권유가 아닙니다. 참고용. <b>G20 경기선행지수(CLI) 전월비 하락폭이 2달 연속 줄어든 뒤</b>, 주가 <b>쌍바닥</b>의 <b>2번째 바닥</b>이 <b>1쌍 골보다 낮아지면</b> 그로부터 <b>3거래일 뒤 매수</b>하는 기법입니다. (v1 · 아래 계산 가정은 검증 중입니다.)</p>
+  <p class="warn">투자 권유가 아닙니다. 참고용. <b>G20 경기선행지수(CLI) 전월비 하락폭이 2달 연속 줄어든 뒤</b>, 주가 <b>쌍바닥</b>의 <b>2번째 바닥</b>에서 매수하는 기법입니다. (v1 · 아래 계산 가정은 검증 중입니다.)</p>
   <p class="note" id="asof">불러오는 중…</p>
 
   <section class="rule">
@@ -47,13 +47,13 @@
       <li>하락폭이 <b>전월 대비 더 커지다가</b>(하락 심화), <b>하락폭을 줄이기 시작</b>합니다.</li>
       <li>하락폭을 <b>2달 연속</b> 줄이면 <b>매수 시그널</b>입니다. (Rule 1: 최신달 1회 축소는 일시적이라 무시 · Rule 2: 지난달의 2달 축소는 무시 → <b>최신 발표월만</b> 봄)</li>
       <li>시그널 후 <b>4개월 이내</b> 주가 하락이 오면 <b>쌍바닥</b>을 찾습니다. <b>CLI 2달 축소 시그널은 필수</b>입니다. (시그널이 없는 구간은 계단식 단계가 차도 매수하지 않습니다.)</li>
-      <li>매수는 <b>Rule 10</b>: 쌍바닥의 <b>2번째 바닥</b>에서 <b>1쌍 골보다 낮아지면</b>, 그로부터 <b>3거래일 뒤</b> 매수합니다.</li>
+      <li>쌍바닥의 <b>2번째 바닥</b>에서 매수합니다.</li>
       <li><b>Case A</b>(천장→1쌍바닥 <b>4개월 초과 ~ 18개월 미만</b>): <b>2쌍이 1쌍보다 낮고</b>, 2쌍이 1쌍을 뚫은 뒤부터 <b>계단식 카운트</b>(참고).</li>
       <li><b>Case B</b>(<b>4개월 이하 또는 18개월 이상</b>): <b>1쌍이 더 낮고</b>, 2쌍 시작(직전 전고점)부터 <b>계단식 카운트</b>(참고).</li>
       <li><b>계단식 하락법</b>(참고): 일봉 하락률을 <b>시간 순서</b>로 보며 <b>폭락폭이 줄면 단계 +1</b>, <b>늘면 앞(높은) 단계로 복귀</b>합니다. (문서: 리먼 -4.9%→-4.3%→-1.0% = 3단계)</li>
-      <li>Rule 6: 바닥으로부터 <b>만 5개월</b> 이후 쌍바닥 사이 <b>전고점</b>을 넘으면 바닥 탈출, 못 넘으면 2차 하락 대비(Rule 8).</li>
-      <li>Rule 9(매도): CLI 2회 이상 증가 → 두번째 쌍봉에서 매도. Rule 10(매수): CLI 2회 이상 하락 후 두번째 쌍바닥에서, 1쌍 골보다 낮아지고 3일 후 매수.</li>
-      <li>Rule 7: CLI 값은 <b>소수점 두자리</b>까지만 적용합니다.</li>
+      <li>바닥으로부터 <b>만 5개월</b> 이후 쌍바닥 사이 <b>전고점</b>을 넘으면 바닥 탈출, 못 넘으면 <b>2차 하락 대비</b>(해당: 닷컴버블2).</li>
+      <li>2차 하락 대비(닷컴버블2): CLI 2회 이상 증가하면 두 번째 쌍봉에서 매도, CLI 2회 이상 하락 후 두 번째 쌍바닥에서 1쌍 골보다 낮아지면 3일 후 매수.</li>
+      <li>CLI 값은 <b>소수점 두자리</b>까지만 적용합니다.</li>
       <li>데이터: G20 CLI(OECD·Supabase, 선행지수 타점과 동일), 주가는 S&amp;P 500(Yahoo).</li>
     </ol>
   </section>
@@ -95,11 +95,11 @@
     "v1 계산 가정: (1) 천장/바닥 = 일봉 종가 지그재그 " + Math.round(data.zigzagPct * 100) + "% 스윙. " +
     "(2) 쌍바닥 = 사례 구간의 마지막 두 스윙 저점. " +
     "(3) 계단식 = 카운트 시작점부터 일봉 하락률을 시간순으로 보며 폭락폭이 줄면 단계+1, 늘면 앞 단계로 복귀. " +
-    "(4) 매수 = Rule 10: 2번째 쌍바닥에서 1쌍 골보다 낮아지면, 그로부터 3거래일 뒤 매수. " +
+    "(4) 매수 = 쌍바닥의 2번째 바닥(2쌍) 날짜. 닷컴버블2만 2차 하락 대비 룰(1쌍 골 하회 +3거래일) 적용. " +
     "(5) Case A/B 와 계단식 단계는 참고용입니다. → 가정이 실제와 다르면 알려주세요.";
 
   var head = "<thead><tr><th>사례</th><th>구간</th><th>천장</th><th>1쌍바닥</th><th>2쌍바닥</th>"
-    + "<th>Case</th><th>천장~1쌍</th><th>2쌍까지</th><th>낮은쪽</th><th>하락폭</th><th>CLI 2달축소 신호월</th><th>Rule 10 매수<br>(1쌍 골 하회 +3거래일)</th><th>참고(엑셀)</th></tr></thead>";
+    + "<th>Case</th><th>천장~1쌍</th><th>2쌍까지</th><th>낮은쪽</th><th>하락폭</th><th>CLI 2달축소 신호월</th><th>매수 타점<br>(2번째 쌍바닥)</th><th>참고(엑셀)</th></tr></thead>";
   var body = "";
   data.cases.forEach(function (c) {
     var buy = c.buy;
@@ -107,9 +107,11 @@
     if (c.cliOk === false) {
       buyCell = '<span class="muted">CLI 시그널 없음</span>';
     } else if (buy) {
-      buyCell = '<span class="buy">' + buy.date + '</span> <span class="muted">(1쌍 골 ' + fmt(buy.firstPrice) + ' 하회 ' + buy.crossDate + " +3거래일, " + fmt(buy.price) + ")</span>";
+      buyCell = '<span class="buy">' + buy.date + '</span> <span class="muted">(' + fmt(buy.price) + ')';
+      if (buy.secondDecline) { buyCell += ' · 2차 하락 대비: 1쌍 골 하회 +3거래일'; }
+      buyCell += '</span>';
     } else {
-      buyCell = '<span class="muted">1쌍 골 하회 없음</span>';
+      buyCell = '<span class="muted">없음</span>';
     }
     var ref = c.ref || {};
     var refCell = "";
@@ -224,7 +226,7 @@
     }
     chartSub.textContent = c.key + " · 천장 " + c.peak.date + " · 1쌍 " + c.first.date + " (" + fmt(c.first.price) + ")"
       + " · 2쌍 " + c.second.date + " (" + fmt(c.second.price) + ") · Case " + c.caseKind
-      + (c.buy ? (" · Rule 10 매수 " + c.buy.date + " (1쌍 골 하회 " + c.buy.crossDate + " +3일)") : (c.cliOk === false ? " · CLI 시그널 없음" : " · 매수 없음"));
+      + (c.buy ? (" · 매수 " + c.buy.date + (c.buy.secondDecline ? " (2차 하락 대비, 1쌍 골 하회 +3일)" : "")) : (c.cliOk === false ? " · CLI 시그널 없음" : " · 매수 없음"));
   }
   drawChart();
 })();
