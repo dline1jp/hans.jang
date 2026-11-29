@@ -62,20 +62,20 @@
 <div class="wrap">
   <p><a class="home" href="../index.html">← 한스장 타점</a></p>
   <form class="search" id="sform" autocomplete="off">
-    <input id="q" list="tickers" placeholder="종목명·티커 검색 (예: 삼성전자, NVDA, 005930, SOXL)" aria-label="종목명 또는 티커 검색">
-    <datalist id="tickers"></datalist>
+    <input id="q" placeholder="종목명·티커 검색 (예: 마라디지털, MARA, 우리기술투자, 041190, 삼성전자)" aria-label="종목명 또는 티커 검색">
     <button type="submit">검색</button>
   </form>
   <div id="app"></div>
 </div>
 <div class="tip" id="tip"></div>
+<script src="stock-search.js"></script>
 <script>
 (function () {
   var NS = "http://www.w3.org/2000/svg";
   var tip = document.getElementById("tip");
   var app = document.getElementById("app");
   var q = document.getElementById("q");
-  var dl = document.getElementById("tickers");
+  var HS = window.HansStockSearch;
 
   function esc(s) { return String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function escAttr(s) { return esc(s).replace(/"/g, "&quot;"); }
@@ -115,10 +115,8 @@
   }
 
   function knownName(ticker) {
-    for (var i = 0; i < INDEX.length; i++) {
-      if (INDEX[i].t === ticker && INDEX[i].k) { return INDEX[i].k; }
-    }
-    return null;
+    var row = HS && HS.byTicker(ticker);
+    return row && row.k ? row.k : null;
   }
   function isNum(v) { return v !== null && v !== undefined && v !== "" && !isNaN(v); }
   function num(v, d) { if (!isNum(v)) { return "-"; } var n = (d === undefined ? 2 : d); return Number(v).toLocaleString("en-US", { minimumFractionDigits: n, maximumFractionDigits: n }); }
@@ -517,6 +515,13 @@
     return rows;
   }
 
+  function targetUpside(d) {
+    var tgt = d.rec && d.rec.tgt;
+    if (!isNum(tgt) || !isNum(d.px) || Number(d.px) <= 0) { return "-"; }
+    var u = Number(tgt) / Number(d.px) - 1;
+    return "<span class=\"" + (u >= 0 ? "up" : "down") + "\">" + (u >= 0 ? "+" : "") + pct(u) + "</span>";
+  }
+
   function analystHtml(d) {
     var r = d.rec || {};
     var total = (r.sb || 0) + (r.b || 0) + (r.h || 0) + (r.s || 0) + (r.ss || 0);
@@ -526,6 +531,7 @@
       row("평균 평점", num(r.mean)) +
       row("참여 애널리스트", isNum(r.n) ? num(r.n, 0) + "명" : "-") +
       row("목표주가 평균", num(r.tgt)) +
+      row("목표주가 상승여력", targetUpside(d)) +
       row("목표주가 최고 / 최저", num(r.tgtH) + " / " + num(r.tgtL)) +
       "</table></div><div>";
     if (total) {
@@ -592,6 +598,10 @@
     h += "<div class=\"nm\">" + esc(ko) + "</div>";
     if (d.nKo && d.nKo !== d.n) { h += "<div class=\"sub\" style=\"margin:0 0 6px\">" + esc(d.n) + "</div>"; }
     h += "<div><span class=\"px\">" + num(d.px) + "</span><span class=\"chg " + cls + "\">" + (up ? "+" : "") + num(d.chg) + " (" + (up ? "+" : "") + pct(d.chgPct) + ")</span></div>";
+    if (isNum(d.rec && d.rec.tgt)) {
+      h += "<div class=\"sub\" style=\"font-size:15px;color:#ddd;margin-top:4px\">평균 목표주가 <b>" + num(d.rec.tgt) + "</b> · 상승여력 " + targetUpside(d) +
+        (isNum(d.rec.n) ? " · 애널 " + num(d.rec.n, 0) + "명" : "") + "</div>";
+    }
     h += "<div class=\"sub\">" + (d.dayL && d.dayH ? "장중 " + num(d.dayL) + " ~ " + num(d.dayH) + " · " : "") + "전일 " + num(d.prev) + " · 52주 " + num(d.w52L) + " ~ " + num(d.w52H) + "</div></div>";
     h += "<nav class=\"tabs\"><a href=\"#s1\">요약</a><a href=\"#s2\">실적</a><a href=\"#s3\">애널 평가</a><a href=\"#s4\">회사 정보</a></nav>";
     h += "<div class=\"card\" id=\"s1\"><h2>주가 · 거래량 · RSI · MACD</h2><div class=\"ctrls\">";
@@ -649,76 +659,16 @@
       if (q) { q.value = d.t; }
     }).catch(function () {
       app.innerHTML = "<p class=\"msg\">'" + esc(sym) + "' 는 저장된 데이터가 없습니다.<br>" +
-        "티커(예: NVDA, 005930)나 회사명(예: 삼성전자, 엔비디아)으로 검색할 수 있습니다.<br>" +
-        "미국은 S&P 500 종목, 한국은 주요 종목, ETF는 QQQ · SPY · SOXX · SOXL · TQQQ 등을 제공합니다.<br>" +
+        "티커(예: MARA, 041190)나 회사명(예: 마라, 우리기술투자, 삼성전자, 엔비디아)으로 검색할 수 있습니다.<br>" +
+        "한국은 KOSPI·KOSDAQ 전 종목, 미국은 S&amp;P 500 · 나스닥 100 · 인기 종목 · ETF를 제공합니다.<br>" +
         "데이터를 늘리려면 <code>python Premium/hansjang/stock/update_stock.py</code> 를 실행합니다.</p>";
     });
   }
 
-  var INDEX = [];
-  var INDEX_READY = false;
-  // 자주 쓰는 줄임말 (풀네임은 index 의 k 로 자동 매칭)
-  var ALIAS = {
-    "삼전": "005930.KS", "현대차": "005380.KS", "기아차": "000270.KS", "하닉": "000660.KS",
-    "엘지": "003550.KS", "엘지화학": "051910.KS", "엘지전자": "066570.KS",
-    "삼바": "207940.KS", "두산": "000150.KS", "한전": "015760.KS", "쌍용차": "003620.KS",
-    "포스코": "005490.KS", "네이버": "035420.KS", "엔비디아": "NVDA", "애플": "AAPL",
-    "테슬라": "TSLA", "마이크론": "MU", "브로드컴": "AVGO", "반도체": "SOXX", "나스닥": "QQQ"
-  };
+  // 검색 드롭다운(티커·한글명·영문명·목표주가)을 입력창에 붙인다.
+  function resolve(input) { return HS.resolve(input); }
 
-  function resolve(input) {
-    var raw = String(input || "").trim();
-    if (!raw) { return raw; }
-    var m = /\(([^)]+)\)\s*$/.exec(raw);
-    if (m) { raw = m[1].trim(); }
-    var upper = raw.toUpperCase();
-    var flat = upper.replace(/\s+/g, "");
-    var i;
-    for (i = 0; i < INDEX.length; i++) {
-      var tk = INDEX[i].t.toUpperCase();
-      if (tk === upper || tk.indexOf(upper + ".") === 0) { return INDEX[i].t; }
-    }
-    if (ALIAS[raw]) { return ALIAS[raw]; }
-    if (!INDEX_READY) { return raw; }
-    function shorter(cur, row) {
-      if (!row.k) { return cur; }
-      return (cur === null || row.k.length < cur.k.length) ? row : cur;
-    }
-    var exact = null, prefix = null, part = null, en = null;
-    for (i = 0; i < INDEX.length; i++) {
-      var row = INDEX[i];
-      if (row.k) {
-        var kf = row.k.replace(/\s+/g, "");
-        if (row.k === raw) { exact = shorter(exact, row); }
-        if (kf.indexOf(flat) === 0) { prefix = shorter(prefix, row); }
-        if (kf.indexOf(flat) >= 0) { part = shorter(part, row); }
-      }
-      if (en === null && (row.n || "").replace(/\s+/g, "").toUpperCase().indexOf(flat) >= 0) { en = row; }
-    }
-    var hit = exact || prefix || part || en;
-    return hit ? hit.t : raw;
-  }
-
-  function loadIndex() {
-    return fetch("index.json").then(function (r) { return r.json(); }).then(function (rows) {
-      INDEX = rows || [];
-      INDEX_READY = true;
-      var frag = document.createDocumentFragment();
-      INDEX.forEach(function (r) {
-        var o = document.createElement("option");
-        o.value = r.t;
-        o.label = (r.k ? r.k + " · " : "") + r.n + (r.m ? " · " + r.m : "");
-        frag.appendChild(o);
-        if (r.k) {
-          var o2 = document.createElement("option");
-          o2.value = r.k;
-          o2.label = r.t + " · " + r.n;
-          frag.appendChild(o2);
-        }
-      });
-      dl.appendChild(frag);
-    }).catch(function () {});
-  }
+  HS.attach({ input: q, url: "index.json" });
 
   document.getElementById("sform").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -727,8 +677,15 @@
     location.href = "?symbol=" + encodeURIComponent(resolve(v));
   });
 
-  var sym = new URLSearchParams(location.search).get("symbol") || "NVDA";
-  loadIndex().then(function () { load(sym); });
+  var raw = new URLSearchParams(location.search).get("symbol") || "NVDA";
+  HS.load("index.json").then(function () {
+    // 주소창에 한글·별칭(마라디지털, 우리기술투자)이 그대로 들어와도 티커로 바꿔서 연다.
+    var ticker = HS.resolve(raw);
+    if (ticker && ticker !== raw) {
+      history.replaceState(null, "", "?symbol=" + encodeURIComponent(ticker));
+    }
+    load(ticker);
+  });
 })();
 </script>
 </body>
