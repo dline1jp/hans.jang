@@ -4,9 +4,9 @@
     python Premium/news/update_news.py
 
 수집처 (카드에 보이는 순서)
-1. 연합인포맥스  https://news.einfomax.co.kr/news/articleList.html
+1. 야후파이낸스  https://feeds.finance.yahoo.com/rss/2.0/headline → 뉴스 7개 (제목·본문 한글 번역)
+2. 연합인포맥스  https://news.einfomax.co.kr/news/articleList.html
    - 해외주식(S1N21)·국제뉴스(S1N23) RSS 에서 오늘 주요 미국 뉴스 8개
-2. 야후파이낸스  https://feeds.finance.yahoo.com/rss/2.0/headline → 뉴스 7개 (제목·본문 한글 번역)
 3. 블록미디어    https://www.blockmedia.co.kr/feed/  → 오늘 주요 뉴스 7개
 4. 인베스팅닷컴  https://kr.investing.com/rss/news.rss → 오늘 주요 뉴스 7개
 5. 한국경제      https://www.hankyung.com/             → 헤드라인(주요뉴스) 9개
@@ -705,8 +705,8 @@ def prepare_articles(groups, cache, articles):
 
 # -------------------------------------------------------------------- 실행
 SOURCES = [
-    ("einfomax", "연합인포맥스", "https://news.einfomax.co.kr/news/articleList.html", fetch_einfomax),
     ("yahoo", "야후파이낸스", "https://finance.yahoo.com/", fetch_yahoo),
+    ("einfomax", "연합인포맥스", "https://news.einfomax.co.kr/news/articleList.html", fetch_einfomax),
     ("blockmedia", "블록미디어", "https://www.blockmedia.co.kr/", fetch_blockmedia),
     ("investing", "인베스팅닷컴", "https://kr.investing.com/news/", fetch_investing),
     ("hankyung", "한국경제", "https://www.hankyung.com/", fetch_hankyung),

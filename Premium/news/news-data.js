@@ -1,68 +1,8 @@
 /* Premium/news/update_news.py 가 매시간 다시 만듭니다. 직접 고치지 마세요. */
 window.HANS_NEWS = {
- "updated": "2026-11-29T19:11+09:00",
- "updatedLabel": "2026-11-29 19:11",
+ "updated": "2026-11-29T19:15+09:00",
+ "updatedLabel": "2026-11-29 19:15",
  "groups": [
-  {
-   "id": "einfomax",
-   "name": "연합인포맥스",
-   "url": "https://news.einfomax.co.kr/news/articleList.html",
-   "blocks": [
-    {
-     "name": "오늘 주요 미국 뉴스",
-     "items": [
-      {
-       "title": "[뉴욕증시-주간전망] 고용보고서와 젠슨 황의 입…반등 시험대",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447065",
-       "time": "07:00",
-       "meta": "연합인포맥스"
-      },
-      {
-       "title": "美 유나이티드피델리티은행 파산…퍼스트시티즌스가 예금·자산 인수",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447061",
-       "time": "02:04",
-       "meta": "연합인포맥스"
-      },
-      {
-       "title": "[뉴욕증시-1보] AI株 저가 매수에 훈풍…3대 지수 강세 마감",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447028",
-       "time": "11/28 03:07",
-       "meta": "연합인포맥스"
-      },
-      {
-       "title": "이란군 \"美 해상봉쇄 돌파 작전 시점 도래\"",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447025",
-       "time": "11/28 02:07",
-       "meta": "연합인포맥스"
-      },
-      {
-       "title": "뉴욕증시, AI 관련주 반등에 상승 출발",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447019",
-       "time": "11/27 23:43",
-       "meta": "연합인포맥스"
-      },
-      {
-       "title": "\"소비 위축 우려는 기우\"…블프 훈풍 희망에 美 유통주 기대",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4446970",
-       "time": "11/27 13:39",
-       "meta": "연합인포맥스"
-      },
-      {
-       "title": "S&P500 선물, 추수감사절 휴장 후 상승세…美 국채금리↑",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4446958",
-       "time": "11/27 11:45",
-       "meta": "연합인포맥스"
-      },
-      {
-       "title": "\"트럼프 새 관세, 다시 中 겨냥…보고서에 수백 번 등장\"",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4446953",
-       "time": "11/27 11:26",
-       "meta": "연합인포맥스"
-      }
-     ]
-    }
-   ]
-  },
   {
    "id": "yahoo",
    "name": "야후파이낸스",
@@ -126,6 +66,66 @@ window.HANS_NEWS = {
        "meta": "야후파이낸스",
        "original": "Warren Buffett Said \"Mr. Market Is There to Serve You, Not to Guide You.\" It's the Best Rule I Know for a Stock Market Correction.",
        "body": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "einfomax",
+   "name": "연합인포맥스",
+   "url": "https://news.einfomax.co.kr/news/articleList.html",
+   "blocks": [
+    {
+     "name": "오늘 주요 미국 뉴스",
+     "items": [
+      {
+       "title": "[뉴욕증시-주간전망] 고용보고서와 젠슨 황의 입…반등 시험대",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447065",
+       "time": "07:00",
+       "meta": "연합인포맥스"
+      },
+      {
+       "title": "美 유나이티드피델리티은행 파산…퍼스트시티즌스가 예금·자산 인수",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447061",
+       "time": "02:04",
+       "meta": "연합인포맥스"
+      },
+      {
+       "title": "[뉴욕증시-1보] AI株 저가 매수에 훈풍…3대 지수 강세 마감",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447028",
+       "time": "11/28 03:07",
+       "meta": "연합인포맥스"
+      },
+      {
+       "title": "이란군 \"美 해상봉쇄 돌파 작전 시점 도래\"",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447025",
+       "time": "11/28 02:07",
+       "meta": "연합인포맥스"
+      },
+      {
+       "title": "뉴욕증시, AI 관련주 반등에 상승 출발",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447019",
+       "time": "11/27 23:43",
+       "meta": "연합인포맥스"
+      },
+      {
+       "title": "\"소비 위축 우려는 기우\"…블프 훈풍 희망에 美 유통주 기대",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4446970",
+       "time": "11/27 13:39",
+       "meta": "연합인포맥스"
+      },
+      {
+       "title": "S&P500 선물, 추수감사절 휴장 후 상승세…美 국채금리↑",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4446958",
+       "time": "11/27 11:45",
+       "meta": "연합인포맥스"
+      },
+      {
+       "title": "\"트럼프 새 관세, 다시 中 겨냥…보고서에 수백 번 등장\"",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4446953",
+       "time": "11/27 11:26",
+       "meta": "연합인포맥스"
       }
      ]
     }
@@ -343,6 +343,12 @@ window.HANS_NEWS = {
      "name": "해외 뉴스",
      "items": [
       {
+       "title": "타스님 통신, “호르무즈 해협에서 유조선 2척이 해군 기뢰에 부딪쳤다”",
+       "url": "https://stock.naver.com/news/worldnews/2830919?officeId=fnGuide",
+       "time": "18:58",
+       "meta": "로이터"
+      },
+      {
        "title": "극우 세력이 집권 가능성을 내다보는 가운데 스페인에서 총선이 치러진다",
        "url": "https://stock.naver.com/news/worldnews/2830918?officeId=fnGuide",
        "time": "18:43",
@@ -352,12 +358,6 @@ window.HANS_NEWS = {
        "title": "러시아가 우크라이나 드니프로페트로우스크 주의 한 마을을 점령했다고 통신사들이 보도했다",
        "url": "https://stock.naver.com/news/worldnews/2830917?officeId=fnGuide",
        "time": "18:03",
-       "meta": "로이터"
-      },
-      {
-       "title": "BAT, ITC Hotels 지분 매각 검토… 약 2억 4,700만 달러 규모의 블록 거래 추진?- Money Control",
-       "url": "https://stock.naver.com/news/worldnews/2830916?officeId=fnGuide",
-       "time": "17:55",
        "meta": "로이터"
       }
      ]
