@@ -1,0 +1,27 @@
+name: Update MOVE index
+on:
+  workflow_dispatch:
+  schedule:
+    # 매일 22:15 UTC = 다음날 07:15 KST. 미국 장 마감 뒤 MOVE 지수를 갱신합니다.
+    - cron: "15 22 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: update-move
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python Premium/hansjang/MOVE/update_move.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Premium/hansjang/MOVE/move-data.js Premium/hansjang/index.html
+          git diff --cached --quiet || git commit -m "Update MOVE index"
+          git push
