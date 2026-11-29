@@ -1,0 +1,31 @@
+name: Update CME FedWatch table
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 매일 22:20 UTC = 다음날 07:20 KST. 미국장이 마감된 뒤 FedWatch 확률을 다시 받습니다.
+    - cron: "20 22 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-fedwatch
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 pillow
+      - run: python Premium/market/update_fedwatch.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Premium/market/fedwatch.png
+          git diff --cached --quiet || git commit -m "Update CME FedWatch table"
+          git push
