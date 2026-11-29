@@ -1214,6 +1214,120 @@ body.menu-open { overflow: hidden; }
   }
 })();
 </script>
+<style id="dl-css">
+  .dl-sec { max-width: 1400px; margin: 10px auto 26px; }
+  .dl-sec h2 { margin: 0 0 6px; font-size: 20px; color: #a94438; text-align: center; }
+  .dl-sec h2 a { color: inherit; text-decoration: none; }
+  .dl-sub { margin: 0 0 10px; font-size: 13px; color: #8a8178; text-align: center; }
+  .dl-card {
+    max-width: 860px; margin: 0 auto; background: #fffdf8; border: 2px solid #c4b39a;
+    border-radius: 12px; box-shadow: 0 4px 0 #e4d8c4; padding: 8px 10px 10px; min-width: 0;
+  }
+  .dl-card h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 2px 0 6px; font-size: 15px; color: #a94438; }
+  .dl-card h3 span { font-size: 11px; font-weight: 700; color: #a5988a; }
+  .dl-head, .dl-row { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto 62px; gap: 0 6px; align-items: center; }
+  .dl-head { padding: 0 0 3px; font-size: 10px; font-weight: 700; color: #a5988a; }
+  .dl-head > :nth-child(3), .dl-head > :nth-child(4) { text-align: right; }
+  .dl-row { padding: 5px 0; border-top: 1px dashed #eee4d3; }
+  .dl-row:first-child { border-top: 0; }
+  .dl-sym { font-size: 12px; font-weight: 800; color: #2c2824; }
+  .dl-info { min-width: 0; display: flex; flex-direction: column; }
+  .dl-name { font-size: 11px; color: #3a342d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dl-meta { margin-top: 1px; font-size: 9px; color: #a5988a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dl-px { font-size: 12px; font-weight: 700; color: #2c2824; text-align: right; font-variant-numeric: tabular-nums; }
+  .dl-pct { font-size: 13px; font-weight: 800; color: #b03a2e; text-align: right; font-variant-numeric: tabular-nums; }
+  .dl-empty { padding: 8px 0; font-size: 12px; color: #9a9187; }
+  .dl-foot { margin: 8px 0 0; padding: 0 12px; font-size: 11px; color: #9a9187; text-align: center; line-height: 1.5; word-break: keep-all; }
+  @media (min-width: 900px) {
+    .dl-sec h2 { font-size: 28px; }
+    .dl-sub { font-size: 14px; }
+    .dl-card { padding: 12px 18px 14px; border-width: 3px; border-radius: 14px; box-shadow: 0 6px 0 #e4d8c4; }
+    .dl-card h3 { font-size: 18px; }
+    .dl-card h3 span { font-size: 13px; }
+    .dl-head { font-size: 12px; padding-bottom: 5px; }
+    .dl-row { grid-template-columns: 72px minmax(0, 1fr) auto 74px; padding: 8px 0; }
+    .dl-sym { font-size: 15px; }
+    .dl-name { font-size: 13px; }
+    .dl-meta { font-size: 11px; }
+    .dl-px { font-size: 14px; }
+    .dl-pct { font-size: 15px; }
+  }
+</style>
+
+<section class="dl-sec" aria-label="미국 급락주">
+  <h2><a href="https://finance.yahoo.com/markets/stocks/losers/" target="_blank" rel="noopener">미국 급락주</a></h2>
+  <p class="dl-sub">오늘 가장 많이 빠진 종목 · 미국장 마감 기준</p>
+  <div class="dl-card">
+    <h3>하락 상위 <span id="dl-session"></span></h3>
+    <div class="dl-head"><span>종목</span><span></span><span>가격</span><span>등락률</span></div>
+    <div class="dl-list" id="dl-list"></div>
+  </div>
+  <p class="dl-foot" id="dl-foot"></p>
+</section>
+<script>
+(function () {
+  var list = document.getElementById("dl-list");
+  if (!list) return;
+  var foot = document.getElementById("dl-foot");
+  var session = document.getElementById("dl-session");
+  var data = window.HANS_SECTORS_STOCKS;
+
+  function esc(text) {
+    return String(text === null || text === undefined ? "" : text).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function has(value) { return value !== null && value !== undefined && !isNaN(value); }
+  function pctText(value) {
+    if (!has(value)) return "–";
+    return (value > 0 ? "+" : "") + Number(value).toFixed(2) + "%";
+  }
+  function priceText(value) {
+    if (!has(value)) return "–";
+    var parts = Number(value).toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.join(".");
+  }
+  function sizeText(value, units) {
+    if (!has(value) || value <= 0) return null;
+    for (var i = units.length - 1; i >= 0; i--) {
+      if (value >= units[i]) {
+        var digits = value / units[i] >= 100 ? 0 : 1;
+        return Number(value / units[i]).toFixed(digits) + " " + "KMBT"[i];
+      }
+    }
+    return String(Math.round(value));
+  }
+
+  var rows = (data && data.topLosers) || [];
+  if (!rows.length) {
+    list.innerHTML = '<p class="dl-empty">급락주 정보를 불러오지 못했습니다.</p>';
+  } else {
+    list.innerHTML = rows.map(function (row) {
+      var meta = [];
+      var vol = sizeText(row.volume, [1e3, 1e6, 1e9, 1e12]);
+      var cap = sizeText(row.cap, [1e3, 1e6, 1e9, 1e12]);
+      if (vol) meta.push("거래량 " + vol);
+      if (cap) meta.push("시총 " + cap);
+      if (has(row.pe)) meta.push("PER " + Number(row.pe).toFixed(1));
+      return '<div class="dl-row">' +
+        '<span class="dl-sym" title="' + esc(row.name) + '">' + esc(row.symbol) + "</span>" +
+        '<span class="dl-info"><span class="dl-name">' + esc(row.name) + "</span>" +
+          '<span class="dl-meta">' + esc(meta.join(" · ")) + "</span></span>" +
+        '<span class="dl-px">' + priceText(row.price) + "</span>" +
+        '<span class="dl-pct">' + pctText(row.chg) + "</span>" +
+      "</div>";
+    }).join("");
+  }
+
+  if (session && data && data.session) session.textContent = data.session + " 마감";
+  if (foot) {
+    var updated = data && data.updated ? String(data.updated).replace(/^\d{4}-/, "").replace(/\s*KST$/, "") : "";
+    foot.textContent = "Yahoo Finance 급락주 목록 기준 · " + (updated ? updated + " 갱신" : "매일 자동 갱신");
+  }
+})();
+</script>
+
 <section class="cycle-now" aria-label="현재 경기 상태">
   <h2><a href="Premium/cycle/index.html" target="_blank">현재 경기 상태</a></h2>
   <div class="cycle-now-grid" id="cycle-now">

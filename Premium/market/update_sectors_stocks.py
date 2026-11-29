@@ -11,6 +11,8 @@
    조금 다릅니다. 화면에는 'ETF 기준'이라고 적어 둡니다.)
 - 주식: 야후 스크리너(predefined/saved)의 most_actives / day_gainers / day_losers
   상위 6종목씩(가격·등락률·거래량)을 담습니다.
+- 급락주: day_losers 를 10종목까지 받아 '미국 급락주' 섹션용으로 따로 담습니다.
+  (야후 화면의 Change·Avg Vol·52Wk Change 열은 쓰지 않습니다.)
 - 결과를 Premium/market/sectors-stocks.js(window.HANS_SECTORS_STOCKS)와 .json 으로 저장합니다.
 - GitHub Actions(.github/workflows/update-sectors.yml)에서 매일 한 번 실행합니다.
 """
@@ -63,6 +65,7 @@ SCREENS = [
     ("losers", "day_losers", "하락"),
 ]
 PER_LIST = 6
+LOSER_TOP = 10
 
 NAME_SUFFIX = re.compile(
     r"[\s,]+(?:Incorporated|Inc|Corporation|Corp|Company|Co|Ltd|Limited|plc|"
@@ -148,13 +151,32 @@ def clean_name(text):
 def build_stock(quote):
     price = quote.get("regularMarketPrice")
     change_pct = quote.get("regularMarketChangePercent")
+    pe = quote.get("trailingPE")
     return {
         "symbol": quote.get("symbol") or "",
-        "name": clean_name(quote.get("shortName") or quote.get("longName")),
+        "name": clean_name(quote.get("longName") or quote.get("shortName")),
         "price": None if price is None else round(float(price), 2),
         "chg": round(float(change_pct), 2) if change_pct is not None else None,
         "volume": quote.get("regularMarketVolume") or 0,
+        "cap": quote.get("marketCap") or 0,
+        "pe": None if pe is None else round(float(pe), 1),
     }
+
+
+def fetch_screener(scr_id, count):
+    payload = http_json(
+        SCREENER_URL,
+        {
+            "scrIds": scr_id,
+            "count": str(count),
+            "start": "0",
+            "formatted": "false",
+            "lang": "en-US",
+            "region": "US",
+        },
+    )
+    quotes = ((payload.get("finance") or {}).get("result") or [{}])[0].get("quotes") or []
+    return [build_stock(quote) for quote in quotes[:count]]
 
 
 def fetch_sectors():
@@ -174,27 +196,19 @@ def fetch_sectors():
 
 def fetch_stocks():
     result = {}
+    top_losers = []
     for key, scr_id, label in SCREENS:
-        payload = http_json(
-            SCREENER_URL,
-            {
-                "scrIds": scr_id,
-                "count": str(PER_LIST),
-                "start": "0",
-                "formatted": "false",
-                "lang": "en-US",
-                "region": "US",
-            },
-        )
-        quotes = ((payload.get("finance") or {}).get("result") or [{}])[0].get("quotes") or []
-        result[key] = {"label": label, "rows": [build_stock(quote) for quote in quotes[:PER_LIST]]}
-        log("%s %d종목" % (label, len(result[key]["rows"])))
-    return result
+        rows = fetch_screener(scr_id, LOSER_TOP if key == "losers" else PER_LIST)
+        result[key] = {"label": label, "rows": rows[:PER_LIST]}
+        if key == "losers":
+            top_losers = rows
+        log("%s %d종목" % (label, len(rows)))
+    return result, top_losers
 
 
 def main():
     sectors = fetch_sectors()
-    stocks = fetch_stocks()
+    stocks, top_losers = fetch_stocks()
 
     now = datetime.datetime.now(KST)
     newest = max((item["stamp"] for item in sectors if item.get("stamp")), default=None)
@@ -209,6 +223,10 @@ def main():
             for item in sectors
         ],
         "stocks": stocks,
+        "topLosers": [
+            {key: item[key] for key in ("symbol", "name", "price", "chg", "volume", "cap", "pe")}
+            for item in top_losers
+        ],
     }
     if not sectors:
         raise SystemExit("섹터 데이터가 비었습니다.")
