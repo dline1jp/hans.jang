@@ -12,6 +12,7 @@
      - Case B(4개월 이하 또는 18개월 이상): 1쌍이 더 낮음.
   5. 계단식 하락법: 일봉 하락률을 절대치 크기순으로 카운트(1단계=최대 하락, 2단계=2번째 ...).
   6. CLI 2달 축소 시그널은 필수다. 사례 구간에 시그널이 없으면 매수 타점을 인정하지 않는다.
+  7. 시그널이 떠도 천장->1쌍 기간이 4개월 이하이거나 하락폭이 20% 이하이면 매수하지 않고 보유한다.
 
 v1 가정(검증 필요)
   - 천장/바닥: S&P 500 일봉 종가 지그재그(반전 ZIGZAG_PCT).
@@ -240,14 +241,19 @@ def build_case(bars, pivots, cli_state, case):
     signals = sorted(p for p, n in cli_state.items() if n >= 2 and case["from"][:7] <= p <= case["to"][:7])
     # CLI 2달 축소 시그널은 필수(규칙 6): 사례 구간에 시그널이 없으면 매수하지 않는다.
     cli_ok = bool(signals)
-    # 기본 매수 타점 = 쌍바닥의 2번째 바닥(2쌍) 날짜.
-    buy = {"date": second_date, "price": bars[second][4]} if cli_ok else None
-    # 닷컴버블2(IT2차)만 2차 하락 대비 룰(규칙 9·10): 1쌍 골을 하회한 뒤 3거래일 후 매수.
-    if cli_ok and case.get("secondDecline"):
-        rule_buy = second_decline_buy(bars, first, to_idx, cli_ok)
-        if rule_buy:
-            rule_buy["secondDecline"] = True
-            buy = rule_buy
+    drop_from_peak = (bars[peak_idx][4] - bars[second][4]) / bars[peak_idx][4]
+    # 규칙 11: 천장->1쌍 기간이 4개월 이하이거나 하락폭이 20% 이하이면 매수하지 않고 그냥 보유한다.
+    hold = cli_ok and (to1 <= 4 or drop_from_peak <= 0.20)
+    buy = None
+    if cli_ok and not hold:
+        # 기본 매수 타점 = 쌍바닥의 2번째 바닥(2쌍) 날짜.
+        buy = {"date": second_date, "price": bars[second][4]}
+        # 닷컴버블2(IT2차)만 2차 하락 대비 룰(규칙 9·10): 1쌍 골을 하회한 뒤 3거래일 후 매수.
+        if case.get("secondDecline"):
+            rule_buy = second_decline_buy(bars, first, to_idx, cli_ok)
+            if rule_buy:
+                rule_buy["secondDecline"] = True
+                buy = rule_buy
 
     return {
         "key": case["key"],
@@ -259,7 +265,8 @@ def build_case(bars, pivots, cli_state, case):
         "caseKind": kind,
         "to1": to1, "to2": to2,
         "lower": "2쌍" if bars[second][4] < bars[first][4] else "1쌍",
-        "drop30": round((bars[peak_idx][4] - bars[second][4]) / bars[peak_idx][4], 3),
+        "drop30": round(drop_from_peak, 3),
+        "hold": hold,
         "startDate": bars[start_idx][0], "startNote": start_note,
         "target": target, "buy": buy,
         "steps": steps,
@@ -295,7 +302,9 @@ def main():
     print("bars=%d %s..%s  zigzag=%d%%" % (len(bars), bars[0][0], bars[-1][0], int(ZIGZAG_PCT * 100)))
     for c in cases:
         buy = c["buy"]
-        if not buy:
+        if c["hold"]:
+            buy_text = "보유 (천장→1쌍 %d개월·하락 %d%%)" % (c["to1"], round(c["drop30"] * 100))
+        elif not buy:
             buy_text = "매수 없음"
         elif buy.get("secondDecline"):
             buy_text = "2차하락대비 %s (1쌍골 %.2f 하회 %s +3일)" % (buy["date"], buy["firstPrice"], buy["crossDate"])
