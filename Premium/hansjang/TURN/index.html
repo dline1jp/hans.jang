@@ -75,6 +75,13 @@
     <svg class="chart" id="chart" viewBox="0 0 1100 460" role="img" aria-label="사례별 주가 차트"></svg>
   </section>
 
+  <section class="card">
+    <h2>전체 차트 (전체 기간)</h2>
+    <p class="sub" id="allchart-sub"></p>
+    <svg class="chart" id="allchart" viewBox="0 0 1100 460" role="img" aria-label="전체 주가 차트"></svg>
+    <div id="allchart-legend" class="muted" style="font-size:12px;line-height:1.9;margin-top:8px"></div>
+  </section>
+
   <script src="turn-data.js"></script>
   <script>
 (function () {
@@ -227,6 +234,53 @@
       + (c.buy ? (" · 매수 " + c.buy.date + (c.buy.secondDecline ? " (2차 하락 대비, 1쌍 골 하회 +3일)" : "")) : (c.cliOk === false ? " · 선행지수 시그널 없음" : " · 매수 없음"));
   }
   drawChart();
+
+  // ---- 전체 차트 (전체 기간, 사례 구간 음영 + 매수 타점) ----
+  var allSvg = document.getElementById("allchart");
+  var allSub = document.getElementById("allchart-sub");
+  var allLegend = document.getElementById("allchart-legend");
+
+  function drawAll() {
+    if (!allSvg || !bars.length) { return; }
+    while (allSvg.firstChild) { allSvg.removeChild(allSvg.firstChild); }
+    var lo = Infinity, hi = -Infinity;
+    bars.forEach(function (x) { if (x[1] < lo) { lo = x[1]; } if (x[1] > hi) { hi = x[1]; } });
+    var pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+    var tMin = t(bars[0][0]), tMax = t(bars[bars.length - 1][0]), span = (tMax - tMin) || 1;
+    function AX(iso) { return CL + (CW - CL - CR) * (t(iso) - tMin) / span; }
+    function AY(v) { return CH - CB - (v - lo) / (hi - lo) * (CH - CB - CT); }
+
+    allSvg.appendChild(nd("rect", { x: CL, y: CT, width: CW - CL - CR, height: CH - CB - CT, fill: "#0a0a0a" }));
+    for (var g = 0; g <= 4; g++) {
+      var v = lo + (hi - lo) * g / 4, y = AY(v);
+      allSvg.appendChild(nd("line", { x1: CL, y1: y, x2: CW - CR, y2: y, stroke: "#242424" }));
+      allSvg.appendChild(nd("text", { x: CL - 6, y: y + 4, fill: "#999", "font-size": 11, "text-anchor": "end" }, v.toFixed(0)));
+    }
+    data.cases.forEach(function (c) {
+      var x1 = AX(c.from), x2 = AX(c.to);
+      allSvg.appendChild(nd("rect", { x: x1, y: CT, width: Math.max(1, x2 - x1), height: CH - CB - CT, fill: "#4da3ff", "fill-opacity": 0.06 }));
+    });
+    var path = "";
+    bars.forEach(function (x, i) { path += (i ? "L" : "M") + AX(x[0]).toFixed(1) + " " + AY(x[1]).toFixed(1) + " "; });
+    allSvg.appendChild(nd("path", { d: path, fill: "none", stroke: "#4da3ff", "stroke-width": 1 }));
+
+    var legend = "";
+    data.cases.forEach(function (c, idx) {
+      if (!c.buy) { return; }
+      var bx = AX(c.buy.date), by = AY(c.buy.price);
+      allSvg.appendChild(nd("line", { x1: bx, y1: CT, x2: bx, y2: CH - CB, stroke: "#7dcea0", "stroke-width": 1, "stroke-dasharray": "3 3" }));
+      allSvg.appendChild(nd("polygon", { points: bx + "," + (by + 8) + " " + (bx - 7) + "," + (by + 22) + " " + (bx + 7) + "," + (by + 22), fill: "#7dcea0" }));
+      allSvg.appendChild(nd("text", { x: bx, y: CT + 12 + (idx % 2) * 13, fill: "#7dcea0", "font-size": 10, "font-weight": 700, "text-anchor": "middle" }, String(idx + 1)));
+      legend += '<span style="margin-right:14px;white-space:nowrap">' + (idx + 1) + ". " + c.key + ' → <b style="color:#7dcea0">' + c.buy.date + "</b></span>";
+    });
+    for (var k = 0; k <= 6; k++) {
+      allSvg.appendChild(nd("text", { x: CL + (CW - CL - CR) * k / 6, y: CH - 14, fill: "#999", "font-size": 11, "text-anchor": "middle" },
+        new Date(tMin + span * k / 6).toISOString().slice(0, 4)));
+    }
+    allSub.textContent = "S&P 500 전체 일봉 종가 (" + bars[0][0] + " ~ " + bars[bars.length - 1][0] + ") · 초록 삼각형 = 매수 타점";
+    allLegend.innerHTML = legend;
+  }
+  drawAll();
 })();
   </script>
 </body>
