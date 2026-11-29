@@ -12,7 +12,7 @@
      - Case B(4개월 이하 또는 18개월 이상): 1쌍이 더 낮음.
   5. 계단식 하락법: 일봉 하락률을 절대치 크기순으로 카운트(1단계=최대 하락, 2단계=2번째 ...).
   6. CLI 2달 축소 시그널은 필수다. 사례 구간에 시그널이 없으면 매수 타점을 인정하지 않는다.
-  7. 작은 하락사이클(천장->1쌍 4개월 이하 또는 하락폭 15% 이하)이면 2번째 쌍바닥의 천장(직전 전고점)부터 계단식 하락법을 세어 4단계에서 매수한다.
+  7. 작은 하락사이클(하락폭 15% 이하)은 본 투자법 타점에서 제외한다.
 
 v1 가정(검증 필요)
   - 천장/바닥: S&P 500 일봉 종가 지그재그(반전 ZIGZAG_PCT).
@@ -242,28 +242,18 @@ def build_case(bars, pivots, cli_state, case):
     # CLI 2달 축소 시그널은 필수(규칙 6): 사례 구간에 시그널이 없으면 매수하지 않는다.
     cli_ok = bool(signals)
     drop_from_peak = (bars[peak_idx][4] - bars[second][4]) / bars[peak_idx][4]
-    # 규칙 11: 작은 하락사이클(천장->1쌍 4개월 이하 또는 하락폭 15% 이하)이면
-    #          2번째 쌍바닥의 천장(직전 전고점)부터 계단식 하락법을 세어 4단계에서 매수한다.
-    small_cycle = bool(cli_ok) and (to1 <= 4 or drop_from_peak <= 0.15)
+    # 규칙 11: 작은 하락사이클(하락폭 15% 이하)은 본 투자법 타점에서 제외한다.
+    small_cycle = bool(cli_ok) and (drop_from_peak <= 0.15)
     buy = None
-    if cli_ok:
-        if small_cycle:
-            highs_before = [h for h in highs if h < second]
-            peak2_idx = highs_before[-1] if highs_before else first
-            steps2 = staircase(bars, peak2_idx, second)
-            hit = next((s for s in steps2 if s["step"] >= 4), None)
-            if hit:
-                buy = {"date": hit["date"], "price": hit["price"], "step": hit["step"],
-                       "pct": hit["pct"], "peak2Date": bars[peak2_idx][0], "rule11": True}
-        else:
-            # 기본 매수 타점 = 쌍바닥의 2번째 바닥(2쌍) 날짜.
-            buy = {"date": second_date, "price": bars[second][4]}
-            # 닷컴버블2(IT2차)만 2차 하락 대비 룰(규칙 9·10): 1쌍 골을 하회한 뒤 3거래일 후 매수.
-            if case.get("secondDecline"):
-                rule_buy = second_decline_buy(bars, first, to_idx, cli_ok)
-                if rule_buy:
-                    rule_buy["secondDecline"] = True
-                    buy = rule_buy
+    if cli_ok and not small_cycle:
+        # 기본 매수 타점 = 쌍바닥의 2번째 바닥(2쌍) 날짜.
+        buy = {"date": second_date, "price": bars[second][4]}
+        # 닷컴버블2(IT2차)만 2차 하락 대비 룰(규칙 9·10): 1쌍 골을 하회한 뒤 3거래일 후 매수.
+        if case.get("secondDecline"):
+            rule_buy = second_decline_buy(bars, first, to_idx, cli_ok)
+            if rule_buy:
+                rule_buy["secondDecline"] = True
+                buy = rule_buy
 
     return {
         "key": case["key"],
@@ -313,10 +303,7 @@ def main():
     for c in cases:
         buy = c["buy"]
         if c["smallCycle"]:
-            if buy:
-                buy_text = "규칙11 4단계 %s (2쌍 천장 %s부터, %.2f%%)" % (buy["date"], buy["peak2Date"], buy["pct"])
-            else:
-                buy_text = "규칙11 4단계 미도달"
+            buy_text = "제외 (작은 하락사이클: 하락 %d%%)" % round(c["drop30"] * 100)
         elif not buy:
             buy_text = "매수 없음"
         elif buy.get("secondDecline"):
