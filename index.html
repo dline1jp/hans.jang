@@ -1035,6 +1035,185 @@ body.menu-open { overflow: hidden; }
   }
 })();
 </script>
+<style id="mk-css">
+  .mk-sec { max-width: 1400px; margin: 10px auto 30px; }
+  .mk-sec h2 { margin: 0 0 6px; font-size: 20px; color: #1a6f8a; text-align: center; }
+  .mk-sec h2 a { color: inherit; text-decoration: none; }
+  .mk-sub { margin: 0 0 12px; font-size: 13px; color: #8a8178; text-align: center; }
+  .mk-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .mk-card {
+    background: #fffdf8; border: 2px solid #c4b39a; border-radius: 12px;
+    box-shadow: 0 4px 0 #e4d8c4; padding: 8px 10px 10px; min-width: 0;
+  }
+  .mk-card h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 2px 0 8px; font-size: 15px; color: #008C95; }
+  .mk-card h3 span { font-size: 11px; font-weight: 700; color: #a5988a; }
+  .mk-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .mk-tile {
+    padding: 5px 4px; border: 1px solid #e6dfd2; border-radius: 8px;
+    background: #f6f3ec; text-align: center; overflow: hidden;
+  }
+  .mk-tile-name { display: block; font-size: 11px; font-weight: 700; color: #3a342d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mk-tile-day { display: block; margin-top: 1px; font-size: 13px; font-weight: 800; line-height: 1.2; }
+  .mk-tile-ytd { display: block; margin-top: 1px; font-size: 9px; font-weight: 700; color: #8a8178; }
+  .mk-tile.up { border-color: #cfe3d6; background: #eaf4ee; }
+  .mk-tile.up .mk-tile-day { color: #1f6f4a; }
+  .mk-tile.up.s2 { background: #e3f1e8; }
+  .mk-tile.up.s3 { background: #d5ecdd; }
+  .mk-tile.down { border-color: #efd4cf; background: #faedeb; }
+  .mk-tile.down .mk-tile-day { color: #b03a2e; }
+  .mk-tile.down.s2 { background: #f8e3df; }
+  .mk-tile.down.s3 { background: #f5d7d1; }
+  .mk-tabs { display: flex; gap: 4px; margin: 0 0 6px; }
+  .mk-tab {
+    flex: 1; padding: 4px 0; border: 1px solid #d9cdb9; border-radius: 999px;
+    background: #fffdf8; font: inherit; font-size: 11px; font-weight: 700; color: #6f6255; cursor: pointer;
+  }
+  .mk-tab.on { border-color: #008C95; background: #008C95; color: #fff; }
+  .mk-row {
+    display: grid; grid-template-columns: 52px minmax(0, 1fr) auto 54px; gap: 2px 6px;
+    align-items: center; padding: 5px 0; border-top: 1px dashed #eee4d3; font-size: 12px;
+  }
+  .mk-row:first-child { border-top: 0; }
+  .mk-sym { font-size: 12px; font-weight: 800; color: #2c2824; }
+  .mk-co { font-size: 11px; color: #8a8178; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mk-px { font-weight: 700; color: #2c2824; text-align: right; font-variant-numeric: tabular-nums; }
+  .mk-pct { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+  .mk-pct.up { color: #1f6f4a; }
+  .mk-pct.down { color: #b03a2e; }
+  .mk-pct.flat { color: #8a8178; }
+  .mk-empty { padding: 8px 0; font-size: 12px; color: #9a9187; }
+  .mk-foot {
+    margin: 8px 0 0; padding: 0 12px; font-size: 11px; color: #9a9187; text-align: center;
+    line-height: 1.5; word-break: keep-all;
+  }
+  @media (min-width: 900px) {
+    .mk-grid { grid-template-columns: 1.05fr 1fr; gap: 14px; }
+    .mk-sec h2 { font-size: 28px; }
+    .mk-sub { font-size: 14px; }
+    .mk-card { padding: 12px 16px 14px; border-width: 3px; border-radius: 14px; box-shadow: 0 6px 0 #e4d8c4; }
+    .mk-card h3 { font-size: 18px; }
+    .mk-card h3 span { font-size: 13px; }
+    .mk-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .mk-tile { padding: 8px 6px; }
+    .mk-tile-name { font-size: 13px; }
+    .mk-tile-day { font-size: 16px; }
+    .mk-tile-ytd { font-size: 11px; }
+    .mk-tab { font-size: 13px; padding: 6px 0; }
+    .mk-row { grid-template-columns: 64px minmax(0, 1fr) auto 66px; font-size: 14px; padding: 7px 0; }
+    .mk-sym { font-size: 14px; }
+    .mk-co { font-size: 12px; }
+  }
+</style>
+
+<section class="mk-sec" aria-label="미국 섹터와 주요 주식">
+  <h2><a href="https://finance.yahoo.com/markets/" target="_blank" rel="noopener">미국 섹터 · 주식</a></h2>
+  <p class="mk-sub">11개 섹터 · 많이 거래된 종목 · 미국장 마감 기준</p>
+  <div class="mk-grid">
+    <div class="mk-card">
+      <h3>섹터 <span>일간 / 연초 대비</span></h3>
+      <div class="mk-tiles" id="mk-sectors"></div>
+    </div>
+    <div class="mk-card">
+      <h3>주식 <span id="mk-session"></span></h3>
+      <div class="mk-tabs" id="mk-tabs"></div>
+      <div class="mk-list" id="mk-stocks"></div>
+    </div>
+  </div>
+  <p class="mk-foot" id="mk-foot"></p>
+</section>
+<script src="Premium/market/sectors-stocks.js"></script>
+<script>
+(function () {
+  var tiles = document.getElementById("mk-sectors");
+  if (!tiles) return;
+  var list = document.getElementById("mk-stocks");
+  var tabHost = document.getElementById("mk-tabs");
+  var foot = document.getElementById("mk-foot");
+  var session = document.getElementById("mk-session");
+  var data = window.HANS_SECTORS_STOCKS;
+
+  function esc(text) {
+    return String(text === null || text === undefined ? "" : text).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function has(value) { return value !== null && value !== undefined && !isNaN(value); }
+  function sign(value) { return value > 0 ? "+" : ""; }
+  function pctText(value, digits) {
+    if (!has(value)) return "–";
+    return sign(value) + Number(value).toFixed(digits === undefined ? 2 : digits) + "%";
+  }
+  function priceText(value) {
+    if (!has(value)) return "–";
+    var parts = Number(value).toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.join(".");
+  }
+  function tone(value) {
+    if (!has(value) || value === 0) return " flat";
+    return value > 0 ? " up" : " down";
+  }
+  function depth(value) {
+    var size = Math.abs(value || 0);
+    return size >= 1.5 ? " s3" : size >= 0.5 ? " s2" : "";
+  }
+
+  if (!data || !data.sectors || !data.sectors.length) {
+    tiles.innerHTML = '<p class="mk-empty">섹터 정보를 불러오지 못했습니다.</p>';
+    return;
+  }
+
+  tiles.innerHTML = data.sectors.map(function (row) {
+    var dir = has(row.day) && row.day !== 0 ? (row.day > 0 ? " up" : " down") : "";
+    return '<div class="mk-tile' + dir + depth(row.day) + '" title="' + esc(row.en) + " (" + esc(row.ticker) + ')">' +
+      '<span class="mk-tile-name">' + esc(row.name) + "</span>" +
+      '<span class="mk-tile-day">' + pctText(row.day) + "</span>" +
+      '<span class="mk-tile-ytd">YTD ' + pctText(row.ytd, 1) + "</span>" +
+    "</div>";
+  }).join("");
+
+  if (session && data.session) session.textContent = data.session + " 마감";
+
+  var stocks = data.stocks || {};
+  var keys = Object.keys(stocks).filter(function (key) {
+    return stocks[key] && stocks[key].rows && stocks[key].rows.length;
+  });
+
+  function renderRows(key) {
+    list.innerHTML = stocks[key].rows.map(function (row) {
+      return '<div class="mk-row">' +
+        '<span class="mk-sym" title="' + esc(row.name) + '">' + esc(row.symbol) + "</span>" +
+        '<span class="mk-co">' + esc(row.name) + "</span>" +
+        '<span class="mk-px">' + priceText(row.price) + "</span>" +
+        '<span class="mk-pct' + tone(row.chg) + '">' + pctText(row.chg) + "</span>" +
+      "</div>";
+    }).join("");
+  }
+
+  if (keys.length) {
+    tabHost.innerHTML = keys.map(function (key, index) {
+      return '<button type="button" class="mk-tab' + (index === 0 ? " on" : "") + '" data-key="' + esc(key) + '">' +
+        esc(stocks[key].label || key) + "</button>";
+    }).join("");
+    renderRows(keys[0]);
+    tabHost.addEventListener("click", function (event) {
+      var button = event.target.closest(".mk-tab");
+      if (!button || !stocks[button.getAttribute("data-key")]) return;
+      Array.prototype.forEach.call(tabHost.querySelectorAll(".mk-tab"), function (node) {
+        node.classList.toggle("on", node === button);
+      });
+      renderRows(button.getAttribute("data-key"));
+    });
+  } else if (list) {
+    list.innerHTML = '<p class="mk-empty">종목 정보를 불러오지 못했습니다.</p>';
+  }
+
+  if (foot) {
+    var updated = data.updated ? String(data.updated).replace(/^\d{4}-/, "").replace(/\s*KST$/, "") : "";
+    foot.textContent = (data.source ? data.source + " · " : "") + (updated ? updated + " 갱신" : "매일 자동 갱신");
+  }
+})();
+</script>
 <section class="cycle-now" aria-label="현재 경기 상태">
   <h2><a href="Premium/cycle/index.html" target="_blank">현재 경기 상태</a></h2>
   <div class="cycle-now-grid" id="cycle-now">
