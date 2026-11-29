@@ -16,7 +16,7 @@
 v1 가정(검증 필요)
   - 천장/바닥: S&P 500 일봉 종가 지그재그(반전 ZIGZAG_PCT).
   - 쌍바닥: 케이스 구간의 마지막 두 스윙 저점.
-  - CLI: G20 전월비를 소수점 두자리(Rule 7)로 반올림해 2달 연속 축소를 판정.
+  - CLI: G20 전월비를 소수점 두자리로 반올림해 2달 연속 축소를 판정.
   - CLI 2달 축소 시그널은 필수: 사례 구간에 시그널이 없으면 매수 타점을 인정하지 않는다.
 
 데이터: G20 CLI(LEAD와 동일) + S&P 500 일봉(Yahoo).
@@ -35,9 +35,9 @@ DATA = HERE / "turn-data.js"
 TICKER = "^GSPC"         # S&P 500 지수 (Yahoo)
 TICKER_NAME = "S&P 500"  # 화면 표시용 이름
 ZIGZAG_PCT = 0.08       # 스윙(천장/바닥) 판정 반전폭
-CLI_DECIMALS = 2        # Rule 7: CLI 는 소수점 두자리
+CLI_DECIMALS = 2        # CLI 전월비는 소수점 두자리
 MAX_STEP = 6            # 계단식 단계 표시 상한
-RULE10_DAYS = 3         # Rule 10: 1쌍 골을 하회한 날부터 이 거래일(3거래일) 후 매수
+SECOND_DECLINE_DAYS = 3  # 2차 하락 대비: 1쌍 골을 하회한 날부터 이 거래일(3거래일) 후 매수
 
 # 사례(폭락) 구간. anchor 는 문서에 나온 확정 천장/쌍바닥 날짜, ref 는 엑셀 Sheet1 참고값(검증용).
 CASES = [
@@ -155,12 +155,12 @@ def cli_narrowing(cli):
     return state
 
 
-def rule10_buy(bars, first_idx, to_idx, cli_ok):
-    """Rule 10(매수): 2번째 쌍바닥에서 1쌍 골보다 낮아지면, 그로부터 3거래일 뒤 매수한다.
+def second_decline_buy(bars, first_idx, to_idx, cli_ok):
+    """2차 하락 대비 매수(규칙 9·10): 2번째 쌍바닥에서 1쌍 골보다 낮아지면, 그로부터 3거래일 뒤 매수한다.
 
     - 1쌍 골 = 1쌍 바닥의 종가(bars[first_idx][4]).
     - 사례 구간(from~to) 안에서 1쌍 이후 처음으로 1쌍 골보다 낮게 마감한 날을 찾는다.
-    - 그 날부터 RULE10_DAYS(3) 거래일 뒤 종가로 매수한다.
+    - 그 날부터 SECOND_DECLINE_DAYS(3) 거래일 뒤 종가로 매수한다.
     - CLI 2달 축소 시그널이 없으면 매수하지 않는다.
     """
     if not cli_ok:
@@ -173,7 +173,7 @@ def rule10_buy(bars, first_idx, to_idx, cli_ok):
             break
     if cross is None:
         return None
-    buy_idx = cross + RULE10_DAYS
+    buy_idx = cross + SECOND_DECLINE_DAYS
     if buy_idx >= len(bars):
         return None
     return {
@@ -244,7 +244,7 @@ def build_case(bars, pivots, cli_state, case):
     buy = {"date": second_date, "price": bars[second][4]} if cli_ok else None
     # 닷컴버블2(IT2차)만 2차 하락 대비 룰(규칙 9·10): 1쌍 골을 하회한 뒤 3거래일 후 매수.
     if cli_ok and case.get("secondDecline"):
-        rule_buy = rule10_buy(bars, first, to_idx, cli_ok)
+        rule_buy = second_decline_buy(bars, first, to_idx, cli_ok)
         if rule_buy:
             rule_buy["secondDecline"] = True
             buy = rule_buy
@@ -283,7 +283,7 @@ def main():
         "tickerName": TICKER_NAME,
         "zigzagPct": ZIGZAG_PCT,
         "cliDecimals": CLI_DECIMALS,
-        "rule10Days": RULE10_DAYS,
+        "secondDeclineDays": SECOND_DECLINE_DAYS,
         "bars": [[b[0], b[4]] for b in bars],     # 일봉 종가 (차트용)
         "cases": cases,
     }
