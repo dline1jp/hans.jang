@@ -44,7 +44,7 @@ SECOND_DECLINE_DAYS = 3  # 2차 하락 대비: 1쌍 골을 하회한 날부터 �
 # 규칙 12: 수조억 달러 이상 유동성 공급을 선언한 날 근처에서는 무조건 매수한다.
 # {기준 월(YYYY-MM): {"date": 매수일(YYYY-MM-DD), "note": 사유}}
 LIQUIDITY_EVENTS = {
-    "2022-03": {"date": "2022-03-23", "note": "수조억 달러 이상 유동성 공급 선언"},
+    "2020-03": {"date": "2020-03-23", "note": "코로나 팬데믹 유동성 공급 선언(2020년 3월)"},
 }
 
 # 사례(폭락) 구간. anchor 는 문서에 나온 확정 천장/쌍바닥 날짜, ref 는 원본 문서 참고값(검증용).
@@ -193,6 +193,16 @@ def second_decline_buy(bars, first_idx, to_idx, cli_ok):
     }
 
 
+def build_liquidity_buys(bars):
+    """규칙 12: 수조억 달러 이상 유동성 공급을 선언한 날(근처)에서는 무조건 매수한다."""
+    out = []
+    for month in sorted(LIQUIDITY_EVENTS):
+        event = LIQUIDITY_EVENTS[month]
+        i = index_on_or_after(bars, event["date"])
+        out.append({"month": month, "date": bars[i][0], "price": bars[i][4], "note": event["note"]})
+    return out
+
+
 def build_case(bars, pivots, cli_state, case):
     from_idx = index_on_or_after(bars, case["from"])
     to_idx = index_on_or_after(bars, case["to"])
@@ -261,13 +271,6 @@ def build_case(bars, pivots, cli_state, case):
             if rule_buy:
                 rule_buy["secondDecline"] = True
                 buy = rule_buy
-    # 규칙 12: 유동성 공급을 선언한 날 근처(사례 구간 안)에서는 무조건 매수한다.
-    liquidity_buys = []
-    for month in sorted(LIQUIDITY_EVENTS):
-        if case["from"][:7] <= month <= case["to"][:7]:
-            event = LIQUIDITY_EVENTS[month]
-            liq_idx = index_on_or_after(bars, event["date"])
-            liquidity_buys.append({"date": bars[liq_idx][0], "price": bars[liq_idx][4], "note": event["note"]})
 
     return {
         "key": case["key"],
@@ -281,7 +284,6 @@ def build_case(bars, pivots, cli_state, case):
         "lower": "2쌍" if bars[second][4] < bars[first][4] else "1쌍",
         "drop30": round(drop_from_peak, 3),
         "smallCycle": small_cycle,
-        "liquidityBuys": liquidity_buys,
         "startDate": bars[start_idx][0], "startNote": start_note,
         "target": target, "buy": buy,
         "steps": steps,
@@ -306,6 +308,7 @@ def main():
         "zigzagPct": ZIGZAG_PCT,
         "cliDecimals": CLI_DECIMALS,
         "secondDeclineDays": SECOND_DECLINE_DAYS,
+        "liquidityBuys": build_liquidity_buys(bars),
         "bars": [[b[0], b[4]] for b in bars],     # 일봉 종가 (차트용)
         "cases": cases,
     }
@@ -325,8 +328,9 @@ def main():
             buy_text = "2차하락대비 %s (1쌍골 %.2f 하회 %s +3일)" % (buy["date"], buy["firstPrice"], buy["crossDate"])
         else:
             buy_text = "2쌍바닥 %s" % buy["date"]
-        for lb in c["liquidityBuys"]:
-            buy_text += " | 규칙12 유동성매수 %s" % lb["date"]
+        print("      카운트 시작 %s (%s)" % (c["startDate"], c["startNote"]))
+    for lb in build_liquidity_buys(bars):
+        print("  [규칙12] 유동성매수 %s (%s)" % (lb["date"], lb["note"]))
         print("  %-16s 천장 %s | 1쌍 %s %.2f | 2쌍 %s %.2f | Case %s | 낮은쪽 %s | 신호 %s%s | 매수 %s"
               % (c["key"], c["peak"]["date"], c["first"]["date"], c["first"]["price"],
                  c["second"]["date"], c["second"]["price"], c["caseKind"], c["lower"],
