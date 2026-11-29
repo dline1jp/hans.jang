@@ -284,22 +284,26 @@ body.menu-open { overflow: hidden; }
   .market-table .mk-opt { display: none; }
 }
 @media (max-width: 700px) {
-  .market-board h2 { font-size: 22px; }
-  .market-meta { font-size: 13px; margin-bottom: 8px; }
-  .market-wrap { border-width: 2px; padding: 0 8px 4px; box-shadow: 0 4px 0 #e4d8c4; }
-  .market-table { font-size: 14px; }
-  .market-table th { padding: 6px 4px; font-size: 12px; }
-  .market-table td { padding: 5px 4px; }
+  .market-board { margin-bottom: 20px; }
+  .market-board h2 { font-size: 20px; }
+  .market-meta { font-size: 12px; margin-bottom: 6px; }
+  .market-wrap { border-width: 2px; padding: 0 4px 2px; box-shadow: 0 4px 0 #e4d8c4; }
+  .market-table { font-size: 11px; }
+  .market-table th { padding: 4px 2px; font-size: 10px; }
+  .market-table td { padding: 4px 2px; }
+  .market-table .mk-flag-cell { font-size: 11px; }
   .market-table .mk-code, .market-table .mk-vol, .market-table .mk-time { display: none; }
-  .mk-flag, .mk-coin { width: 18px; margin-right: 6px; }
-  .mk-coin { height: 18px; font-size: 11px; }
+  .market-table .mk-group-row td { padding: 4px 2px 2px; font-size: 10px; }
+  .mk-flag, .mk-coin { width: 12px; margin-right: 3px; }
+  .mk-flag { vertical-align: -2px; }
+  .mk-coin { height: 12px; font-size: 8px; vertical-align: -2px; }
 }
 </style>
 
 <style id="news-css">
 .news-board { max-width: 1400px; margin: 6px auto 34px; }
-.news-board h2 { margin: 0 0 6px; font-size: 34px; color: #1a6f8a; text-align: center; }
-.news-board .news-meta { margin: 0 0 18px; text-align: center; font-size: 17px; color: #8a8178; }
+.news-board h2 { margin: 0 0 6px; font-size: 27px; color: #1a6f8a; text-align: center; }
+.news-board .news-meta { margin: 0 0 18px; text-align: center; font-size: 14px; color: #8a8178; }
 .news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .news-card {
   background: #fffdf8; border: 3px solid #c4b39a; border-radius: 14px;
@@ -307,37 +311,47 @@ body.menu-open { overflow: hidden; }
 }
 .news-card > h3 {
   display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
-  margin: 0 0 8px; font-size: 22px; color: #008C95;
+  margin: 0 0 8px; font-size: 18px; color: #008C95;
 }
 .news-card > h3 a { color: inherit; text-decoration: none; }
 .news-card > h3 a:hover { text-decoration: underline; }
-.news-card .news-go { font-size: 14px; font-weight: 700; color: #a5988a; white-space: nowrap; }
+.news-card .news-go { font-size: 11px; font-weight: 700; color: #a5988a; white-space: nowrap; }
 .news-block + .news-block { margin-top: 10px; border-top: 1px dashed #e2d7c5; padding-top: 10px; }
-.news-block-name { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #b0641f; }
+.news-block-name { margin: 0 0 4px; font-size: 12px; font-weight: 700; color: #b0641f; }
 .news-list { list-style: none; margin: 0; padding: 0; }
-.news-list li { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; border-bottom: 1px solid #f2ebdf; min-width: 0; }
+.news-list li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid #f2ebdf; min-width: 0; }
 .news-list li:last-child { border-bottom: 0; }
 .news-list a {
-  flex: 1 1 auto; min-width: 0; color: #2c2824; text-decoration: none; font-size: 18px; line-height: 1.4;
+  flex: 1 1 auto; min-width: 0; color: #2c2824; text-decoration: none; font-size: 14px; line-height: 1.4;
   word-break: keep-all; overflow-wrap: anywhere;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .news-list a:hover { color: #008C95; text-decoration: underline; }
-.news-list .news-time { flex: 0 0 auto; color: #9a9187; font-size: 15px; white-space: nowrap; }
+.news-list .news-time { flex: 0 0 auto; color: #9a9187; font-size: 12px; white-space: nowrap; }
 .news-list .news-src { color: #b0641f; font-weight: 700; }
-.news-board .news-empty { margin: 0; padding: 8px 0; color: #8a8178; font-size: 17px; }
-.news-board .news-error { margin: 14px 0 0; text-align: center; color: #b3261e; font-size: 17px; }
+.news-board .news-empty { margin: 0; padding: 8px 0; color: #8a8178; font-size: 14px; }
+.news-board .news-error { margin: 14px 0 0; text-align: center; color: #b3261e; font-size: 14px; }
+/* 야후파이낸스 · 연합인포맥스 · 블록미디어는 10개 링크가 한 카드에 들어가도록 더 작게 */
+.news-card-compact > h3 { font-size: 16px; }
+.news-card-compact .news-block-name { font-size: 11px; }
+.news-card-compact .news-list li { padding: 4px 0; }
+.news-card-compact .news-list a { font-size: 12px; line-height: 1.35; }
+.news-card-compact .news-list .news-time { font-size: 10px; }
 @media (max-width: 1100px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
-  .news-board h2 { font-size: 22px; }
-  .news-board .news-meta { font-size: 14px; margin-bottom: 10px; }
+  .news-board h2 { font-size: 18px; }
+  .news-board .news-meta { font-size: 11px; margin-bottom: 10px; }
   .news-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .news-card { padding: 10px 12px 6px; border-width: 2px; box-shadow: 0 4px 0 #e4d8c4; }
-  .news-card > h3 { font-size: 18px; }
-  .news-card .news-go { font-size: 12px; }
-  .news-block-name { font-size: 13px; }
-  .news-list a { font-size: 16px; }
-  .news-list .news-time { font-size: 13px; }
+  .news-card > h3 { font-size: 14px; }
+  .news-card .news-go { font-size: 10px; }
+  .news-block-name { font-size: 10px; }
+  .news-list a { font-size: 13px; }
+  .news-list .news-time { font-size: 10px; }
+  .news-card-compact > h3 { font-size: 13px; }
+  .news-card-compact .news-block-name { font-size: 10px; }
+  .news-card-compact .news-list a { font-size: 11px; }
+  .news-card-compact .news-list .news-time { font-size: 9px; }
 }
 </style>
 <style id="fear-greed-css">
@@ -626,7 +640,8 @@ body.menu-open { overflow: hidden; }
     while (grid.firstChild) { grid.removeChild(grid.firstChild); }
     for (var g = 0; g < data.groups.length; g += 1) {
       var group = data.groups[g];
-      var card = make("article", "news-card");
+      var compact = group.id === "yahoo" || group.id === "einfomax" || group.id === "blockmedia";
+      var card = make("article", compact ? "news-card news-card-compact" : "news-card");
       var head = make("h3");
       head.appendChild(makeLink(group.name, group.url));
       head.appendChild(make("span", "news-go", "사이트로 ↗"));

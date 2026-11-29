@@ -4,10 +4,10 @@
     python Premium/news/update_news.py
 
 수집처 (카드에 보이는 순서)
-1. 야후파이낸스  https://feeds.finance.yahoo.com/rss/2.0/headline → 뉴스 7개 (제목·본문 한글 번역)
+1. 야후파이낸스  https://feeds.finance.yahoo.com/rss/2.0/headline → 뉴스 10개 (제목·본문 한글 번역)
 2. 연합인포맥스  https://news.einfomax.co.kr/news/articleList.html
-   - 해외주식(S1N21)·국제뉴스(S1N23) RSS 에서 오늘 주요 미국 뉴스 8개
-3. 블록미디어    https://www.blockmedia.co.kr/feed/  → 오늘 주요 뉴스 7개
+   - 해외주식(S1N21)·국제뉴스(S1N23) RSS 에서 오늘 주요 미국 뉴스 10개
+3. 블록미디어    https://www.blockmedia.co.kr/feed/  → 오늘 주요 뉴스 10개
 4. 인베스팅닷컴  https://kr.investing.com/rss/news.rss → 오늘 주요 뉴스 7개
 5. 한국경제      https://www.hankyung.com/             → 헤드라인(주요뉴스) 9개
 6. 네이버증권    https://stock.naver.com/news          → 많이 본 뉴스 4개 + 해외 뉴스 3개
@@ -212,7 +212,7 @@ def rss_items(url, headers=None):
 # ---------------------------------------------------------------- 연합인포맥스
 EINFOMAX_RSS = "https://news.einfomax.co.kr/rss/%s.xml"
 EINFOMAX_US_FEEDS = ["S1N21", "S1N23"]  # 해외주식, 국제뉴스
-EINFOMAX_LIMIT = 8  # 오늘 주요 미국 뉴스 카드에 보여줄 기사 수
+EINFOMAX_LIMIT = 10  # 오늘 주요 미국 뉴스 카드에 보여줄 기사 수
 
 
 def einfomax_feed(code):
@@ -233,6 +233,9 @@ def fetch_einfomax():
 
 
 # ------------------------------------------------------------------ 블록미디어
+BLOCKMEDIA_LIMIT = 10  # 오늘 주요 뉴스 카드에 보여줄 기사 수
+
+
 def fetch_blockmedia():
     rows = rss_items("https://www.blockmedia.co.kr/feed/")
     items = [
@@ -240,7 +243,7 @@ def fetch_blockmedia():
         for row in rows
     ]
     log("  블록미디어: 후보 %d건" % len(items))
-    return [{"name": "오늘 주요 뉴스", "items": pick(items, 7)}]
+    return [{"name": "오늘 주요 뉴스", "items": pick(items, BLOCKMEDIA_LIMIT)}]
 
 
 # ---------------------------------------------------------------- 인베스팅닷컴
@@ -317,6 +320,7 @@ YAHOO_FEEDS = [
     "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EIXIC&region=US&lang=en-US",
     "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EDJI&region=US&lang=en-US",
 ]
+YAHOO_LIMIT = 10  # 뉴스 카드에 보여줄 기사 수
 
 
 def fetch_yahoo():
@@ -326,7 +330,7 @@ def fetch_yahoo():
             items.append(make_item(row["title"], row["link"], parse_dt(row["date"]), "야후파이낸스"))
     items = dedupe(items)
     log("  야후파이낸스: 후보 %d건" % len(items))
-    return [{"name": "뉴스 (본문 한글 번역)", "items": pick(items, 7)}]
+    return [{"name": "뉴스 (본문 한글 번역)", "items": pick(items, YAHOO_LIMIT)}]
 
 
 # ------------------------------------------------------------------- 한국경제

@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29T19:15+09:00",
- "updatedLabel": "2026-11-29 19:15",
+ "updated": "2026-11-29T20:48+09:00",
+ "updatedLabel": "2026-11-29 20:48",
  "groups": [
   {
    "id": "yahoo",
@@ -10,6 +10,37 @@
     {
      "name": "뉴스 (본문 한글 번역)",
      "items": [
+      {
+       "title": "SharpLink CEO는 인류 IPO 이후 이더리움, 비트코인 ​​반등이 SpaceX 상장 이후 40% ETH 점프를 가리킬 것으로 예상합니다.",
+       "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/sharp-link-ceo-expects-ethereum-bitcoin-rally-after-anthropic-ipo-points-to-40-eth-jump-that-followed-space-x-listing/cNR5dmAR9nk?.tsrc=rss",
+       "time": "20:10",
+       "meta": "야후파이낸스",
+       "original": "SharpLink CEO Expects Ethereum, Bitcoin Rally After Anthropic IPO, Points To 40% ETH Jump That Followed SpaceX Listing"
+      },
+      {
+       "title": "하락장 공포가 다시 돌아왔습니다. 다음 경기 침체에 대비하는 방법은 다음과 같습니다.",
+       "url": "https://www.fool.com/investing/2026/11/29/bear-market-fears-are-back-heres-how-im-preparing-for-the-next-downturn/?.tsrc=rss",
+       "time": "19:51",
+       "meta": "야후파이낸스",
+       "original": "Bear Market Fears Are Back. Here's How I'm Preparing for the Next Downturn.",
+       "body": true
+      },
+      {
+       "title": "연준은 AI 붐으로 심각한 문제를 드러냈습니다. 이것은 월스트리트가 두려워하는 녹아웃 펀치입니까?",
+       "url": "https://www.fool.com/investing/2026/11/29/the-federal-reserve-just-exposed-a-major-problem-with-the-ai-boom-is-this-the-knock-out-punch-wall-street-feared/?.tsrc=rss",
+       "time": "19:43",
+       "meta": "야후파이낸스",
+       "original": "The Federal Reserve Just Exposed a Major Problem with the AI Boom. Is This the Knock-Out Punch Wall Street Feared?",
+       "body": true
+      },
+      {
+       "title": "워렌 버핏의 \"확고한 결론\"은 4단어입니다. 주식 시장의 두려움에 대한 그의 대답입니다.",
+       "url": "https://www.fool.com/investing/2026/11/29/warren-buffetts-unwavering-conclusion-is-4-words-l/?.tsrc=rss",
+       "time": "19:38",
+       "meta": "야후파이낸스",
+       "original": "Warren Buffett's \"Unwavering Conclusion\" Is 4 Words Long. It's His Answer to Stock Market Scares.",
+       "body": true
+      },
       {
        "title": "주식 시장은 145년 만에 두 번째로 뭔가를 하고 있으며, 역사는 다음에 무슨 일이 일어날지 분명하다고 말합니다.",
        "url": "https://www.fool.com/investing/2026/11/29/stock-market-2nd-time-145-years-what-happens-next/?.tsrc=rss",
@@ -56,14 +87,6 @@
        "time": "14:15",
        "meta": "야후파이낸스",
        "original": "Nvidia’s Turbulent Week Exposes Bigger Risks For Markets, El-Erian Warns — ‘Incredible Volatility’",
-       "body": true
-      },
-      {
-       "title": "워렌 버핏은 \"미스터 마켓은 당신을 안내하기 위해 존재하는 것이 아니라 당신을 섬기기 위해 존재한다\"고 말했습니다. 그것은 주식 시장 조정에 대해 내가 아는 최고의 규칙입니다.",
-       "url": "https://www.fool.com/investing/2026/11/28/warren-buffett-said-mr-market-is-there-to-serve-you-not-to-guide-you-it-s-the-best-rule-i-know-for-a-stock-market-correction/?.tsrc=rss",
-       "time": "13:43",
-       "meta": "야후파이낸스",
-       "original": "Warren Buffett Said \"Mr. Market Is There to Serve You, Not to Guide You.\" It's the Best Rule I Know for a Stock Market Correction.",
        "body": true
       }
      ]
@@ -125,6 +148,18 @@
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4446953",
        "time": "11/27 11:26",
        "meta": "연합인포맥스"
+      },
+      {
+       "title": "\"美 증시, 30% 이상 하락 위험 있는 약세장 진입 중\"",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4446951",
+       "time": "11/27 11:24",
+       "meta": "연합인포맥스"
+      },
+      {
+       "title": "日 증시, 美 휴장 속 유럽 강세장·배당 재투자에 상승 출발",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4446943",
+       "time": "11/27 11:10",
+       "meta": "연합인포맥스"
       }
      ]
     }
@@ -138,6 +173,30 @@
     {
      "name": "오늘 주요 뉴스",
      "items": [
+      {
+       "title": "XRP레저 활동 급랭⋯ 일일 결제 68% 급감",
+       "url": "https://www.blockmedia.co.kr/archives/1171904",
+       "time": "20:45",
+       "meta": "블록미디어"
+      },
+      {
+       "title": "“디지털자산법은 현대판 금난전권” …강형구 교수, 은행 과반 · 거래소 지분 제한 비판",
+       "url": "https://www.blockmedia.co.kr/archives/1171901",
+       "time": "20:37",
+       "meta": "블록미디어"
+      },
+      {
+       "title": "증안펀드 10조7600억원 가동 초읽기⋯금융사, 출자금 납입키로",
+       "url": "https://www.blockmedia.co.kr/archives/1171898",
+       "time": "20:06",
+       "meta": "블록미디어"
+      },
+      {
+       "title": "“AI가 비트코인 무력화 할 수학 난제 해결 루머” ⋯ 갤럭시 “근거 없는 추측”",
+       "url": "https://www.blockmedia.co.kr/archives/1171894",
+       "time": "19:43",
+       "meta": "블록미디어"
+      },
       {
        "title": "[코인 크라임] “몸값은 모네로로” 노르웨이 ‘2000억 자산가’ 아내 납치 미스터리",
        "url": "https://www.blockmedia.co.kr/archives/1171457",
@@ -173,12 +232,6 @@
        "url": "https://www.blockmedia.co.kr/archives/1171869",
        "time": "10:40",
        "meta": "블록미디어"
-      },
-      {
-       "title": "트럼프 WLFI · USD1에 무슨 일? 가격 급락에 상폐 주장까지",
-       "url": "https://www.blockmedia.co.kr/archives/1171863",
-       "time": "09:53",
-       "meta": "블록미디어"
       }
      ]
     }
@@ -192,6 +245,30 @@
     {
      "name": "오늘 주요 뉴스",
      "items": [
+      {
+       "title": "Tecnoglass Inc, InvestingPro 적정가치 신호 이후 65% 급등",
+       "url": "https://kr.investing.com/news/investment-ideas/article-93CH-2192331",
+       "time": "11:12",
+       "meta": "인베스팅닷컴"
+      },
+      {
+       "title": "InvestingPro 고평가 경고 후 Sitime Corporation 주가 48% 하락",
+       "url": "https://kr.investing.com/news/investment-ideas/article-93CH-2192330",
+       "time": "11:03",
+       "meta": "인베스팅닷컴"
+      },
+      {
+       "title": "OPEC+, 2027년 1분기 원유 생산 쿼터 동결 원칙적 합의 - Bloomberg",
+       "url": "https://kr.investing.com/news/economy-news/article-2192326",
+       "time": "10:37",
+       "meta": "인베스팅닷컴"
+      },
+      {
+       "title": "영국 넷플릭스·아마존 이용자도 BBC 수신료 낼 수도—선데이타임스",
+       "url": "https://kr.investing.com/news/stock-market-news/article-2192324",
+       "time": "10:27",
+       "meta": "인베스팅닷컴"
+      },
       {
        "title": "[2027 전망] ② ’돈 버는 AI’ 시험대…금융 경계령·美 301조 압박에 선 K-반도체",
        "url": "https://kr.investing.com/news/stock-market-news/article-2192321",
@@ -208,30 +285,6 @@
        "title": "영국-EU 관계 재설정 합의, GDP에 미치는 영향은?",
        "url": "https://kr.investing.com/news/stock-market-news/article-2192312",
        "time": "08:30",
-       "meta": "인베스팅닷컴"
-      },
-      {
-       "title": "증시 급락에 증시안정펀드 20조원(150억 달러)으로 확대 검토",
-       "url": "https://kr.investing.com/news/stock-market-news/article-2192310",
-       "time": "07:31",
-       "meta": "인베스팅닷컴"
-      },
-      {
-       "title": "비트코인 5만9천 달러 안팎…투자자 손실 확대에 바닥 논쟁",
-       "url": "https://kr.investing.com/news/cryptocurrency-news/article-2192308",
-       "time": "06:15",
-       "meta": "인베스팅닷컴"
-      },
-      {
-       "title": "미국 블랙프라이데이 온라인 지출 11% 증가…131억 달러로 사상 최대",
-       "url": "https://kr.investing.com/news/stock-market-news/article-2192306",
-       "time": "05:54",
-       "meta": "인베스팅닷컴"
-      },
-      {
-       "title": "[2027 전망] ① 메모리 시장 갈림길…고점론 경계 속 삼전닉스 ’D램 독주’ 지속",
-       "url": "https://kr.investing.com/news/stock-market-news/article-2192304",
-       "time": "05:11",
        "meta": "인베스팅닷컴"
       }
      ]
@@ -313,28 +366,28 @@
      "name": "많이 본 뉴스",
      "items": [
       {
-       "title": "한때 ‘수익률 1위 펀드매니저’ 김광진도 “요즘 투자 잘 안 돼”…고수마저 쩔쩔매는 급락장",
-       "url": "https://n.news.naver.com/article/011/0004687315",
-       "time": "17:21",
-       "meta": "서울경제"
+       "title": "5대 금융, 2조씩 더 내도… 시장에선 \"20조 규모로 역부족\" [증안펀드 시동]",
+       "url": "https://n.news.naver.com/article/014/0005611304",
+       "time": "18:40",
+       "meta": "파이낸셜뉴스"
+      },
+      {
+       "title": "\"돈 없으면 힘들 텐데\" 대형 기획사 틈에서 일어난 기적… 투자자 마음까지 훔쳤다[최애에 베팅]①",
+       "url": "https://n.news.naver.com/article/277/0005849265",
+       "time": "18:39",
+       "meta": "아시아경제"
+      },
+      {
+       "title": "수익률 116%→15% 급락 '반토막'…\"볼모 잡힌 코스피\" 외신도 놀랐다",
+       "url": "https://n.news.naver.com/article/215/0001274355",
+       "time": "18:34",
+       "meta": "한국경제TV"
       },
       {
        "title": "30%나 떨어졌는데, 외국인들 몰려와 ‘줍줍’…케이뱅크 MSCI 편입, 반등할까",
        "url": "https://n.news.naver.com/article/009/0005770505",
        "time": "17:12",
        "meta": "매일경제"
-      },
-      {
-       "title": "“공포에 일주일 새 48%나 뛰었다” 신고가까지…보안주 줄줄이 급등[투자360]",
-       "url": "https://n.news.naver.com/article/016/0002729987",
-       "time": "16:41",
-       "meta": "헤럴드경제"
-      },
-      {
-       "title": "[단독]집값 7% 이상 오르면 주담대 많은 은행, 자본부담 최대 1% 늘린다",
-       "url": "https://n.news.naver.com/article/008/0005447935",
-       "time": "16:30",
-       "meta": "머니투데이"
       }
      ]
     },
@@ -342,21 +395,21 @@
      "name": "해외 뉴스",
      "items": [
       {
-       "title": "타스님 통신, “호르무즈 해협에서 유조선 2척이 해군 기뢰에 부딪쳤다”",
-       "url": "https://stock.naver.com/news/worldnews/2830919?officeId=fnGuide",
-       "time": "18:58",
+       "title": "군 정보 당국에 따르면 우크라이나가 러시아 사마라 지역의 한 화학 공장을 공습했다고 한다",
+       "url": "https://stock.naver.com/news/worldnews/2830925?officeId=fnGuide",
+       "time": "20:35",
        "meta": "로이터"
       },
       {
-       "title": "극우 세력이 집권 가능성을 내다보는 가운데 스페인에서 총선이 치러진다",
-       "url": "https://stock.naver.com/news/worldnews/2830918?officeId=fnGuide",
-       "time": "18:43",
+       "title": "이란 분쟁과 생산 능력 격차가 지속되는 가운데 OPEC+는 원유 생산량을 동결할 전망",
+       "url": "https://stock.naver.com/news/worldnews/2830924?officeId=fnGuide",
+       "time": "20:28",
        "meta": "로이터"
       },
       {
-       "title": "러시아가 우크라이나 드니프로페트로우스크 주의 한 마을을 점령했다고 통신사들이 보도했다",
-       "url": "https://stock.naver.com/news/worldnews/2830917?officeId=fnGuide",
-       "time": "18:03",
+       "title": "NHC 열대 기상 전망",
+       "url": "https://stock.naver.com/news/worldnews/2830923?officeId=fnGuide",
+       "time": "20:20",
        "meta": "로이터"
       }
      ]
