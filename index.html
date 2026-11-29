@@ -280,6 +280,53 @@ body.menu-open { overflow: hidden; }
   .news-list .news-time { font-size: 13px; }
 }
 </style>
+<style id="fear-greed-css">
+.fear-greed { max-width: 1400px; margin: 10px auto 30px; }
+.fear-greed h2 { margin: 0 0 12px; font-size: 34px; color: #1a6f8a; text-align: center; }
+.fg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fg-card {
+  background: #fffdf8; border: 3px solid #c4b39a; border-radius: 14px;
+  padding: 2px 16px 10px; box-shadow: 0 6px 0 #e4d8c4; min-width: 0;
+}
+.fg-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  border-bottom: 1px solid #efe6d6; padding-bottom: 4px;
+}
+.fg-head h3 { margin: 6px 0 2px; font-size: 22px; color: #008C95; }
+.fg-head a { font-size: 14px; font-weight: 700; color: #a5988a; text-decoration: none; white-space: nowrap; }
+.fg-head a:hover { color: #008C95; text-decoration: underline; }
+.fg-sub { margin: 4px 0 0; font-size: 14px; color: #8a8178; }
+.fg-sub strong { font-weight: 700; }
+.fg-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 10px; align-items: center; }
+.fg-gauge svg { display: block; width: 100%; height: auto; }
+.fg-hist { list-style: none; margin: 0; padding: 0; }
+.fg-hist li {
+  display: flex; align-items: center; gap: 8px; padding: 6px 0;
+  border-bottom: 1px solid #f2ebdf; min-width: 0;
+}
+.fg-hist li:last-child { border-bottom: 0; }
+.fg-hist .fg-label { flex: 1 1 auto; font-size: 14px; color: #8a8178; white-space: nowrap; }
+.fg-hist .fg-val { font-size: 17px; font-weight: 700; color: #2c2824; text-align: right; line-height: 1.15; }
+.fg-hist .fg-val em { display: block; font-style: normal; font-size: 12px; font-weight: 700; }
+.fg-dot {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border: 2px solid #ccc; border-radius: 50%;
+  font-size: 13px; font-weight: 700; background: #fff;
+}
+.fg-foot { margin: 6px 0 0; font-size: 13px; color: #9a9187; text-align: right; }
+.fg-wait { display: block; padding: 18px 0; font-size: 14px; color: #8a8178; text-align: center; }
+@media (max-width: 1000px) { .fg-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .fear-greed h2 { font-size: 22px; }
+  .fg-card { padding: 2px 10px 8px; border-width: 2px; box-shadow: 0 4px 0 #e4d8c4; }
+  .fg-head h3 { font-size: 18px; }
+  .fg-head a { font-size: 12px; }
+  .fg-sub { font-size: 13px; }
+  .fg-hist .fg-label { font-size: 13px; }
+  .fg-hist .fg-val { font-size: 15px; }
+  .fg-dot { width: 26px; height: 26px; font-size: 12px; }
+}
+</style>
 </head> <body>
 <div class="menu-bar">
   <button type="button" class="hamburger" id="hamburger" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="menu-panel">
@@ -459,6 +506,194 @@ body.menu-open { overflow: hidden; }
       <p class="error" id="error" hidden></p>
     </section>
   </div>
+<section class="fear-greed" aria-labelledby="fg-title">
+  <h2 id="fg-title">공포·탐욕 지수</h2>
+  <div class="fg-grid">
+    <article class="fg-card">
+      <div class="fg-head">
+        <h3>CNN Fear &amp; Greed</h3>
+        <a href="https://edition.cnn.com/markets/fear-and-greed" target="_blank" rel="noopener">CNN ↗</a>
+      </div>
+      <p class="fg-sub" id="fg-cnn-sub">미국 증시 투자심리</p>
+      <div class="fg-body">
+        <div class="fg-gauge" id="fg-cnn-gauge"><span class="fg-wait">불러오는 중</span></div>
+        <ul class="fg-hist" id="fg-cnn-hist"></ul>
+      </div>
+      <p class="fg-foot" id="fg-cnn-foot">매일 자동 갱신</p>
+    </article>
+    <article class="fg-card">
+      <div class="fg-head">
+        <h3>Crypto Fear &amp; Greed</h3>
+        <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me ↗</a>
+      </div>
+      <p class="fg-sub" id="fg-crypto-sub">가상자산 투자심리</p>
+      <div class="fg-body">
+        <div class="fg-gauge" id="fg-crypto-gauge"><span class="fg-wait">불러오는 중</span></div>
+        <ul class="fg-hist" id="fg-crypto-hist"></ul>
+      </div>
+      <p class="fg-foot" id="fg-crypto-foot">매일 자동 갱신</p>
+    </article>
+  </div>
+</section>
+<script src="Premium/news/fear-greed.js"></script>
+<script>
+(function () {
+  var data = window.HANS_FEAR_GREED;
+  var cnnBox = document.getElementById("fg-cnn-gauge");
+  var cnnHist = document.getElementById("fg-cnn-hist");
+  var cnnSub = document.getElementById("fg-cnn-sub");
+  var cnnFoot = document.getElementById("fg-cnn-foot");
+  var crBox = document.getElementById("fg-crypto-gauge");
+  var crHist = document.getElementById("fg-crypto-hist");
+  var crSub = document.getElementById("fg-crypto-sub");
+  var crFoot = document.getElementById("fg-crypto-foot");
+  if (!cnnBox || !crBox) { return; }
+
+  var TONE = {
+    "extreme fear": "#c0392b",
+    "fear": "#d9704f",
+    "neutral": "#8f8f8f",
+    "greed": "#4f9b52",
+    "extreme greed": "#2f7d3a"
+  };
+
+  function tone(rating) { return TONE[String(rating || "").toLowerCase()] || "#8f8f8f"; }
+
+  function polar(cx, cy, r, deg) {
+    var rad = deg * Math.PI / 180;
+    return { x: cx + r * Math.cos(rad), y: cy - r * Math.sin(rad) };
+  }
+
+  // 180도(왼쪽)에서 0도(오른쪽)로 가는 반원 호를 그립니다.
+  function arc(cx, cy, r, from, to) {
+    var a = polar(cx, cy, r, from);
+    var b = polar(cx, cy, r, to);
+    return "M" + a.x.toFixed(2) + " " + a.y.toFixed(2) +
+      "A" + r + " " + r + " 0 0 1 " + b.x.toFixed(2) + " " + b.y.toFixed(2);
+  }
+
+  function angle(score) {
+    var value = Math.max(0, Math.min(100, Number(score) || 0));
+    return 180 - value * 1.8;
+  }
+
+  function empty() {
+    return '<span class="fg-wait">지수 준비 중 · 잠시 후 새로고침</span>';
+  }
+
+  var BANDS = [
+    { min: 0, max: 24, from: 180, to: 136.8, color: "#f3a7a3", text: "#7a2f2b", label: "EXT. FEAR" },
+    { min: 25, max: 44, from: 135, to: 100.8, color: "#f6cfc8", text: "#7a2f2b", label: "FEAR" },
+    { min: 45, max: 55, from: 99, to: 81, color: "#e2e2e2", text: "#6d6d6d", label: "NEUTRAL" },
+    { min: 56, max: 75, from: 79.2, to: 45, color: "#bdd9b4", text: "#2f5c33", label: "GREED" },
+    { min: 76, max: 100, from: 43.2, to: 0, color: "#8ac888", text: "#2f5c33", label: "EXT. GREED" }
+  ];
+
+  var RATING_INDEX = { "extreme fear": 0, "fear": 1, "neutral": 2, "greed": 3, "extreme greed": 4 };
+
+  function cnnGauge(card) {
+    var cx = 170, cy = 138, r = 118;
+    var out = ['<svg viewBox="0 0 340 186" role="img" aria-label="CNN 공포·탐욕 지수 ' + Math.round(card.score) + '">'];
+    var active = RATING_INDEX[String(card.rating || "").toLowerCase()];
+    if (typeof active !== "number") {
+      active = 0;
+      BANDS.forEach(function (band, index) {
+        if (card.score >= band.min && card.score <= band.max) { active = index; }
+      });
+    }
+    BANDS.forEach(function (band, index) {
+      out.push('<path d="' + arc(cx, cy, r, band.from - 0.7, band.to + 0.7) + '" fill="none" stroke="' +
+        (index === active ? band.color : "#ededed") + '" stroke-width="34"/>');
+    });
+    BANDS.forEach(function (band, index) {
+      var mid = (band.from + band.to) / 2;
+      var p = polar(cx, cy, r, mid);
+      var rot = Math.atan2(Math.cos(mid * Math.PI / 180), Math.sin(mid * Math.PI / 180)) * 180 / Math.PI;
+      var on = index === active;
+      out.push('<text x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) +
+        '" transform="rotate(' + rot.toFixed(1) + ' ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')"' +
+        ' text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif"' +
+        ' font-size="9.5" font-weight="700" letter-spacing="0.2" fill="' + (on ? band.text : "#9a9a9a") + '">' +
+        band.label + '</text>');
+    });
+    var tip = polar(cx, cy, r - 10, angle(card.score));
+    out.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + tip.x.toFixed(1) + '" y2="' + tip.y.toFixed(1) +
+      '" stroke="#1b1b1b" stroke-width="6" stroke-linecap="round"/>');
+    out.push('<text x="' + cx + '" y="' + (cy + 34) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"' +
+      ' font-size="34" font-weight="700" fill="#1b1b1b">' + Math.round(card.score) + '</text>');
+    out.push('<text x="' + (cx - r) + '" y="' + (cy + 34) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"' +
+      ' font-size="13" fill="#9a9a9a">0</text>');
+    out.push('<text x="' + (cx + r) + '" y="' + (cy + 34) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"' +
+      ' font-size="13" fill="#9a9a9a">100</text>');
+    out.push('</svg>');
+    return out.join("");
+  }
+  function cryptoGauge(card) {
+    var cx = 170, cy = 132, r = 118;
+    var out = ['<svg viewBox="0 0 340 180" role="img" aria-label="크립토 공포·탐욕 지수 ' + card.value + '">'];
+    out.push('<defs><linearGradient id="fgCryptoGrad" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#c8451f"/><stop offset="0.28" stop-color="#e2752f"/>' +
+      '<stop offset="0.5" stop-color="#eec93f"/><stop offset="0.72" stop-color="#c6dd63"/>' +
+      '<stop offset="1" stop-color="#4aa83f"/></linearGradient></defs>');
+    out.push('<path d="' + arc(cx, cy, r, 180, 0) + '" fill="none" stroke="url(#fgCryptoGrad)" stroke-width="17"/>');
+    var tip = polar(cx, cy, r * 0.74, angle(card.value));
+    out.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + tip.x.toFixed(1) + '" y2="' + tip.y.toFixed(1) +
+      '" stroke="#b3b3b3" stroke-width="6" stroke-linecap="round"/>');
+    out.push('<circle cx="' + tip.x.toFixed(1) + '" cy="' + tip.y.toFixed(1) +
+      '" r="9" fill="#ffffff" stroke="#b3b3b3" stroke-width="3"/>');
+    out.push('<text x="' + cx + '" y="' + (cy + 42) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"' +
+      ' font-size="40" font-weight="700" fill="#2b2b2b">' + card.value + '</text>');
+    out.push('</svg>');
+    return out.join("");
+  }
+
+  function histList(box, rows, decimals) {
+    box.innerHTML = rows.map(function (row) {
+      var point = row[1];
+      if (!point) { return ""; }
+      var color = tone(point.rating);
+      var shown = decimals ? Number(point.value).toFixed(1) : String(point.value);
+      return '<li><span class="fg-label">' + row[0] + '</span>' +
+        '<span class="fg-val">' + shown + '<em style="color:' + color + '">' + point.ratingKo + '</em></span>' +
+        '<span class="fg-dot" style="border-color:' + color + ';color:' + color + '">' +
+        Math.round(Number(point.value)) + '</span></li>';
+    }).join("");
+  }
+
+  var cnn = data && data.cnn;
+  var crypto = data && data.crypto;
+
+  if (cnn) {
+    cnnBox.innerHTML = cnnGauge(cnn);
+    cnnSub.innerHTML = '미국 증시 투자심리 · <strong style="color:' + tone(cnn.rating) + '">' + cnn.ratingKo + '</strong>';
+    cnnFoot.textContent = (cnn.asof ? cnn.asof + ' 기준 · ' : '') + '매일 자동 갱신';
+    histList(cnnHist, [
+      ["지난 종가", cnn.previousClose],
+      ["1주 전", cnn.previous1Week],
+      ["1달 전", cnn.previous1Month],
+      ["1년 전", cnn.previous1Year]
+    ], true);
+  } else {
+    cnnBox.innerHTML = empty();
+    cnnHist.innerHTML = "";
+  }
+
+  if (crypto) {
+    crBox.innerHTML = cryptoGauge(crypto);
+    crSub.innerHTML = '가상자산 투자심리 · <strong style="color:' + tone(crypto.rating) + '">' + crypto.ratingKo + '</strong>';
+    crFoot.textContent = (crypto.asof ? crypto.asof + ' 기준 · ' : '') + '매일 자동 갱신';
+    histList(crHist, [
+      ["지금", crypto.now],
+      ["어제", crypto.yesterday],
+      ["1주 전", crypto.lastWeek],
+      ["1달 전", crypto.lastMonth]
+    ], false);
+  } else {
+    crBox.innerHTML = empty();
+    crHist.innerHTML = "";
+  }
+})();
+</script>
 <section class="cycle-now" aria-label="현재 경기 상태">
   <h2><a href="Premium/cycle/index.html" target="_blank">현재 경기 상태</a></h2>
   <div class="cycle-now-grid" id="cycle-now">

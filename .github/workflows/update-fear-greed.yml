@@ -1,0 +1,27 @@
+name: Update fear and greed gauges
+on:
+  workflow_dispatch:
+  schedule:
+    # 매일 01:10 UTC = 10:10 KST. CNN(미국장 마감 후)과 크립토(자정 UTC) 값이 모두 갱신된 뒤 실행합니다.
+    - cron: "10 1 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: update-fear-greed
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python Premium/news/update_fear_greed.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Premium/news/fear-greed.js
+          git diff --cached --quiet || git commit -m "Update fear and greed gauges"
+          git push
