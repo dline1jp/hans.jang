@@ -131,6 +131,394 @@
       window.HansStockSearch.attach({ input: input, url: "stock/index.json" });
     }());
   </script>
+<style id="moved-css">
+  /* 시장 개요 · 공포탐욕지수 · CME FedWatch — 홈에서 이동 (다크 테마) */
+  .market-board, .fear-greed { max-width: 1100px; margin: 18px auto 0; }
+  .market-board h2, .fear-greed h2 { margin: 0 0 6px; font-size: 24px; color: #FFFFE0; text-align: center; }
+  .market-meta { margin: 0 0 10px; text-align: center; font-size: 13px; color: #aaa; }
+  .market-meta a { color: #ffd76a; font-weight: 700; text-decoration: none; }
+  .market-meta a:hover { text-decoration: underline; }
+  .market-wrap { background: #171717; border: 1px solid #444; border-radius: 12px; padding: 0 10px 4px; overflow-x: auto; }
+  .market-table { width: 100%; border-collapse: collapse; font-size: 15px; color: #eee; }
+  .market-table th { padding: 8px 6px; font-size: 12px; font-weight: 700; color: #D8C0FF; border-bottom: 1px solid #444; white-space: nowrap; }
+  .market-table td { padding: 5px 6px; border-bottom: 1px solid #2b2b2b; white-space: nowrap; vertical-align: middle; }
+  .market-table tbody tr:last-child td { border-bottom: 0; }
+  .market-table .mk-flag-cell { text-align: left; font-weight: 700; color: #fff; }
+  .market-table .mk-code { color: #8f8f8f; font-size: 12px; }
+  .market-table th.mk-code { text-align: left; }
+  .market-table .mk-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .market-table .mk-group-row td { padding: 6px 6px 4px; background: #202020; color: #f7dc6f; font-size: 12px; font-weight: 700; letter-spacing: 0.2px; }
+  .mk-flag { width: 21px; height: auto; border-radius: 2px; margin-right: 8px; vertical-align: -1px; }
+  .mk-coin { display: inline-flex; align-items: center; justify-content: center; width: 21px; height: 21px; margin-right: 8px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 700; vertical-align: -4px; }
+  .mk-coin-btc { background: #f7931a; }
+  .mk-coin-eth { background: #627eea; }
+  .mk-up { color: #ff8a8a; font-weight: 700; }
+  .mk-down { color: #7fb2ff; font-weight: 700; }
+  .mk-flat { color: #999; }
+  .market-board .market-error { margin: 10px 0 0; text-align: center; color: #ff8a8a; font-size: 15px; }
+  .fear-greed { margin-top: 22px; }
+  .fg-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; }
+  .fg-card { background: #1b1b1b; border: 1px solid #444; border-radius: 12px; padding: 4px 14px 10px; min-width: 0; display: flex; flex-direction: column; }
+  .fg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; border-bottom: 1px solid #333; padding-bottom: 4px; }
+  .fg-head h3 { margin: 6px 0 2px; font-size: 18px; color: #D8C0FF; }
+  .fg-head a { font-size: 13px; font-weight: 700; color: #9aa0a6; text-decoration: none; white-space: nowrap; }
+  .fg-head a:hover { color: #ffd76a; text-decoration: underline; }
+  .fg-sub { margin: 6px 0 0; font-size: 13px; color: #bbb; }
+  .fg-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 10px; align-items: center; }
+  .fg-gauge svg { display: block; width: 100%; height: auto; }
+  .fg-hist { list-style: none; margin: 0; padding: 0; }
+  .fg-hist li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #2b2b2b; min-width: 0; }
+  .fg-hist li:last-child { border-bottom: 0; }
+  .fg-hist .fg-label { flex: 1 1 auto; font-size: 13px; color: #aaa; white-space: nowrap; }
+  .fg-hist .fg-val { font-size: 16px; font-weight: 700; color: #fff; text-align: right; line-height: 1.15; }
+  .fg-hist .fg-val em { display: block; font-style: normal; font-size: 11px; font-weight: 700; }
+  .fg-dot { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 2px solid #555; border-radius: 50%; font-size: 12px; font-weight: 700; background: #111; }
+  .fg-foot { margin: 6px 0 0; font-size: 12px; color: #8f8f8f; text-align: right; }
+  .fg-wait { display: block; padding: 18px 0; font-size: 13px; color: #aaa; text-align: center; }
+  .fg-card--fedwatch .fg-foot { margin-top: auto; }
+  .fg-fedwatch { display: block; margin: 10px 0 8px; }
+  .fg-fedwatch img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #444; border-radius: 8px; }
+  @media (max-width: 1000px) { .fg-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 800px) {
+    .market-board h2, .fear-greed h2 { font-size: 19px; }
+    .market-meta { font-size: 12px; margin-bottom: 8px; }
+    .market-wrap { padding: 0 6px 4px; }
+    .market-table { font-size: 12px; }
+    .market-table th { padding: 5px 3px; font-size: 10px; }
+    .market-table td { padding: 4px 3px; }
+    .market-table .mk-opt, .market-table .mk-code, .market-table .mk-vol, .market-table .mk-time { display: none; }
+    .market-table .mk-flag-cell { font-size: 12px; }
+    .market-table .mk-group-row td { font-size: 11px; padding: 5px 3px 3px; }
+    .mk-flag { width: 15px; margin-right: 5px; }
+    .mk-coin { width: 15px; height: 15px; font-size: 9px; margin-right: 5px; vertical-align: -3px; }
+    .fg-head h3 { font-size: 16px; }
+    .fg-body { grid-template-columns: minmax(0, 1fr); }
+    .fg-hist .fg-val { font-size: 15px; }
+  }
+</style>
+<section class="market-board" aria-labelledby="market-title">
+    <h2 id="market-title">시장 개요</h2>
+    <p class="market-meta"><span id="market-stamp">불러오는 중</span> · 매일 자동 갱신 · 종목 구성 <a href="https://kr.investing.com/" target="_blank" rel="noopener">investing.com</a> 기준</p>
+    <div class="market-wrap">
+      <table class="market-table">
+        <thead>
+          <tr>
+            <th scope="col" class="mk-flag-cell">종목</th>
+            <th scope="col" class="mk-code">기호</th>
+            <th scope="col" class="mk-num">종가</th>
+            <th scope="col" class="mk-num mk-opt">시가</th>
+            <th scope="col" class="mk-num mk-opt">고가</th>
+            <th scope="col" class="mk-num mk-opt">저가</th>
+            <th scope="col" class="mk-num">변동</th>
+            <th scope="col" class="mk-num">변동%</th>
+            <th scope="col" class="mk-num mk-vol">거래량</th>
+            <th scope="col" class="mk-num mk-time">시간</th>
+          </tr>
+        </thead>
+        <tbody id="market-body"></tbody>
+      </table>
+    </div>
+    <p class="market-error" id="market-error" hidden>시세를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>
+  </section>
+  <script src="/Premium/market/market-data.js"></script>
+  <script>
+  (function () {
+    var DATA = window.HANS_MARKET;
+    var body = document.getElementById("market-body");
+    var stamp = document.getElementById("market-stamp");
+    var errorBox = document.getElementById("market-error");
+    if (!body) { return; }
+
+    function esc(text) {
+      return String(text == null ? "" : text).replace(/[&<>"]/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+      });
+    }
+    function num(value, digits) {
+      if (value === null || value === undefined) { return "-"; }
+      return Number(value).toLocaleString("en-US", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      });
+    }
+    function signed(value, digits) {
+      if (value === null || value === undefined) { return "-"; }
+      var text = num(Math.abs(value), digits);
+      if (Math.abs(value) < Math.pow(10, -digits) / 2) { return text; }
+      return (value > 0 ? "+" : "-") + text;
+    }
+    function tone(value) {
+      if (value === null || value === undefined || Math.abs(value) < 0.0000001) { return "mk-flat"; }
+      return value > 0 ? "mk-up" : "mk-down";
+    }
+    function compact(value) {
+      if (!value) { return "-"; }
+      if (value >= 1e9) { return (value / 1e9).toFixed(2) + "B"; }
+      if (value >= 1e6) { return (value / 1e6).toFixed(2) + "M"; }
+      if (value >= 1e3) { return (value / 1e3).toFixed(2) + "K"; }
+      return String(value);
+    }
+    function mark(row) {
+      if (row.flag) {
+        var code = esc(row.flag);
+        return '<img class="mk-flag" src="https://flagcdn.com/w40/' + code + '.png"' +
+          ' srcset="https://flagcdn.com/w80/' + code + '.png 2x" width="21" height="16"' +
+          ' alt="" loading="lazy" decoding="async">';
+      }
+      var glyph = row.icon === "btc" ? "\u20BF" : (row.icon === "eth" ? "\u039E" : "\u2022");
+      return '<span class="mk-coin mk-coin-' + esc(row.icon || "etc") + '">' + glyph + "</span>";
+    }
+    function rowHtml(row) {
+      var digits = row.digits || 2;
+      var cls = tone(row.change);
+      return "<tr>" +
+        '<td class="mk-flag-cell">' + mark(row) + esc(row.name) + "</td>" +
+        '<td class="mk-code">' + esc(row.code) + "</td>" +
+        '<td class="mk-num">' + num(row.price, digits) + "</td>" +
+        '<td class="mk-num mk-opt">' + num(row.open, digits) + "</td>" +
+        '<td class="mk-num mk-opt">' + num(row.high, digits) + "</td>" +
+        '<td class="mk-num mk-opt">' + num(row.low, digits) + "</td>" +
+        '<td class="mk-num ' + cls + '">' + signed(row.change, digits) + "</td>" +
+        '<td class="mk-num ' + cls + '">' + signed(row.changePct, 3) + "%</td>" +
+        '<td class="mk-num mk-vol">' + compact(row.volume) + "</td>" +
+        '<td class="mk-num mk-time">' + esc(row.time || "-") + "</td>" +
+        "</tr>";
+    }
+
+    if (!DATA || !DATA.rows || !DATA.rows.length) {
+      if (stamp) { stamp.textContent = "시세 준비 중"; }
+      body.innerHTML = '<tr><td colspan="10" class="mk-flat" style="text-align:center;padding:16px 0">' +
+        "시세를 준비 중입니다. 매일 자동으로 갱신됩니다.</td></tr>";
+      return;
+    }
+
+    var titles = {};
+    (DATA.groups || []).forEach(function (group) { titles[group.id] = group.title; });
+    var html = "";
+    var current = null;
+    DATA.rows.forEach(function (row) {
+      if (row.group && row.group !== current) {
+        current = row.group;
+        html += '<tr class="mk-group-row"><td colspan="10">' +
+          esc(titles[current] || current) + "</td></tr>";
+      }
+      html += rowHtml(row);
+    });
+    body.innerHTML = html;
+    if (stamp) { stamp.textContent = (DATA.updated || "") + " 기준"; }
+    if (errorBox) { errorBox.hidden = true; }
+  })();
+  </script>
+  <section class="fear-greed" aria-labelledby="fg-title">
+    <h2 id="fg-title">공포·탐욕 지수</h2>
+    <div class="fg-grid">
+      <article class="fg-card">
+        <div class="fg-head">
+          <h3>CNN Fear &amp; Greed</h3>
+          <a href="https://edition.cnn.com/markets/fear-and-greed" target="_blank" rel="noopener">CNN ↗</a>
+        </div>
+        <p class="fg-sub" id="fg-cnn-sub">미국 증시 투자심리</p>
+        <div class="fg-body">
+          <div class="fg-gauge" id="fg-cnn-gauge"><span class="fg-wait">불러오는 중</span></div>
+          <ul class="fg-hist" id="fg-cnn-hist"></ul>
+        </div>
+        <p class="fg-foot" id="fg-cnn-foot">매일 자동 갱신</p>
+      </article>
+      <article class="fg-card">
+        <div class="fg-head">
+          <h3>Crypto Fear &amp; Greed</h3>
+          <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me ↗</a>
+        </div>
+        <p class="fg-sub" id="fg-crypto-sub">가상자산 투자심리</p>
+        <div class="fg-body">
+          <div class="fg-gauge" id="fg-crypto-gauge"><span class="fg-wait">불러오는 중</span></div>
+          <ul class="fg-hist" id="fg-crypto-hist"></ul>
+        </div>
+        <p class="fg-foot" id="fg-crypto-foot">매일 자동 갱신</p>
+      </article>
+      <article class="fg-card fg-card--fedwatch">
+        <div class="fg-head">
+          <h3>CME FedWatch</h3>
+          <a href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool?redirect=/trading/interest-rates/countdown-to-fomc.html" target="_blank" rel="noopener">CME ↗</a>
+        </div>
+        <p class="fg-sub">연준 회의별 금리 확률</p>
+        <a class="fg-fedwatch" href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool?redirect=/trading/interest-rates/countdown-to-fomc.html" target="_blank" rel="noopener">
+          <img src="/Premium/market/fedwatch.png" alt="CME FedWatch 연준 회의별 금리 확률 표">
+        </a>
+        <p class="fg-foot">매일 자동 갱신</p>
+      </article>
+    </div>
+  </section>
+  <script src="/Premium/news/fear-greed.js"></script>
+  <script>
+  (function () {
+    var data = window.HANS_FEAR_GREED;
+    var cnnBox = document.getElementById("fg-cnn-gauge");
+    var cnnHist = document.getElementById("fg-cnn-hist");
+    var cnnSub = document.getElementById("fg-cnn-sub");
+    var cnnFoot = document.getElementById("fg-cnn-foot");
+    var crBox = document.getElementById("fg-crypto-gauge");
+    var crHist = document.getElementById("fg-crypto-hist");
+    var crSub = document.getElementById("fg-crypto-sub");
+    var crFoot = document.getElementById("fg-crypto-foot");
+    if (!cnnBox || !crBox) { return; }
+
+    var TONE = {
+      "extreme fear": "#c0392b",
+      "fear": "#d9704f",
+      "neutral": "#8f8f8f",
+      "greed": "#4f9b52",
+      "extreme greed": "#2f7d3a"
+    };
+
+    function tone(rating) { return TONE[String(rating || "").toLowerCase()] || "#8f8f8f"; }
+
+    function polar(cx, cy, r, deg) {
+      var rad = deg * Math.PI / 180;
+      return { x: cx + r * Math.cos(rad), y: cy - r * Math.sin(rad) };
+    }
+
+    // 180도(왼쪽)에서 0도(오른쪽)로 가는 반원 호를 그립니다.
+    function arc(cx, cy, r, from, to) {
+      var a = polar(cx, cy, r, from);
+      var b = polar(cx, cy, r, to);
+      return "M" + a.x.toFixed(2) + " " + a.y.toFixed(2) +
+        "A" + r + " " + r + " 0 0 1 " + b.x.toFixed(2) + " " + b.y.toFixed(2);
+    }
+
+    function angle(score) {
+      var value = Math.max(0, Math.min(100, Number(score) || 0));
+      return 180 - value * 1.8;
+    }
+
+    function empty() {
+      return '<span class="fg-wait">지수 준비 중 · 잠시 후 새로고침</span>';
+    }
+
+    var BANDS = [
+      { min: 0, max: 24, from: 180, to: 136.8, color: "#f3a7a3", text: "#ffd9d6", label: "EXT. FEAR" },
+      { min: 25, max: 44, from: 135, to: 100.8, color: "#f6cfc8", text: "#ffe4df", label: "FEAR" },
+      { min: 45, max: 55, from: 99, to: 81, color: "#e2e2e2", text: "#f0f0f0", label: "NEUTRAL" },
+      { min: 56, max: 75, from: 79.2, to: 45, color: "#bdd9b4", text: "#e2f3dd", label: "GREED" },
+      { min: 76, max: 100, from: 43.2, to: 0, color: "#8ac888", text: "#dff2dd", label: "EXT. GREED" }
+    ];
+
+    var RATING_INDEX = { "extreme fear": 0, "fear": 1, "neutral": 2, "greed": 3, "extreme greed": 4 };
+
+    function cnnGauge(card) {
+      var cx = 170, cy = 138, r = 118;
+      var out = ['<svg viewBox="0 0 340 186" role="img" aria-label="CNN 공포·탐욕 지수 ' + Math.round(card.score) + '">'];
+      var active = RATING_INDEX[String(card.rating || "").toLowerCase()];
+      if (typeof active !== "number") {
+        active = 0;
+        BANDS.forEach(function (band, index) {
+          if (card.score >= band.min && card.score <= band.max) { active = index; }
+        });
+      }
+      BANDS.forEach(function (band, index) {
+        out.push('<path d="' + arc(cx, cy, r, band.from - 0.7, band.to + 0.7) + '" fill="none" stroke="' +
+          (index === active ? band.color : "#3a3a3a") + '" stroke-width="34"/>');
+      });
+      BANDS.forEach(function (band, index) {
+        var mid = (band.from + band.to) / 2;
+        var p = polar(cx, cy, r, mid);
+        var rot = Math.atan2(Math.cos(mid * Math.PI / 180), Math.sin(mid * Math.PI / 180)) * 180 / Math.PI;
+        var on = index === active;
+        out.push('<text x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) +
+          '" transform="rotate(' + rot.toFixed(1) + ' ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')"' +
+          ' text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif"' +
+          ' font-size="9.5" font-weight="700" letter-spacing="0.2" fill="' + (on ? band.text : "#8f8f8f") + '">' +
+          band.label + '</text>');
+      });
+      var tip = polar(cx, cy, r - 10, angle(card.score));
+      out.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + tip.x.toFixed(1) + '" y2="' + tip.y.toFixed(1) +
+        '" stroke="#f2f2f2" stroke-width="6" stroke-linecap="round"/>');
+      out.push('<text x="' + cx + '" y="' + (cy + 34) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"' +
+        ' font-size="34" font-weight="700" fill="#ffffff">' + Math.round(card.score) + '</text>');
+      out.push('<text x="' + (cx - r) + '" y="' + (cy + 34) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"' +
+        ' font-size="13" fill="#9a9a9a">0</text>');
+      out.push('<text x="' + (cx + r) + '" y="' + (cy + 34) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"' +
+        ' font-size="13" fill="#9a9a9a">100</text>');
+      out.push('</svg>');
+      return out.join("");
+    }
+    function cryptoGauge(card) {
+      var cx = 170, cy = 132, r = 118;
+      var out = ['<svg viewBox="0 0 340 180" role="img" aria-label="크립토 공포·탐욕 지수 ' + card.value + '">'];
+      out.push('<defs><linearGradient id="fgCryptoGrad" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#c8451f"/><stop offset="0.28" stop-color="#e2752f"/>' +
+        '<stop offset="0.5" stop-color="#eec93f"/><stop offset="0.72" stop-color="#c6dd63"/>' +
+        '<stop offset="1" stop-color="#4aa83f"/></linearGradient></defs>');
+      out.push('<path d="' + arc(cx, cy, r, 180, 0) + '" fill="none" stroke="url(#fgCryptoGrad)" stroke-width="17"/>');
+      var tip = polar(cx, cy, r * 0.74, angle(card.value));
+      out.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + tip.x.toFixed(1) + '" y2="' + tip.y.toFixed(1) +
+        '" stroke="#dddddd" stroke-width="6" stroke-linecap="round"/>');
+      out.push('<circle cx="' + tip.x.toFixed(1) + '" cy="' + tip.y.toFixed(1) +
+        '" r="9" fill="#111111" stroke="#dddddd" stroke-width="3"/>');
+      out.push('<text x="' + cx + '" y="' + (cy + 42) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"' +
+        ' font-size="40" font-weight="700" fill="#ffffff">' + card.value + '</text>');
+      out.push('</svg>');
+      return out.join("");
+    }
+
+    function histList(box, rows, decimals) {
+      box.innerHTML = rows.map(function (row) {
+        var point = row[1];
+        if (!point) { return ""; }
+        var color = tone(point.rating);
+        var shown = decimals ? Number(point.value).toFixed(1) : String(point.value);
+        return '<li><span class="fg-label">' + row[0] + '</span>' +
+          '<span class="fg-val">' + shown + '<em style="color:' + color + '">' + point.ratingKo + '</em></span>' +
+          '<span class="fg-dot" style="border-color:' + color + ';color:' + color + '">' +
+          Math.round(Number(point.value)) + '</span></li>';
+      }).join("");
+    }
+    var cnn = data && data.cnn;
+    var crypto = data && data.crypto;
+
+    if (cnn) {
+      cnnBox.innerHTML = cnnGauge(cnn);
+      cnnSub.innerHTML = '미국 증시 투자심리 · <strong style="color:' + tone(cnn.rating) + '">' + cnn.ratingKo + '</strong>';
+      cnnFoot.textContent = (cnn.asof ? cnn.asof + ' 기준 · ' : '') + '매일 자동 갱신';
+      histList(cnnHist, [
+        ["지난 종가", cnn.previousClose],
+        ["1주 전", cnn.previous1Week],
+        ["1달 전", cnn.previous1Month],
+        ["1년 전", cnn.previous1Year]
+      ], true);
+    } else {
+      cnnBox.innerHTML = empty();
+      cnnHist.innerHTML = "";
+    }
+
+    if (crypto) {
+      crBox.innerHTML = cryptoGauge(crypto);
+      crSub.innerHTML = '가상자산 투자심리 · <strong style="color:' + tone(crypto.rating) + '">' + crypto.ratingKo + '</strong>';
+      crFoot.textContent = (crypto.asof ? crypto.asof + ' 기준 · ' : '') + '매일 자동 갱신';
+      histList(crHist, [
+        ["지금", crypto.now],
+        ["어제", crypto.yesterday],
+        ["1주 전", crypto.lastWeek],
+        ["1달 전", crypto.lastMonth]
+      ], false);
+    } else {
+      crBox.innerHTML = empty();
+      crHist.innerHTML = "";
+    }
+
+    // FedWatch 표는 매일 새 이미지로 바뀌므로, 하루에 한 번만 새로 받도록 날짜 키를 붙입니다.
+    var fedwatch = document.querySelector(".fg-fedwatch img");
+    if (fedwatch) {
+      var today = new Date();
+      var stamp = today.getFullYear() +
+        ("0" + (today.getMonth() + 1)).slice(-2) +
+        ("0" + today.getDate()).slice(-2);
+      fedwatch.src = "/Premium/market/fedwatch.png?v=" + stamp;
+    }
+  })();
+  </script>
+
+
   <h1>한스장 시크리컬 200주 매수타점(단 버블기는 예외)</h1>
   <!-- NOTE_START -->
 <p class="note">기준일 2026-11-27. 시세가 200주 이동평균선에 접근할수록 확률이 높아지고, 200주선 아래로 내려오면 100%입니다. 시세가 200주선에 내려오면 분할 매수를 검토할 수 있습니다. </p>
