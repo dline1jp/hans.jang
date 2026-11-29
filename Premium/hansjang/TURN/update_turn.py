@@ -12,7 +12,7 @@
      - Case B(4개월 이하 또는 18개월 이상): 1쌍이 더 낮음.
   5. 계단식 하락법: 일봉 하락률을 절대치 크기순으로 카운트(1단계=최대 하락, 2단계=2번째 ...).
   6. CLI 2달 축소 시그널은 필수다. 사례 구간에 시그널이 없으면 매수 타점을 인정하지 않는다.
-  7. 작은 하락사이클(천장->1쌍 4개월 이하 또는 하락폭 20% 이하)이면 선행지수 2달 축소 발표일(매달 9일 가정) 즉시 매수한다.
+  7. 작은 하락사이클(천장->1쌍 4개월 이하 또는 하락폭 15% 이하)은 본 투자법 타점에서 제외한다.
 
 v1 가정(검증 필요)
   - 천장/바닥: S&P 500 일봉 종가 지그재그(반전 ZIGZAG_PCT).
@@ -39,7 +39,6 @@ ZIGZAG_PCT = 0.08       # 스윙(천장/바닥) 판정 반전폭
 CLI_DECIMALS = 2        # CLI 전월비는 소수점 두자리
 MAX_STEP = 6            # 계단식 단계 표시 상한
 SECOND_DECLINE_DAYS = 3  # 2차 하락 대비: 1쌍 골을 하회한 날부터 이 거래일(3거래일) 후 매수
-ANNOUNCE_DAY = "09"      # 선행지수 발표날은 매달 9일로 가정 (규칙 11)
 
 # 사례(폭락) 구간. anchor 는 문서에 나온 확정 천장/쌍바닥 날짜, ref 는 원본 문서 참고값(검증용).
 CASES = [
@@ -243,24 +242,18 @@ def build_case(bars, pivots, cli_state, case):
     # CLI 2달 축소 시그널은 필수(규칙 6): 사례 구간에 시그널이 없으면 매수하지 않는다.
     cli_ok = bool(signals)
     drop_from_peak = (bars[peak_idx][4] - bars[second][4]) / bars[peak_idx][4]
-    # 규칙 11: 작은 하락사이클(천장->1쌍 4개월 이하 또는 하락폭 20% 이하)이면
-    #          선행지수 2달 축소 발표일(매달 9일로 가정)에 즉시 매수한다.
-    small_cycle = bool(cli_ok) and (to1 <= 4 or drop_from_peak <= 0.20)
+    # 규칙 11: 작은 하락사이클(천장->1쌍 4개월 이하 또는 하락폭 15% 이하)은 본 투자법 타점에서 제외한다.
+    small_cycle = bool(cli_ok) and (to1 <= 4 or drop_from_peak <= 0.15)
     buy = None
-    if cli_ok:
-        if small_cycle:
-            announce = signals[0] + "-" + ANNOUNCE_DAY
-            bi = index_on_or_after(bars, announce)
-            buy = {"date": bars[bi][0], "price": bars[bi][4], "announce": announce, "smallCycle": True}
-        else:
-            # 기본 매수 타점 = 쌍바닥의 2번째 바닥(2쌍) 날짜.
-            buy = {"date": second_date, "price": bars[second][4]}
-            # 닷컴버블2(IT2차)만 2차 하락 대비 룰(규칙 9·10): 1쌍 골을 하회한 뒤 3거래일 후 매수.
-            if case.get("secondDecline"):
-                rule_buy = second_decline_buy(bars, first, to_idx, cli_ok)
-                if rule_buy:
-                    rule_buy["secondDecline"] = True
-                    buy = rule_buy
+    if cli_ok and not small_cycle:
+        # 기본 매수 타점 = 쌍바닥의 2번째 바닥(2쌍) 날짜.
+        buy = {"date": second_date, "price": bars[second][4]}
+        # 닷컴버블2(IT2차)만 2차 하락 대비 룰(규칙 9·10): 1쌍 골을 하회한 뒤 3거래일 후 매수.
+        if case.get("secondDecline"):
+            rule_buy = second_decline_buy(bars, first, to_idx, cli_ok)
+            if rule_buy:
+                rule_buy["secondDecline"] = True
+                buy = rule_buy
 
     return {
         "key": case["key"],
@@ -274,7 +267,6 @@ def build_case(bars, pivots, cli_state, case):
         "lower": "2쌍" if bars[second][4] < bars[first][4] else "1쌍",
         "drop30": round(drop_from_peak, 3),
         "smallCycle": small_cycle,
-        "announceDay": ANNOUNCE_DAY,
         "startDate": bars[start_idx][0], "startNote": start_note,
         "target": target, "buy": buy,
         "steps": steps,
@@ -310,8 +302,8 @@ def main():
     print("bars=%d %s..%s  zigzag=%d%%" % (len(bars), bars[0][0], bars[-1][0], int(ZIGZAG_PCT * 100)))
     for c in cases:
         buy = c["buy"]
-        if buy and buy.get("smallCycle"):
-            buy_text = "규칙11 발표일 매수 %s (발표 %s)" % (buy["date"], buy["announce"])
+        if c["smallCycle"]:
+            buy_text = "제외 (작은 하락사이클: 천장→1쌍 %d개월·하락 %d%%)" % (c["to1"], round(c["drop30"] * 100))
         elif not buy:
             buy_text = "매수 없음"
         elif buy.get("secondDecline"):
