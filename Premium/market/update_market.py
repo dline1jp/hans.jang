@@ -46,6 +46,7 @@ ROWS = [
     {"name": "나스닥 종합지수", "code": "IXIC", "symbol": "^IXIC", "flag": "us", "digits": 2, "group": "global"},
     {"name": "S&P 500", "code": "US500", "symbol": "^GSPC", "flag": "us", "digits": 2, "group": "global"},
     {"name": "다우존스", "code": "DJI", "symbol": "^DJI", "flag": "us", "digits": 2, "group": "global"},
+    {"name": "VIX 공포지수", "code": "VIX", "symbol": "^VIX", "flag": "us", "digits": 2, "group": "global"},
     {"name": "코스피", "code": "KOSPI", "symbol": "^KS11", "flag": "kr", "digits": 2, "group": "asia"},
     {"name": "코스닥", "code": "KOSDAQ", "symbol": "^KQ11", "flag": "kr", "digits": 2, "group": "asia"},
     {"name": "닛케이 225", "code": "JP225", "symbol": "^N225", "flag": "jp", "digits": 2, "group": "asia"},

@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29 20:16 KST",
+ "updated": "2026-11-29 20:57 KST",
  "source": "Yahoo Finance (investing.com 시장 개요와 같은 종목)",
  "groups": [
   {
@@ -157,6 +157,22 @@
    "flag": "us"
   },
   {
+   "name": "VIX 공포지수",
+   "code": "VIX",
+   "group": "global",
+   "digits": 2,
+   "price": 23.81,
+   "open": 24.89,
+   "high": 27.52,
+   "low": 23.81,
+   "previousClose": 26.8,
+   "change": -2.99,
+   "changePct": -11.157,
+   "volume": 0,
+   "time": "11/28 03:15",
+   "flag": "us"
+  },
+  {
    "name": "코스피",
    "code": "KOSPI",
    "group": "asia",
@@ -241,15 +257,15 @@
    "code": "BTCUSD",
    "group": "asia",
    "digits": 2,
-   "price": 58656.19,
+   "price": 58989.69,
    "open": 59322.45,
    "high": 59547.85,
    "low": 58273.1,
    "previousClose": 59321.42,
-   "change": -665.23,
-   "changePct": -1.121,
-   "volume": 13577478144,
-   "time": "11/29 20:15",
+   "change": -331.73,
+   "changePct": -0.559,
+   "volume": 14025571328,
+   "time": "11/29 20:57",
    "icon": "btc"
   },
   {
@@ -257,15 +273,15 @@
    "code": "ETHUSD",
    "group": "asia",
    "digits": 2,
-   "price": 1622.2,
+   "price": 1635.38,
    "open": 1646.0,
    "high": 1651.98,
    "low": 1604.29,
    "previousClose": 1645.99,
-   "change": -23.79,
-   "changePct": -1.445,
-   "volume": 6306407424,
-   "time": "11/29 20:15",
+   "change": -10.61,
+   "changePct": -0.645,
+   "volume": 6365896704,
+   "time": "11/29 20:57",
    "icon": "eth"
   }
  ]
