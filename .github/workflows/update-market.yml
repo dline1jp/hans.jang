@@ -2,8 +2,9 @@ name: Update market overview
 on:
   workflow_dispatch:
   schedule:
-    # 매일 22:05 UTC = 다음날 07:05 KST. 미국장 마감(06:00 KST)과 한국장 마감이 모두 끝난 뒤 실행합니다.
-    - cron: "5 22 * * *"
+    # 매일 21:05 UTC = 다음날 06:05 KST. 미국장 마감(06:00 KST)과 한국장 마감이 모두 끝난 직후,
+    # 뉴스 갱신(update-news.yml)과 같은 시각에 돌려 아침에 '시장 개요'와 '주요 뉴스'가 함께 새로 갱신되어 있게 합니다.
+    - cron: "5 21 * * *"
 permissions:
   contents: write
 concurrency:
@@ -24,4 +25,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Premium/market/market-data.js Premium/market/market-data.json
           git diff --cached --quiet || git commit -m "Update market overview"
+          # 같은 시각에 도는 다른 갱신 작업(뉴스 등)이 먼저 푸시했을 수 있으므로 리베이스 후 푸시합니다.
+          git pull --rebase --autostash origin main
           git push

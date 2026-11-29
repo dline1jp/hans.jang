@@ -24,4 +24,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Premium/news/news-data.js Premium/news/news-data.json Premium/news/translation-cache.json Premium/news/news-articles.json Premium/news/hotissue-data.js Premium/news/hotissue-data.json
           git diff --cached --quiet || git commit -m "Update daily news links"
+          # 같은 시각에 도는 다른 갱신 작업(시장 개요 등)이 먼저 푸시했을 수 있으므로 리베이스 후 푸시합니다.
+          git pull --rebase --autostash origin main
           git push

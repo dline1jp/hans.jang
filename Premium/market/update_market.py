@@ -7,7 +7,8 @@
   (investing.com 본문은 Cloudflare 로 막혀 403 이 오지만, 두 사이트가 쓰는 시세 원본은 같습니다.)
 - 국기 이미지는 flagcdn.com 주소를 넣어 두고, 그림은 index.html 에서 불러옵니다.
 - 결과를 Premium/market/market-data.js(window.HANS_MARKET)와 market-data.json 으로 저장합니다.
-- GitHub Actions(.github/workflows/update-market.yml)에서 매일 한 번 실행합니다.
+- GitHub Actions(.github/workflows/update-market.yml)에서 매일 06:05 KST(21:05 UTC)에 한 번 실행합니다.
+  (뉴스 갱신과 같은 시각이라 아침에 사이트를 열면 '시장 개요'와 '주요 뉴스'가 함께 새로 갱신되어 있습니다.)
 """
 import datetime
 import json
