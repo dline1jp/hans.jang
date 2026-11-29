@@ -3,16 +3,14 @@
 
     python Premium/news/update_news.py
 
-수집처
+수집처 (카드에 보이는 순서)
 1. 연합인포맥스  https://news.einfomax.co.kr/news/articleList.html
-   - 해외주식(S1N21)·국제뉴스(S1N23) RSS 에서 오늘 주요 미국 뉴스 5개
-   - 증권(S1N2) RSS 에서 오늘 주요 한국 뉴스 2개
-2. 블록미디어    https://www.blockmedia.co.kr/feed/  → 오늘 주요 뉴스 7개
-3. 인베스팅닷컴  https://kr.investing.com/rss/news.rss → 오늘 주요 뉴스 7개
-4. 머니투데이    https://www.mt.co.kr/stock            → 오늘 주요 뉴스 7개
-5. 네이버증권    https://stock.naver.com/news          → 많이 본 뉴스 4개 + 해외 뉴스 3개
-6. 야후파이낸스  https://feeds.finance.yahoo.com/rss/2.0/headline → 뉴스 7개 (제목·본문 한글 번역)
-7. 한국경제      https://www.hankyung.com/             → 헤드라인(주요뉴스) 9개
+   - 해외주식(S1N21)·국제뉴스(S1N23) RSS 에서 오늘 주요 미국 뉴스 8개
+2. 야후파이낸스  https://feeds.finance.yahoo.com/rss/2.0/headline → 뉴스 7개 (제목·본문 한글 번역)
+3. 블록미디어    https://www.blockmedia.co.kr/feed/  → 오늘 주요 뉴스 7개
+4. 인베스팅닷컴  https://kr.investing.com/rss/news.rss → 오늘 주요 뉴스 7개
+5. 한국경제      https://www.hankyung.com/             → 헤드라인(주요뉴스) 9개
+6. 네이버증권    https://stock.naver.com/news          → 많이 본 뉴스 4개 + 해외 뉴스 3개
 
 출력
 - news-data.json     : 페이지가 fetch 로 다시 읽는 데이터 (매시간 새로고침)
@@ -214,7 +212,7 @@ def rss_items(url, headers=None):
 # ---------------------------------------------------------------- 연합인포맥스
 EINFOMAX_RSS = "https://news.einfomax.co.kr/rss/%s.xml"
 EINFOMAX_US_FEEDS = ["S1N21", "S1N23"]  # 해외주식, 국제뉴스
-EINFOMAX_KR_FEEDS = ["S1N2"]  # 증권
+EINFOMAX_LIMIT = 8  # 오늘 주요 미국 뉴스 카드에 보여줄 기사 수
 
 
 def einfomax_feed(code):
@@ -230,14 +228,8 @@ def fetch_einfomax():
     us = []
     for code in EINFOMAX_US_FEEDS:
         us.extend(einfomax_feed(code))
-    kr = []
-    for code in EINFOMAX_KR_FEEDS:
-        kr.extend(einfomax_feed(code))
-    log("  연합인포맥스: 미국 후보 %d건 / 한국 후보 %d건" % (len(us), len(kr)))
-    return [
-        {"name": "오늘 주요 미국 뉴스", "items": pick(us, 5, US_HINT)},
-        {"name": "오늘 주요 한국 뉴스", "items": pick(kr, 2)},
-    ]
+    log("  연합인포맥스: 미국 후보 %d건" % len(us))
+    return [{"name": "오늘 주요 미국 뉴스", "items": pick(us, EINFOMAX_LIMIT, US_HINT)}]
 
 
 # ------------------------------------------------------------------ 블록미디어
@@ -259,42 +251,6 @@ def fetch_investing():
         for row in rows
     ]
     log("  인베스팅닷컴: 후보 %d건" % len(items))
-    return [{"name": "오늘 주요 뉴스", "items": pick(items, 7)}]
-
-
-# ------------------------------------------------------------------ 머니투데이
-MT_ITEM = re.compile(
-    r'<h[23][^>]*class="[^"]*title[^"]*"[^>]*>\s*'
-    r'<a[^>]*href="(https://www\.mt\.co\.kr/stock/\d{4}/\d{2}/\d{2}/\d+)"[^>]*>(.*?)</a>',
-    re.S,
-)
-
-
-def fetch_mt():
-    text = http_get("https://www.mt.co.kr/stock").text
-    items = []
-    for link, raw_title in MT_ITEM.findall(text):
-        # 기사번호 14자리가 발행 시각(YYYYMMDDHHMMSS)입니다.
-        stamp = re.search(r"/stock/\d{4}/\d{2}/\d{2}/(\d{14})", link)
-        if not stamp:
-            continue
-        raw = stamp.group(1)
-        try:
-            published = datetime(
-                int(raw[0:4]),
-                int(raw[4:6]),
-                int(raw[6:8]),
-                int(raw[8:10]),
-                int(raw[10:12]),
-                int(raw[12:14]),
-                tzinfo=KST,
-            )
-        except ValueError:
-            continue
-        items.append(make_item(raw_title, link, published, "머니투데이"))
-    items = dedupe(items)
-    todays = [item for item in items if is_today(item["_dt"])]
-    log("  머니투데이: 후보 %d건 (오늘 %d건)" % (len(items), len(todays)))
     return [{"name": "오늘 주요 뉴스", "items": pick(items, 7)}]
 
 
@@ -750,12 +706,11 @@ def prepare_articles(groups, cache, articles):
 # -------------------------------------------------------------------- 실행
 SOURCES = [
     ("einfomax", "연합인포맥스", "https://news.einfomax.co.kr/news/articleList.html", fetch_einfomax),
+    ("yahoo", "야후파이낸스", "https://finance.yahoo.com/", fetch_yahoo),
     ("blockmedia", "블록미디어", "https://www.blockmedia.co.kr/", fetch_blockmedia),
     ("investing", "인베스팅닷컴", "https://kr.investing.com/news/", fetch_investing),
-    ("mt", "머니투데이", "https://www.mt.co.kr/stock", fetch_mt),
     ("hankyung", "한국경제", "https://www.hankyung.com/", fetch_hankyung),
     ("naver", "네이버증권", "https://stock.naver.com/news", fetch_naver),
-    ("yahoo", "야후파이낸스", "https://finance.yahoo.com/", fetch_yahoo),
 ]
 
 

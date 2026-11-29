@@ -1,7 +1,7 @@
 /* Premium/news/update_news.py 가 매시간 다시 만듭니다. 직접 고치지 마세요. */
 window.HANS_NEWS = {
- "updated": "2026-11-29T19:00+09:00",
- "updatedLabel": "2026-11-29 19:00",
+ "updated": "2026-11-29T19:06+09:00",
+ "updatedLabel": "2026-11-29 19:06",
  "groups": [
   {
    "id": "einfomax",
@@ -40,23 +40,91 @@ window.HANS_NEWS = {
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447019",
        "time": "11/27 23:43",
        "meta": "연합인포맥스"
-      }
-     ]
-    },
-    {
-     "name": "오늘 주요 한국 뉴스",
-     "items": [
+      },
       {
-       "title": "거래소 이사장 고사한 김용범…李대통령 \"증안펀드도 하자는 대로\"",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447102",
-       "time": "17:34",
+       "title": "\"소비 위축 우려는 기우\"…블프 훈풍 희망에 美 유통주 기대",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4446970",
+       "time": "11/27 13:39",
        "meta": "연합인포맥스"
       },
       {
-       "title": "李대통령 \"증안펀드, 웬만한 규모론 실효성 의문…시장 체질 개선 중요\"",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447100",
-       "time": "17:13",
+       "title": "S&P500 선물, 추수감사절 휴장 후 상승세…美 국채금리↑",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4446958",
+       "time": "11/27 11:45",
        "meta": "연합인포맥스"
+      },
+      {
+       "title": "\"트럼프 새 관세, 다시 中 겨냥…보고서에 수백 번 등장\"",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4446953",
+       "time": "11/27 11:26",
+       "meta": "연합인포맥스"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yahoo",
+   "name": "야후파이낸스",
+   "url": "https://finance.yahoo.com/",
+   "blocks": [
+    {
+     "name": "뉴스 (본문 한글 번역)",
+     "items": [
+      {
+       "title": "도널드 트럼프 대통령은 최근 \"인플레이션은 해결됐다\"고 선언했지만 경제학자들과 여러 경제 데이터 포인트는 이에 크게 동의하지 않습니다.",
+       "url": "https://www.fool.com/investing/2026/11/29/donald-trump-recently-proclaimed-inflation-is-solved-economists-several-economic-data-points-strongly-disagree/?.tsrc=rss",
+       "time": "18:26",
+       "meta": "야후파이낸스",
+       "original": "President Donald Trump Recently Proclaimed That \"Inflation Is Solved\" -- but Economists and Several Economic Data Points Strongly Disagree",
+       "body": true
+      },
+      {
+       "title": "주식 시장 조정: 역사에 따르면 이 단 하나의 결정을 내리는 투자자가 승리할 것입니다.",
+       "url": "https://www.fool.com/investing/2026/11/29/stock-market-correction-history-says-investors-who-make-this-1-decision-will-win/?.tsrc=rss",
+       "time": "18:22",
+       "meta": "야후파이낸스",
+       "original": "Stock Market Correction: History Says Investors Who Make This 1 Decision Will Win.",
+       "body": true
+      },
+      {
+       "title": "주식 시장 랠리가 지속되지 않을 수 있다고 월스트리트 전략가에게 경고하고 S&P 500이 7,000을 다시 테스트하는 것을 보고 — '우리가 위기에서 벗어난 것 같지 않습니다'",
+       "url": "https://stocktwits.com/news-articles/markets/equity/stock-market-rally-may-not-last-jay-woods-sp500-retest-7000/cNR5GCAR9n0?.tsrc=rss",
+       "time": "17:18",
+       "meta": "야후파이낸스",
+       "original": "Stock Market Rally May Not Last, Warns Wall Street Strategist, Sees S&P 500 Retesting 7,000 — ‘I Don’t Think We’re Out Of The Woods’",
+       "body": true
+      },
+      {
+       "title": "Nvidia의 격동적인 주간은 시장에 더 큰 위험을 노출한다고 El-Erian은 경고합니다 — '놀라운 변동성'",
+       "url": "https://stocktwits.com/news-articles/markets/equity/nvidia-turbulent-week-exposes-bigger-risks-el-erian-warns/cNRPD2XR9nX?.tsrc=rss",
+       "time": "14:15",
+       "meta": "야후파이낸스",
+       "original": "Nvidia’s Turbulent Week Exposes Bigger Risks For Markets, El-Erian Warns — ‘Incredible Volatility’",
+       "body": true
+      },
+      {
+       "title": "워렌 버핏은 \"미스터 마켓은 당신을 안내하기 위해 존재하는 것이 아니라 당신을 섬기기 위해 존재한다\"고 말했습니다. 그것은 주식 시장 조정에 대해 내가 아는 최고의 규칙입니다.",
+       "url": "https://www.fool.com/investing/2026/11/28/warren-buffett-said-mr-market-is-there-to-serve-you-not-to-guide-you-it-s-the-best-rule-i-know-for-a-stock-market-correction/?.tsrc=rss",
+       "time": "13:43",
+       "meta": "야후파이낸스",
+       "original": "Warren Buffett Said \"Mr. Market Is There to Serve You, Not to Guide You.\" It's the Best Rule I Know for a Stock Market Correction.",
+       "body": true
+      },
+      {
+       "title": "Bank of America는 시장 하락 후 2027 S&P 500 목표를 재설정합니다.",
+       "url": "https://www.thestreet.com/investing/stocks/bank-of-america-resets-2027-sp-500-target-after-market-pullback?.tsrc=rss",
+       "time": "12:33",
+       "meta": "야후파이낸스",
+       "original": "Bank of America resets 2027 S&P 500 target after market pullback"
+      },
+      {
+       "title": "S&P 500 지수는 최근 2022년 약세장 이후 최저 수준으로 떨어졌습니다. 지금 당장 주식을 매수해야 하는지에 대해 역사가 말하는 내용은 다음과 같습니다.",
+       "url": "https://www.fool.com/investing/2026/11/28/the-s-and-p-500-index-recently-fell-to-its-lowest-level-since-the-2022-bear-market-here-s-what-history-says-about-whether-you-should-buy-stocks-right-now/?.tsrc=rss",
+       "time": "11:26",
+       "meta": "야후파이낸스",
+       "original": "The S&P 500 Index Recently Fell to Its Lowest Level Since the 2022 Bear Market. Here's What History Says About Whether You Should Buy Stocks Right Now.",
+       "body": true
       }
      ]
     }
@@ -70,6 +138,12 @@ window.HANS_NEWS = {
     {
      "name": "오늘 주요 뉴스",
      "items": [
+      {
+       "title": "[코인 크라임] “몸값은 모네로로” 노르웨이 ‘2000억 자산가’ 아내 납치 미스터리",
+       "url": "https://www.blockmedia.co.kr/archives/1171457",
+       "time": "19:00",
+       "meta": "블록미디어"
+      },
       {
        "title": "비트코인, 주말 5만8000달러대로 밀려⋯WLFI 급락 등 투심 위축",
        "url": "https://www.blockmedia.co.kr/archives/1171889",
@@ -105,12 +179,6 @@ window.HANS_NEWS = {
        "url": "https://www.blockmedia.co.kr/archives/1171863",
        "time": "09:53",
        "meta": "블록미디어"
-      },
-      {
-       "title": "고점 대비 90% 빠진 헤데라…2030년 반등 가능성은",
-       "url": "https://www.blockmedia.co.kr/archives/1171845",
-       "time": "09:36",
-       "meta": "블록미디어"
       }
      ]
     }
@@ -124,6 +192,12 @@ window.HANS_NEWS = {
     {
      "name": "오늘 주요 뉴스",
      "items": [
+      {
+       "title": "[2027 전망] ② ’돈 버는 AI’ 시험대…금융 경계령·美 301조 압박에 선 K-반도체",
+       "url": "https://kr.investing.com/news/stock-market-news/article-2192321",
+       "time": "09:46",
+       "meta": "인베스팅닷컴"
+      },
       {
        "title": "파키스탄, 역내 안보 우려 고조에 사우디아라비아에 병력 파견",
        "url": "https://kr.investing.com/news/economy-news/article-2192318",
@@ -159,66 +233,6 @@ window.HANS_NEWS = {
        "url": "https://kr.investing.com/news/stock-market-news/article-2192304",
        "time": "05:11",
        "meta": "인베스팅닷컴"
-      },
-      {
-       "title": "시간이 얼마 남지 않았다: InvestingPro 60% 할인, 사이버 먼데이가 마지막 기회",
-       "url": "https://kr.investing.com/news/stock-market-news/article-2192301",
-       "time": "04:56",
-       "meta": "인베스팅닷컴"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "mt",
-   "name": "머니투데이",
-   "url": "https://www.mt.co.kr/stock",
-   "blocks": [
-    {
-     "name": "오늘 주요 뉴스",
-     "items": [
-      {
-       "title": "대통령 \"효과 의문에도 다 해봐야\"…증안펀드 확대 힘실리나",
-       "url": "https://www.mt.co.kr/stock/2026/11/29/2026112918154938494",
-       "time": "18:15",
-       "meta": "머니투데이"
-      },
-      {
-       "title": "증안펀드 주말 스퍼트…부양보다 '심리적 안전판'이 관건",
-       "url": "https://www.mt.co.kr/stock/2026/11/29/2026112917222057929",
-       "time": "17:22",
-       "meta": "머니투데이"
-      },
-      {
-       "title": "10조 증안펀드 실탄 장전 완료…이 대통령 \"단기 심리엔 도움\"",
-       "url": "https://www.mt.co.kr/stock/2026/11/29/2026112915472768472",
-       "time": "15:47",
-       "meta": "머니투데이"
-      },
-      {
-       "title": "매도→매수→매도 사이드카...'롤러코스피' 5000 회복 갈림길",
-       "url": "https://www.mt.co.kr/stock/2026/11/29/2026112915314665524",
-       "time": "15:31",
-       "meta": "머니투데이"
-      },
-      {
-       "title": "해외엔 없는 가상자산거래소 지분 제한…'왜 한국만' 반발",
-       "url": "https://www.mt.co.kr/stock/2026/11/29/2026112911594039948",
-       "time": "11:59",
-       "meta": "머니투데이"
-      },
-      {
-       "title": "'10조 증안펀드' 운용지침 개정 논의…일시·장소 비공개",
-       "url": "https://www.mt.co.kr/stock/2026/11/29/2026112909535569289",
-       "time": "09:53",
-       "meta": "머니투데이"
-      },
-      {
-       "title": "매출은 제자리, 주가는 84%↑…빚 갚아 주주 몫 키운 에너자이저",
-       "url": "https://www.mt.co.kr/stock/2026/11/29/2026112823030528629",
-       "time": "11/28 23:03",
-       "meta": "머니투데이"
       }
      ]
     }
@@ -344,73 +358,6 @@ window.HANS_NEWS = {
        "url": "https://stock.naver.com/news/worldnews/2830916?officeId=fnGuide",
        "time": "17:55",
        "meta": "로이터"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "yahoo",
-   "name": "야후파이낸스",
-   "url": "https://finance.yahoo.com/",
-   "blocks": [
-    {
-     "name": "뉴스 (본문 한글 번역)",
-     "items": [
-      {
-       "title": "도널드 트럼프 대통령은 최근 \"인플레이션은 해결됐다\"고 선언했지만 경제학자들과 여러 경제 데이터 포인트는 이에 크게 동의하지 않습니다.",
-       "url": "https://www.fool.com/investing/2026/11/29/donald-trump-recently-proclaimed-inflation-is-solved-economists-several-economic-data-points-strongly-disagree/?.tsrc=rss",
-       "time": "18:26",
-       "meta": "야후파이낸스",
-       "original": "President Donald Trump Recently Proclaimed That \"Inflation Is Solved\" -- but Economists and Several Economic Data Points Strongly Disagree",
-       "body": true
-      },
-      {
-       "title": "주식 시장 조정: 역사에 따르면 이 단 하나의 결정을 내리는 투자자가 승리할 것입니다.",
-       "url": "https://www.fool.com/investing/2026/11/29/stock-market-correction-history-says-investors-who-make-this-1-decision-will-win/?.tsrc=rss",
-       "time": "18:22",
-       "meta": "야후파이낸스",
-       "original": "Stock Market Correction: History Says Investors Who Make This 1 Decision Will Win.",
-       "body": true
-      },
-      {
-       "title": "주식 시장 랠리가 지속되지 않을 수 있다고 월스트리트 전략가에게 경고하고 S&P 500이 7,000을 다시 테스트하는 것을 보고 — '우리가 위기에서 벗어난 것 같지 않습니다'",
-       "url": "https://stocktwits.com/news-articles/markets/equity/stock-market-rally-may-not-last-jay-woods-sp500-retest-7000/cNR5GCAR9n0?.tsrc=rss",
-       "time": "17:18",
-       "meta": "야후파이낸스",
-       "original": "Stock Market Rally May Not Last, Warns Wall Street Strategist, Sees S&P 500 Retesting 7,000 — ‘I Don’t Think We’re Out Of The Woods’",
-       "body": true
-      },
-      {
-       "title": "Nvidia의 격동적인 주간은 시장에 더 큰 위험을 노출한다고 El-Erian은 경고합니다 — '놀라운 변동성'",
-       "url": "https://stocktwits.com/news-articles/markets/equity/nvidia-turbulent-week-exposes-bigger-risks-el-erian-warns/cNRPD2XR9nX?.tsrc=rss",
-       "time": "14:15",
-       "meta": "야후파이낸스",
-       "original": "Nvidia’s Turbulent Week Exposes Bigger Risks For Markets, El-Erian Warns — ‘Incredible Volatility’",
-       "body": true
-      },
-      {
-       "title": "워렌 버핏은 \"미스터 마켓은 당신을 안내하기 위해 존재하는 것이 아니라 당신을 섬기기 위해 존재한다\"고 말했습니다. 그것은 주식 시장 조정에 대해 내가 아는 최고의 규칙입니다.",
-       "url": "https://www.fool.com/investing/2026/11/28/warren-buffett-said-mr-market-is-there-to-serve-you-not-to-guide-you-it-s-the-best-rule-i-know-for-a-stock-market-correction/?.tsrc=rss",
-       "time": "13:43",
-       "meta": "야후파이낸스",
-       "original": "Warren Buffett Said \"Mr. Market Is There to Serve You, Not to Guide You.\" It's the Best Rule I Know for a Stock Market Correction.",
-       "body": true
-      },
-      {
-       "title": "Bank of America는 시장 하락 후 2027 S&P 500 목표를 재설정합니다.",
-       "url": "https://www.thestreet.com/investing/stocks/bank-of-america-resets-2027-sp-500-target-after-market-pullback?.tsrc=rss",
-       "time": "12:33",
-       "meta": "야후파이낸스",
-       "original": "Bank of America resets 2027 S&P 500 target after market pullback"
-      },
-      {
-       "title": "S&P 500 지수는 최근 2022년 약세장 이후 최저 수준으로 떨어졌습니다. 지금 당장 주식을 매수해야 하는지에 대해 역사가 말하는 내용은 다음과 같습니다.",
-       "url": "https://www.fool.com/investing/2026/11/28/the-s-and-p-500-index-recently-fell-to-its-lowest-level-since-the-2022-bear-market-here-s-what-history-says-about-whether-you-should-buy-stocks-right-now/?.tsrc=rss",
-       "time": "11:26",
-       "meta": "야후파이낸스",
-       "original": "The S&P 500 Index Recently Fell to Its Lowest Level Since the 2022 Bear Market. Here's What History Says About Whether You Should Buy Stocks Right Now.",
-       "body": true
       }
      ]
     }
