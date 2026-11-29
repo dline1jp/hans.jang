@@ -69,7 +69,7 @@
   </section>
 
   <section class="card">
-    <h2>사례별 차트 (주가 + 천장·쌍바닥·계단식·매수 타점)</h2>
+    <h2>사례별 차트 (S&amp;P500시세 + 천장·쌍바닥·계단식·매수 타점)</h2>
     <p class="sub" id="chart-sub"></p>
     <div class="tabs" id="tabs"></div>
     <svg class="chart" id="chart" viewBox="0 0 1100 460" role="img" aria-label="사례별 주가 차트"></svg>
@@ -104,7 +104,7 @@
     "(5) Case A/B 와 계단식 단계는 참고용입니다. → 가정이 실제와 다르면 알려주세요.";
 
   var head = "<thead><tr><th>사례</th><th>구간</th><th>천장</th><th>1쌍바닥</th><th>2쌍바닥</th>"
-    + "<th>Case</th><th>천장~1쌍</th><th>2쌍까지</th><th>낮은쪽</th><th>하락폭</th><th>선행지수 2달축소 신호월</th><th>매수 타점<br>(2번째 쌍바닥)</th><th>참고(엑셀)</th></tr></thead>";
+    + "<th>Case</th><th>천장~1쌍</th><th>2쌍까지</th><th>낮은쪽</th><th>하락폭</th><th>선행지수 2달축소 신호월</th><th>매수 타점<br>(2번째 쌍바닥)</th><th>참고</th></tr></thead>";
   var body = "";
   data.cases.forEach(function (c) {
     var buy = c.buy;
