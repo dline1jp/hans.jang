@@ -915,6 +915,126 @@ body.menu-open { overflow: hidden; }
   }
 })();
 </script>
+<style id="econ-cal-css">
+  .econ-cal { max-width: 1400px; margin: 10px auto 30px; }
+  .econ-cal h2 { margin: 0 0 6px; font-size: 20px; color: #1a6f8a; text-align: center; }
+  .econ-cal h2 a { color: inherit; text-decoration: none; }
+  .econ-cal-sub { margin: 0 0 12px; font-size: 13px; color: #8a8178; text-align: center; }
+  .econ-cal-sub .stars { color: #d98b00; font-weight: 700; letter-spacing: 1px; }
+  .econ-weeks { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .econ-week {
+    background: #fffdf8; border: 2px solid #c4b39a; border-radius: 12px;
+    box-shadow: 0 4px 0 #e4d8c4; padding: 8px 10px 6px; min-width: 0;
+  }
+  .econ-week h3 { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 6px; font-size: 15px; color: #008C95; }
+  .econ-week h3 span { font-size: 12px; font-weight: 700; color: #a5988a; }
+  .econ-list { list-style: none; margin: 0; padding: 0; }
+  .econ-row { display: grid; grid-template-columns: 58px 1fr; gap: 1px 8px; padding: 6px 0; border-top: 1px dashed #eee4d3; }
+  .econ-row:first-child { border-top: 0; }
+  .econ-when { font-size: 11px; font-weight: 700; color: #8a8178; line-height: 1.3; }
+  .econ-when b { display: block; font-size: 12px; color: #3a342d; }
+  .econ-body { display: block; min-width: 0; }
+  .econ-name { display: block; font-size: 13px; font-weight: 700; color: #2c2824; line-height: 1.3; word-break: keep-all; }
+  .econ-name em { font-style: normal; font-size: 11px; font-weight: 700; color: #a5988a; margin-left: 4px; }
+  .econ-vals { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 2px; font-size: 11px; color: #6f6255; line-height: 1.3; }
+  .econ-vals span { white-space: nowrap; }
+  .econ-vals i { font-style: normal; font-weight: 700; color: #a5988a; margin-right: 3px; }
+  .econ-vals b { font-weight: 700; color: #2c2824; }
+  .econ-row.is-past .econ-name { color: #7a7166; }
+  .econ-row.is-past .econ-when b { color: #8a8178; }
+  .econ-row.is-past .econ-vals .actual b { color: #c0392b; }
+  .econ-row.is-today { background: #fff6d6; border-radius: 8px; box-shadow: 0 0 0 5px #fff6d6; }
+  .econ-empty { padding: 8px 0; font-size: 12px; color: #9a9187; }
+  .econ-cal-foot {
+    margin: 8px 0 0; padding: 0 12px; font-size: 11px; color: #9a9187; text-align: center;
+    line-height: 1.5; white-space: normal; word-break: keep-all;
+  }
+  @media (min-width: 900px) {
+    .econ-weeks { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .econ-cal h2 { font-size: 28px; }
+    .econ-cal-sub { font-size: 14px; }
+    .econ-week { padding: 12px 16px 10px; border-width: 3px; border-radius: 14px; box-shadow: 0 6px 0 #e4d8c4; }
+    .econ-week h3 { font-size: 18px; }
+    .econ-week h3 span { font-size: 13px; }
+    .econ-row { grid-template-columns: 74px 1fr; gap: 2px 12px; padding: 8px 0; }
+    .econ-when { font-size: 12px; }
+    .econ-when b { font-size: 14px; }
+    .econ-name { font-size: 16px; }
+    .econ-name em { font-size: 12px; }
+    .econ-vals { font-size: 13px; gap: 4px 12px; }
+  }
+</style>
+<section class="econ-cal" aria-label="이번주 다음주 미국 주요 경제일정">
+  <h2><a href="https://kr.investing.com/economic-calendar/" target="_blank" rel="noopener">미국 주요 경제일정</a></h2>
+  <p class="econ-cal-sub">이번 주 · 다음 주 <span class="stars">★★★</span> 지표만 · 한국시간</p>
+  <div class="econ-weeks" id="econ-cal"></div>
+  <p class="econ-cal-foot" id="econ-cal-foot"></p>
+</section>
+<script src="Premium/calendar/econ-calendar.js"></script>
+<script>
+(function () {
+  var host = document.getElementById("econ-cal");
+  if (!host) return;
+  var foot = document.getElementById("econ-cal-foot");
+  var data = window.HANS_ECON_CALENDAR;
+
+  function esc(text) {
+    return String(text === null || text === undefined ? "" : text).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  if (!data || !data.weeks) {
+    host.innerHTML = '<p class="econ-empty">경제일정을 불러오지 못했습니다.</p>';
+    return;
+  }
+
+  // 발표가 끝난 일정은 흐리게, 실제값은 붉게 보여 줍니다.
+  var now = new Date();
+  var pad = function (num) { return ("0" + num).slice(-2); };
+  var todayKey = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+  var nowKey = todayKey + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+
+  function valuesOf(event) {
+    var parts = [];
+    if (event.actual) parts.push('<span class="actual"><i>실제</i><b>' + esc(event.actual) + "</b></span>");
+    if (event.forecast) parts.push("<span><i>예상</i>" + esc(event.forecast) + "</span>");
+    if (event.previous) parts.push("<span><i>이전</i>" + esc(event.previous) + "</span>");
+    return parts.length ? '<span class="econ-vals">' + parts.join("") + "</span>" : "";
+  }
+
+  function rowOf(event) {
+    var classes = "econ-row";
+    if (event.dt < nowKey) classes += " is-past";
+    if (event.dayKey === todayKey) classes += " is-today";
+    return '<li class="' + classes + '">' +
+      '<span class="econ-when"><b>' + esc(event.date) + " (" + esc(event.day) + ")</b>" +
+        esc(event.time) + "</span>" +
+      '<span class="econ-body">' +
+        '<span class="econ-name">' + esc(event.name || event.title) +
+          (event.period ? "<em>" + esc(event.period) + "</em>" : "") + "</span>" +
+        valuesOf(event) +
+      "</span>" +
+    "</li>";
+  }
+
+  host.innerHTML = data.weeks.map(function (week) {
+    var rows = (week.events && week.events.length)
+      ? week.events.map(rowOf).join("")
+      : '<li class="econ-empty">중요 일정이 없습니다.</li>';
+    return '<div class="econ-week">' +
+      "<h3>" + esc(week.title) + "<span>" + esc(week.range) + "</span></h3>" +
+      '<ul class="econ-list">' + rows + "</ul>" +
+    "</div>";
+  }).join("");
+
+  if (foot) {
+    var updatedShort = data.updated ? String(data.updated).replace(/^\d{4}-/, "").replace(/\s*KST$/, "") : "";
+    foot.textContent = (data.source ? data.source + " · " : "") +
+      (updatedShort ? updatedShort + " 갱신" : "매일 자동 갱신");
+  }
+})();
+</script>
 <section class="cycle-now" aria-label="현재 경기 상태">
   <h2><a href="Premium/cycle/index.html" target="_blank">현재 경기 상태</a></h2>
   <div class="cycle-now-grid" id="cycle-now">
