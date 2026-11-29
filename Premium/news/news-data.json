@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29T18:37+09:00",
- "updatedLabel": "2026-11-29 18:37",
+ "updated": "2026-11-29T18:59+09:00",
+ "updatedLabel": "2026-11-29 18:59",
  "groups": [
   {
    "id": "einfomax",
@@ -124,6 +124,12 @@
      "name": "오늘 주요 뉴스",
      "items": [
       {
+       "title": "파키스탄, 역내 안보 우려 고조에 사우디아라비아에 병력 파견",
+       "url": "https://kr.investing.com/news/economy-news/article-2192318",
+       "time": "09:24",
+       "meta": "인베스팅닷컴"
+      },
+      {
        "title": "영국-EU 관계 재설정 합의, GDP에 미치는 영향은?",
        "url": "https://kr.investing.com/news/stock-market-news/article-2192312",
        "time": "08:30",
@@ -157,12 +163,6 @@
        "title": "시간이 얼마 남지 않았다: InvestingPro 60% 할인, 사이버 먼데이가 마지막 기회",
        "url": "https://kr.investing.com/news/stock-market-news/article-2192301",
        "time": "04:56",
-       "meta": "인베스팅닷컴"
-      },
-      {
-       "title": "마지막 기회: 사이버 먼데이 종료 전 InvestingPro 2026년 최저가 확보",
-       "url": "https://kr.investing.com/news/stock-market-news/article-2192300",
-       "time": "04:47",
        "meta": "인베스팅닷컴"
       }
      ]
@@ -327,6 +327,12 @@
      "name": "해외 뉴스",
      "items": [
       {
+       "title": "극우 세력이 집권 가능성을 내다보는 가운데 스페인에서 총선이 치러진다",
+       "url": "https://stock.naver.com/news/worldnews/2830918?officeId=fnGuide",
+       "time": "18:43",
+       "meta": "로이터"
+      },
+      {
        "title": "러시아가 우크라이나 드니프로페트로우스크 주의 한 마을을 점령했다고 통신사들이 보도했다",
        "url": "https://stock.naver.com/news/worldnews/2830917?officeId=fnGuide",
        "time": "18:03",
@@ -336,12 +342,6 @@
        "title": "BAT, ITC Hotels 지분 매각 검토… 약 2억 4,700만 달러 규모의 블록 거래 추진?- Money Control",
        "url": "https://stock.naver.com/news/worldnews/2830916?officeId=fnGuide",
        "time": "17:55",
-       "meta": "로이터"
-      },
-      {
-       "title": "알렉스 마르케스, 기관지 경련으로 입원… 발렌시아 그랑프리 불참",
-       "url": "https://stock.naver.com/news/worldnews/2830915?officeId=fnGuide",
-       "time": "17:26",
        "meta": "로이터"
       }
      ]
