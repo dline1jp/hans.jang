@@ -151,47 +151,47 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 700px) { .menu-bar { margin-bottom: 8px; } .menu-group a { font-size: 16px; } }
 </style>
 <style id="hotissue-css">
-#hotissue { background: #111; color: #fff; border-radius: 12px; padding: 8px 12px 16px; margin: 12px auto 8px; max-width: 1100px; }
+#hotissue { background: #111; color: #fff; border-radius: 12px; padding: 0 12px 4px; margin: 4px auto 2px; max-width: 1100px; }
 #hotissue h1 {
   text-align: center;
   color: #3C9DDE;
-  font-size: 40px;
-  line-height: 1.35;
-  margin: 18px 0 8px;
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0 0 2px;
 }
 #hotissue .note {
   text-align: center;
   color: #ccc;
-  font-size: 22px;
-  line-height: 1.45;
-  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.3;
+  margin: 0;
 }
 #hotissue .toolbar {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 18px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 2px;
 }
 #hotissue #reload, #hotissue .rank button {
-  min-height: 64px;
-  padding: 0 22px;
+  min-height: 44px;
+  padding: 0 14px;
   border: 4px solid #5c4030;
   border-radius: 12px;
   background: #1c100c;
   color: #4da3ff;
-  font-size: 26px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
 }
-#hotissue .rank button { min-height: 52px; font-size: 22px; color: #fff; }
+#hotissue .rank button { min-height: 36px; font-size: 15px; color: #fff; }
 #hotissue #reload:disabled { opacity: 0.55; cursor: default; }
-#hotissue .status { color: #8a8a8a; font-size: 20px; }
+#hotissue .status { color: #8a8a8a; font-size: 14px; }
 #hotissue .cloud-wrap {
   position: relative;
   width: min(1100px, 100%);
-  height: 720px;
+  height: 500px;
   margin: 0 auto;
   overflow: hidden;
 }
@@ -209,30 +209,31 @@ body.menu-open { overflow: hidden; }
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
 }
 #hotissue .word.on { text-decoration: underline; text-underline-offset: 6px; }
-#hotissue .panel { width: min(1100px, 100%); margin: 8px auto 0; }
-#hotissue .panel h2 { color: #ffd76a; font-size: 32px; margin: 8px 0; line-height: 1.35; }
+#hotissue .panel { width: min(1100px, 100%); margin: 0 auto; }
+#hotissue .panel h2 { color: #ffd76a; font-size: 22px; margin: 2px 0; line-height: 1.3; }
 #hotissue .rank {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 16px;
-  margin: 0 0 18px;
+  gap: 4px 8px;
+  margin: 0 0 2px;
   padding: 0;
   list-style: none;
 }
 #hotissue .heads { margin: 0; padding: 0; list-style: none; }
 #hotissue .heads li {
   border-bottom: 1px solid #333;
-  padding: 14px 4px;
-  font-size: 24px;
-  line-height: 1.4;
+  padding: 2px 4px;
+  font-size: 17px;
+  line-height: 1.3;
   overflow-wrap: anywhere;
 }
 #hotissue .heads a { color: #8ec8ff; }
-#hotissue .error { color: #f1948a; text-align: center; font-size: 26px; }
+#hotissue .error { color: #f1948a; text-align: center; font-size: 18px; }
 @media (max-width: 700px) {
-  #hotissue h1 { font-size: 30px; }
-  #hotissue .cloud-wrap { height: 560px; }
-  #hotissue .heads li { font-size: 20px; }
+  #hotissue h1 { font-size: 21px; }
+  #hotissue .note { font-size: 14px; }
+  #hotissue .cloud-wrap { height: 392px; }
+  #hotissue .heads li { font-size: 14px; }
 }
 </style>
 <style id="news-css">
@@ -552,7 +553,7 @@ body.menu-open { overflow: hidden; }
       var width = box.clientWidth;
       var height = box.clientHeight;
       var maxCount = issues[0].count;
-      var maxFont = Math.max(46, Math.min(104, width / 8));
+      var maxFont = Math.max(32, Math.min(73, width / 11));
       var placed = [];
       issues.forEach(function (issue, index) {
         var el = document.createElement("button");
@@ -560,7 +561,7 @@ body.menu-open { overflow: hidden; }
         el.className = "word" + (issue.label === selected ? " on" : "");
         el.textContent = issue.label;
         el.style.color = COLORS[index % COLORS.length];
-        el.style.fontSize = Math.round(28 + Math.sqrt(issue.count / maxCount) * (maxFont - 28)) + "px";
+        el.style.fontSize = Math.round(20 + Math.sqrt(issue.count / maxCount) * (maxFont - 20)) + "px";
         el.style.background = "transparent";
         el.style.border = "0";
         el.style.padding = "0";
@@ -571,8 +572,8 @@ body.menu-open { overflow: hidden; }
         var h = rect.height;
         var guard = 0;
         while (w > width - 20 && guard < 20) {
-          var next = parseFloat(el.style.fontSize) - 4;
-          if (next < 22) break;
+          var next = parseFloat(el.style.fontSize) - 3;
+          if (next < 16) break;
           el.style.fontSize = next + "px";
           rect = el.getBoundingClientRect();
           w = rect.width;
@@ -649,9 +650,11 @@ body.menu-open { overflow: hidden; }
       current.headlines.forEach(function (article) {
         var li = document.createElement("li");
         var a = document.createElement("a");
-        a.href = article.url;
+        // 사이트 안 번역 리더로 열어서 본문을 한국어로 보여 줍니다.
+        a.href = "Premium/news/article.html?u=" + encodeURIComponent(article.url);
         a.target = "_blank";
         a.rel = "noopener";
+        a.title = article.title + " — 본문 한글 번역";
         a.textContent = article.ko || article.title;
         li.appendChild(a);
         heads.appendChild(li);

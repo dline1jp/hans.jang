@@ -78,6 +78,7 @@
   var bodyBox = document.getElementById("body");
   var statusBox = document.getElementById("status");
   var sourceLink = document.getElementById("source-link");
+  var badgeBox = document.getElementById("badge");
 
   // 추적용 쿼리(?tsrc=rss 등)를 떼고 맞춥니다. update_news.py 의 article_key 와 같은 규칙입니다.
   function key(url) {
@@ -122,6 +123,189 @@
     sourceLink.href = url || "#";
   }
 
+  // news-articles.json 에 없는 기사는 원문을 읽어 와서 그 자리에서 번역합니다.
+  function host(url) {
+    var m = /^https?:\/\/([^\/]+)/i.exec(url);
+    return m ? m[1].replace(/^www\./i, "") : "원문";
+  }
+
+  function plain(text) {
+    return String(text || "")
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/<\/?[a-z][^>]*>/gi, " ")
+      .replace(/[*_`]/g, "")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/&quot;/gi, "\"")
+      .replace(/&#39;/g, "'")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function chunkText(text, size) {
+    var words = String(text || "").split(/\s+/);
+    var out = [];
+    var line = "";
+    for (var i = 0; i < words.length; i += 1) {
+      var word = words[i];
+      if (line && line.length + word.length + 1 > size) {
+        out.push(line);
+        line = word;
+      } else {
+        line = line ? line + " " + word : word;
+      }
+    }
+    if (line) { out.push(line); }
+    return out;
+  }
+
+  function delay(ms) {
+    return new Promise(function (resolve) { window.setTimeout(resolve, ms); });
+  }
+
+  function requestTranslate(text) {
+    var api = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ko&dt=t&q=" + encodeURIComponent(text);
+    return fetch(api).then(function (response) {
+      if (!response.ok) { throw new Error("HTTP " + response.status); }
+      return response.json();
+    }).then(function (data) {
+      var out = "";
+      (data[0] || []).forEach(function (row) {
+        if (row && row[0]) { out += row[0]; }
+      });
+      out = out.replace(/\s+/g, " ").trim();
+      if (!out) { throw new Error("empty"); }
+      return out;
+    });
+  }
+
+  function requestMemory(text) {
+    var api = "https://api.mymemory.translated.net/get?langpair=en|ko&q=" + encodeURIComponent(text.slice(0, 450));
+    return fetch(api).then(function (response) {
+      if (!response.ok) { throw new Error("HTTP " + response.status); }
+      return response.json();
+    }).then(function (data) {
+      var out = data && data.responseData && data.responseData.translatedText;
+      if (!out || /MYMEMORY WARNING/i.test(out)) { throw new Error("memory"); }
+      return String(out).replace(/\s+/g, " ").trim();
+    });
+  }
+
+  // 구글 번역은 요청이 몰리면 빈 응답을 주기도 해서 간격을 두고 한 번 더 시도하고, 그래도 안 되면 MyMemory 로 넘어갑니다.
+  function translateChunk(text) {
+    return delay(200).then(function () {
+      return requestTranslate(text);
+    }).catch(function () {
+      return delay(1200).then(function () { return requestTranslate(text); });
+    }).catch(function () {
+      return requestMemory(text);
+    });
+  }
+
+  var SKIP_LINE = /^(title|url source|published time|markdown content|warning|citation|advertisement|subscribe|sign in|sign up|cookie|share|listen|image)\b/i;
+
+  function parseReader(text) {
+    var lines = String(text || "").split(/\r?\n/);
+    var title = "";
+    var paras = [];
+    var total = 0;
+    for (var i = 0; i < lines.length; i += 1) {
+      var raw = lines[i].trim();
+      if (!raw) { continue; }
+      if (/^title:/i.test(raw)) {
+        if (!title) { title = plain(raw.replace(/^title:/i, "")); }
+        continue;
+      }
+      if (/^(url source|published time|markdown content|warning|citation):/i.test(raw)) { continue; }
+      if (SKIP_LINE.test(raw)) { continue; }
+      var bullet = /^[-*+]\s+/.test(raw);
+      if (!bullet && /^[#>|!\[`]/.test(raw)) { continue; }
+      if (!bullet && /\|.*\|/.test(raw)) { continue; }
+      if (!bullet && raw.length < 200 && /\]\(https?:/i.test(raw)) { continue; }
+      var line = plain(bullet ? raw.replace(/^[-*+]\s+/, "") : raw);
+      if (line.length < 40) { continue; }
+      if ((line.match(/[A-Za-z]/g) || []).length < 20) { continue; }
+      paras.push(line);
+      total += line.length;
+      if (paras.length >= 14 || total > 9000) { break; }
+    }
+    return { title: title, paras: paras };
+  }
+
+  function readArticle(url) {
+    // 본문 영역만 받아 오면 잡음이 적습니다. (r.jina.ai 는 이 헤더의 CORS 를 허용합니다)
+    var headers = { "x-target-selector": "article,main", "x-respond-with": "markdown" };
+    return fetch("https://r.jina.ai/" + url, { headers: headers })
+      .then(function (response) {
+        if (!response.ok) { throw new Error("HTTP " + response.status); }
+        return response.text();
+      })
+      .then(function (text) {
+        var parsed = parseReader(text);
+        if (parsed.paras.length >= 3) { return parsed; }
+        // 본문 선택자가 없는 사이트는 페이지 전체를 다시 읽어 봅니다.
+        return fetch("https://r.jina.ai/" + url, { cache: "no-store" })
+          .then(function (response) {
+            if (!response.ok) { throw new Error("HTTP " + response.status); }
+            return response.text();
+          })
+          .then(function (full) {
+            var again = parseReader(full);
+            return again.paras.length > parsed.paras.length ? again : parsed;
+          })
+          .catch(function () { return parsed; });
+      });
+  }
+
+  function loadLive(url) {
+    statusBox.hidden = true;
+    titleBox.textContent = "원문을 불러오는 중…";
+    badgeBox.textContent = "실시간 번역";
+    return readArticle(url)
+      .then(function (parsed) {
+        if (!parsed.paras.length) { throw new Error("empty"); }
+        var done = [];
+        function step(index) {
+          if (index >= parsed.paras.length) { return Promise.resolve(); }
+          showStatus("본문 번역 중 (" + (index + 1) + "/" + parsed.paras.length + ")", false);
+          var chunks = chunkText(parsed.paras[index], 1200);
+          var chain = Promise.resolve("");
+          chunks.forEach(function (chunk) {
+            chain = chain.then(function (acc) {
+              return translateChunk(chunk).then(function (ko) {
+                return acc ? acc + " " + ko : ko;
+              }).catch(function () { return acc; });
+            });
+          });
+          return chain.then(function (ko) {
+            if (ko) { done.push(ko); }
+            return step(index + 1);
+          });
+        }
+        var head = parsed.title
+          ? translateChunk(parsed.title).catch(function () { return ""; })
+          : Promise.resolve("");
+        return head.then(function (ko) {
+          return step(0).then(function () {
+            if (!done.length) { throw new Error("translate"); }
+            render({
+              title: ko || parsed.title || url,
+              original: parsed.title || "",
+              source: host(url),
+              fetched: "실시간",
+              paras: done
+            }, url);
+            showStatus("원문을 그 자리에서 번역했습니다. 일부 문단은 생략될 수 있습니다.", false);
+          });
+        });
+      })
+      .catch(function () {
+        titleBox.textContent = "번역 본문 준비 중";
+        showStatus("이 기사의 본문 번역을 만들지 못했습니다. 아래 '원문 기사 열기'로 확인해 주세요.", false);
+      });
+  }
+
   var url = param("u");
   if (url) { sourceLink.href = url; }
   if (!url) {
@@ -143,16 +327,16 @@
     .then(function (data) {
       var rows = (data && data.articles) || {};
       var entry = rows[key(url)];
-      if (!entry || !entry.paras || !entry.paras.length) {
-        titleBox.textContent = "번역 본문 준비 중";
-        showStatus("이 기사의 본문 번역이 아직 준비되지 않았습니다. 잠시 뒤 다시 열어 주세요.", false);
+      if (entry && entry.paras && entry.paras.length) {
+        render(entry, url);
         return;
       }
-      render(entry, url);
+      // 미리 번역해 둔 본문이 없으면 원문을 읽어 그 자리에서 번역합니다.
+      return loadLive(url);
     })
     .catch(function () {
-      titleBox.textContent = "본문을 불러오지 못했습니다";
-      showStatus("잠시 후 새로고침해 주세요.", true);
+      // 목록 데이터를 못 읽어도 원문에서 바로 번역을 시도합니다.
+      return loadLive(url);
     });
 })();
 </script>
