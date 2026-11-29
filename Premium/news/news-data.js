@@ -1,7 +1,7 @@
 /* Premium/news/update_news.py 가 매시간 다시 만듭니다. 직접 고치지 마세요. */
 window.HANS_NEWS = {
- "updated": "2026-11-29T18:29+09:00",
- "updatedLabel": "2026-11-29 18:29",
+ "updated": "2026-11-29T18:31+09:00",
+ "updatedLabel": "2026-11-29 18:31",
  "groups": [
   {
    "id": "einfomax",
@@ -179,6 +179,12 @@ window.HANS_NEWS = {
      "name": "오늘 주요 뉴스",
      "items": [
       {
+       "title": "대통령 \"효과 의문에도 다 해봐야\"…증안펀드 확대 힘실리나",
+       "url": "https://www.mt.co.kr/stock/2026/11/29/2026112918154938494",
+       "time": "18:15",
+       "meta": "머니투데이"
+      },
+      {
        "title": "증안펀드 주말 스퍼트…부양보다 '심리적 안전판'이 관건",
        "url": "https://www.mt.co.kr/stock/2026/11/29/2026112917222057929",
        "time": "17:22",
@@ -212,12 +218,6 @@ window.HANS_NEWS = {
        "title": "매출은 제자리, 주가는 84%↑…빚 갚아 주주 몫 키운 에너자이저",
        "url": "https://www.mt.co.kr/stock/2026/11/29/2026112823030528629",
        "time": "11/28 23:03",
-       "meta": "머니투데이"
-      },
-      {
-       "title": "회사 보유자산으로 DLS 만들어 팔고 '쉬쉬'…금감원 '미흡'",
-       "url": "https://www.mt.co.kr/stock/2026/11/29/2026112720025889270",
-       "time": "11/27 20:02",
        "meta": "머니투데이"
       }
      ]
