@@ -2,8 +2,8 @@ name: Update major news links
 on:
   workflow_dispatch:
   schedule:
-    # 매시간 5분 UTC = 매시 05분 KST. 여섯 곳 뉴스 목록을 다시 긁어 갱신합니다.
-    - cron: "5 * * * *"
+    # 21:05 UTC = 다음 날 06:05 KST. 야후파이낸스 주요 기사가 새벽 4시경 올라오므로 하루 한 번, 아침 6시에 갱신합니다.
+    - cron: "5 21 * * *"
 permissions:
   contents: write
 concurrency:
@@ -23,5 +23,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Premium/news/news-data.js Premium/news/news-data.json Premium/news/translation-cache.json Premium/news/news-articles.json Premium/news/hotissue-data.js Premium/news/hotissue-data.json
-          git diff --cached --quiet || git commit -m "Update hourly news links"
+          git diff --cached --quiet || git commit -m "Update daily news links"
           git push
