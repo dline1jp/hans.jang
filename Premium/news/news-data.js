@@ -1,7 +1,7 @@
 /* Premium/news/update_news.py 가 매시간 다시 만듭니다. 직접 고치지 마세요. */
 window.HANS_NEWS = {
- "updated": "2026-11-29T18:58+09:00",
- "updatedLabel": "2026-11-29 18:58",
+ "updated": "2026-11-29T19:00+09:00",
+ "updatedLabel": "2026-11-29 19:00",
  "groups": [
   {
    "id": "einfomax",
@@ -125,12 +125,6 @@ window.HANS_NEWS = {
      "name": "오늘 주요 뉴스",
      "items": [
       {
-       "title": "[2027 전망] ② ’돈 버는 AI’ 시험대…금융 경계령·美 301조 압박에 선 K-반도체",
-       "url": "https://kr.investing.com/news/stock-market-news/article-2192321",
-       "time": "09:46",
-       "meta": "인베스팅닷컴"
-      },
-      {
        "title": "파키스탄, 역내 안보 우려 고조에 사우디아라비아에 병력 파견",
        "url": "https://kr.investing.com/news/economy-news/article-2192318",
        "time": "09:24",
@@ -164,6 +158,12 @@ window.HANS_NEWS = {
        "title": "[2027 전망] ① 메모리 시장 갈림길…고점론 경계 속 삼전닉스 ’D램 독주’ 지속",
        "url": "https://kr.investing.com/news/stock-market-news/article-2192304",
        "time": "05:11",
+       "meta": "인베스팅닷컴"
+      },
+      {
+       "title": "시간이 얼마 남지 않았다: InvestingPro 60% 할인, 사이버 먼데이가 마지막 기회",
+       "url": "https://kr.investing.com/news/stock-market-news/article-2192301",
+       "time": "04:56",
        "meta": "인베스팅닷컴"
       }
      ]
@@ -386,7 +386,8 @@ window.HANS_NEWS = {
        "url": "https://stocktwits.com/news-articles/markets/equity/nvidia-turbulent-week-exposes-bigger-risks-el-erian-warns/cNRPD2XR9nX?.tsrc=rss",
        "time": "14:15",
        "meta": "야후파이낸스",
-       "original": "Nvidia’s Turbulent Week Exposes Bigger Risks For Markets, El-Erian Warns — ‘Incredible Volatility’"
+       "original": "Nvidia’s Turbulent Week Exposes Bigger Risks For Markets, El-Erian Warns — ‘Incredible Volatility’",
+       "body": true
       },
       {
        "title": "워렌 버핏은 \"미스터 마켓은 당신을 안내하기 위해 존재하는 것이 아니라 당신을 섬기기 위해 존재한다\"고 말했습니다. 그것은 주식 시장 조정에 대해 내가 아는 최고의 규칙입니다.",
