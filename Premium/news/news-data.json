@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29T18:31+09:00",
- "updatedLabel": "2026-11-29 18:31",
+ "updated": "2026-11-29T18:36+09:00",
+ "updatedLabel": "2026-11-29 18:36",
  "groups": [
   {
    "id": "einfomax",
@@ -124,6 +124,12 @@
      "name": "오늘 주요 뉴스",
      "items": [
       {
+       "title": "파키스탄, 역내 안보 우려 고조에 사우디아라비아에 병력 파견",
+       "url": "https://kr.investing.com/news/economy-news/article-2192318",
+       "time": "09:24",
+       "meta": "인베스팅닷컴"
+      },
+      {
        "title": "영국-EU 관계 재설정 합의, GDP에 미치는 영향은?",
        "url": "https://kr.investing.com/news/stock-market-news/article-2192312",
        "time": "08:30",
@@ -157,12 +163,6 @@
        "title": "시간이 얼마 남지 않았다: InvestingPro 60% 할인, 사이버 먼데이가 마지막 기회",
        "url": "https://kr.investing.com/news/stock-market-news/article-2192301",
        "time": "04:56",
-       "meta": "인베스팅닷컴"
-      },
-      {
-       "title": "마지막 기회: 사이버 먼데이 종료 전 InvestingPro 2026년 최저가 확보",
-       "url": "https://kr.investing.com/news/stock-market-news/article-2192300",
-       "time": "04:47",
        "meta": "인베스팅닷컴"
       }
      ]
@@ -272,6 +272,18 @@
        "url": "https://www.hankyung.com/article/2026112972671",
        "time": "18:15",
        "meta": "한국경제"
+      },
+      {
+       "title": "한동훈 \"제명 무효소송, 국힘 복귀할 것\"",
+       "url": "https://www.hankyung.com/article/2026112972771",
+       "time": "18:14",
+       "meta": "한국경제"
+      },
+      {
+       "title": "李 대통령 \"핵심지 부동산 놀랄정도로 하락…전월세 장기적 안정\"",
+       "url": "https://www.hankyung.com/article/2026112971197",
+       "time": "16:41",
+       "meta": "한국경제"
       }
      ]
     }
@@ -345,6 +357,13 @@
      "name": "뉴스 (제목 한글 번역)",
      "items": [
       {
+       "title": "주식 시장 조정: 역사에 따르면 이 단 하나의 결정을 내리는 투자자가 승리할 것입니다.",
+       "url": "https://www.fool.com/investing/2026/11/29/stock-market-correction-history-says-investors-who-make-this-1-decision-will-win/?.tsrc=rss",
+       "time": "18:22",
+       "meta": "야후파이낸스",
+       "original": "Stock Market Correction: History Says Investors Who Make This 1 Decision Will Win."
+      },
+      {
        "title": "주식 시장 랠리가 지속되지 않을 수 있다고 월스트리트 전략가에게 경고하고 S&P 500이 7,000을 다시 테스트하는 것을 보고 — '우리가 위기에서 벗어난 것 같지 않습니다'",
        "url": "https://stocktwits.com/news-articles/markets/equity/stock-market-rally-may-not-last-jay-woods-sp500-retest-7000/cNR5GCAR9n0?.tsrc=rss",
        "time": "17:18",
@@ -385,13 +404,6 @@
        "time": "11:18",
        "meta": "야후파이낸스",
        "original": "She Plans to Retire in Early 2028 With a $1.2 Million 401(k), 80% in Stocks. If Wall Street’s Record-Profit Bet Snaps Back and Stocks Fall 10%, She Loses $96,000 Just as Withdrawals Begin"
-      },
-      {
-       "title": "엄청난 시장 반등이 투자를 유지하는 것이 왜 도움이 되는지 보여줍니다",
-       "url": "https://www.fool.com/investing/2026/11/28/huge-market-rebound-shows-why-it-pays-to-stay-invested/?.tsrc=rss",
-       "time": "10:22",
-       "meta": "야후파이낸스",
-       "original": "Huge Market Rebound Shows Why It Pays to Stay Invested"
       }
      ]
     }

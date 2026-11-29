@@ -12,7 +12,7 @@
 4. 머니투데이    https://www.mt.co.kr/stock            → 오늘 주요 뉴스 7개
 5. 네이버증권    https://stock.naver.com/news          → 많이 본 뉴스 4개 + 해외 뉴스 3개
 6. 야후파이낸스  https://feeds.finance.yahoo.com/rss/2.0/headline → 뉴스 7개 (제목 한글 번역)
-7. 한국경제      https://www.hankyung.com/             → 헤드라인(주요뉴스) 7개
+7. 한국경제      https://www.hankyung.com/             → 헤드라인(주요뉴스) 9개
 
 출력
 - news-data.json : 페이지가 fetch 로 다시 읽는 데이터 (매시간 새로고침)
@@ -373,6 +373,7 @@ def fetch_yahoo():
 # ------------------------------------------------------------------- 한국경제
 HANKYUNG_MAIN = "https://www.hankyung.com/"
 HANKYUNG_RSS = "https://www.hankyung.com/feed/all-news"
+HANKYUNG_LIMIT = 9  # 카드에 보여줄 기사 수
 # 브라우저 UA 는 봇 차단(403)에 걸리고, 피드리더 UA 는 통과합니다.
 HANKYUNG_HEADERS = {
     "User-Agent": "Feedly/1.0 (+http://www.feedly.com/fetcher.html; 1 subscriber)",
@@ -417,12 +418,12 @@ def hankyung_headline_rows():
 def fetch_hankyung():
     rows = hankyung_headline_rows()
     # RSS 는 최근 50건의 시각을 알려주므로 먼저 활용하고, 없으면 기사 페이지를 봅니다.
-    feed_times = {}
+    feed_rows = []
     try:
-        for row in rss_items(HANKYUNG_RSS, headers=HANKYUNG_HEADERS):
-            feed_times[row["link"]] = parse_dt(row["date"])
+        feed_rows = rss_items(HANKYUNG_RSS, headers=HANKYUNG_HEADERS)
     except Exception as exc:  # noqa: BLE001 - 시각을 못 채워도 기사는 넣습니다.
-        log("  한국경제: RSS 시각 조회 실패 (%s)" % exc)
+        log("  한국경제: RSS 조회 실패 (%s)" % exc)
+    feed_times = {row["link"]: parse_dt(row["date"]) for row in feed_rows}
 
     items = []
     for row in rows:
@@ -437,7 +438,24 @@ def fetch_hankyung():
     rest = [item for item in items if not item["_today"]]
     log("  한국경제: 헤드라인 %d건 (오늘 %d건)" % (len(items), len(todays)))
     # 헤드라인은 편집자가 고른 순서라 시간 정렬 대신 화면 순서를 지킵니다.
-    return [{"name": "오늘 주요 뉴스", "items": strip_private((todays + rest)[:7])}]
+    chosen = (todays + rest)[:HANKYUNG_LIMIT]
+
+    # 헤드라인이 모자라면 최신 뉴스로 채워 카드 개수를 맞춥니다.
+    if len(chosen) < HANKYUNG_LIMIT and feed_rows:
+        seen = {item["url"] for item in chosen}
+        extra = []
+        for row in feed_rows:
+            link = row["link"].split("?")[0]
+            if link in seen:
+                continue
+            seen.add(link)
+            extra.append(make_item(row["title"], link, parse_dt(row["date"]), "한국경제"))
+        extra = [item for item in dedupe(extra) if item]
+        extra_today = [item for item in extra if is_today(item["_dt"])]
+        extra_rest = [item for item in extra if not is_today(item["_dt"])]
+        chosen += (extra_today + extra_rest)[: HANKYUNG_LIMIT - len(chosen)]
+
+    return [{"name": "오늘 주요 뉴스", "items": strip_private(chosen)}]
 
 
 # -------------------------------------------------------------------- 번역
