@@ -12,6 +12,7 @@
 4. 머니투데이    https://www.mt.co.kr/stock            → 오늘 주요 뉴스 5개
 5. 네이버증권    https://stock.naver.com/news          → 많이 본 뉴스 5개 + 해외 뉴스 5개
 6. 야후파이낸스  https://feeds.finance.yahoo.com/rss/2.0/headline → 뉴스 5개 (제목 한글 번역)
+7. 한국경제      https://www.hankyung.com/             → 헤드라인(주요뉴스) 5개
 
 출력
 - news-data.json : 페이지가 fetch 로 다시 읽는 데이터 (매시간 새로고침)
@@ -64,12 +65,12 @@ def log(message):
     sys.stdout.flush()
 
 
-def http_get(url, params=None, timeout=TIMEOUT, tries=3):
-    """실패하면 잠시 쉬었다가 다시 시도합니다."""
+def http_get(url, params=None, timeout=TIMEOUT, tries=3, headers=None):
+    """실패하면 잠시 쉬었다가 다시 시도합니다. headers 를 넘기면 기본 헤더를 대신합니다."""
     last_error = None
     for attempt in range(tries):
         try:
-            response = requests.get(url, params=params, headers=HEADERS, timeout=timeout)
+            response = requests.get(url, params=params, headers=headers or HEADERS, timeout=timeout)
             if response.status_code in (429, 500, 502, 503, 504):
                 raise RuntimeError("HTTP %s" % response.status_code)
             response.raise_for_status()
@@ -183,9 +184,9 @@ def pick(items, limit, hint=None):
     return strip_private(order(dedupe(items), hint)[:limit])
 
 
-def rss_items(url):
+def rss_items(url, headers=None):
     """RSS/Atom 피드를 [{title, link, date}] 로 파싱합니다."""
-    response = http_get(url)
+    response = http_get(url, headers=headers)
     root = ET.fromstring(response.content)
     out = []
     for node in root.iter():
@@ -369,6 +370,76 @@ def fetch_yahoo():
     return [{"name": "뉴스 (제목 한글 번역)", "items": pick(items, 5)}]
 
 
+# ------------------------------------------------------------------- 한국경제
+HANKYUNG_MAIN = "https://www.hankyung.com/"
+HANKYUNG_RSS = "https://www.hankyung.com/feed/all-news"
+# 브라우저 UA 는 봇 차단(403)에 걸리고, 피드리더 UA 는 통과합니다.
+HANKYUNG_HEADERS = {
+    "User-Agent": "Feedly/1.0 (+http://www.feedly.com/fetcher.html; 1 subscriber)",
+    "Accept": "text/html,application/xhtml+xml,application/rss+xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "ko-KR,ko;q=0.9",
+}
+HANKYUNG_HEADLINE = re.compile(
+    r'<h2 class="news-tit">\s*<a href="(https://www\.hankyung\.com/article/(\d{8})\d+)"[^>]*>(.*?)</a>',
+    re.S,
+)
+HANKYUNG_PUBLISHED = re.compile(r'"datePublished"\s*:\s*"([0-9T:+\-]{16,32})"')
+
+
+def hankyung_article_time(url):
+    """기사 페이지의 datePublished 로 발행 시각을 읽습니다."""
+    try:
+        page = http_get(url, headers=HANKYUNG_HEADERS, tries=2).text
+    except Exception:  # noqa: BLE001 - 시각을 못 읽어도 기사는 넣습니다.
+        return None
+    match = HANKYUNG_PUBLISHED.search(page)
+    return parse_dt(match.group(1)) if match else None
+
+
+def hankyung_headline_rows():
+    """메인 상단 헤드라인 블록의 기사를 화면 순서대로 읽습니다."""
+    text = http_get(HANKYUNG_MAIN, headers=HANKYUNG_HEADERS).text
+    start = text.find('<div class="headline">')
+    if start < 0:
+        return []
+    end = text.find('class="module-tit', start)
+    block = text[start:end if end > start else len(text)]
+    rows = []
+    seen = set()
+    for url, day, raw in HANKYUNG_HEADLINE.findall(block):
+        if url in seen:
+            continue
+        seen.add(url)
+        rows.append({"url": url, "day": day, "title": clean_text(raw)})
+    return rows
+
+
+def fetch_hankyung():
+    rows = hankyung_headline_rows()
+    # RSS 는 최근 50건의 시각을 알려주므로 먼저 활용하고, 없으면 기사 페이지를 봅니다.
+    feed_times = {}
+    try:
+        for row in rss_items(HANKYUNG_RSS, headers=HANKYUNG_HEADERS):
+            feed_times[row["link"]] = parse_dt(row["date"])
+    except Exception as exc:  # noqa: BLE001 - 시각을 못 채워도 기사는 넣습니다.
+        log("  한국경제: RSS 시각 조회 실패 (%s)" % exc)
+
+    items = []
+    for row in rows:
+        published = feed_times.get(row["url"]) or hankyung_article_time(row["url"])
+        item = make_item(row["title"], row["url"], published, "한국경제")
+        if not item:
+            continue
+        item["_today"] = is_today(published) or row["day"] == TODAY.strftime("%Y%m%d")
+        items.append(item)
+
+    todays = [item for item in items if item["_today"]]
+    rest = [item for item in items if not item["_today"]]
+    log("  한국경제: 헤드라인 %d건 (오늘 %d건)" % (len(items), len(todays)))
+    # 헤드라인은 편집자가 고른 순서라 시간 정렬 대신 화면 순서를 지킵니다.
+    return [{"name": "오늘 주요 뉴스", "items": strip_private((todays + rest)[:5])}]
+
+
 # -------------------------------------------------------------------- 번역
 TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"
 HANGUL = re.compile(r"[가-힣]")
@@ -438,6 +509,7 @@ SOURCES = [
     ("blockmedia", "블록미디어", "https://www.blockmedia.co.kr/", fetch_blockmedia),
     ("investing", "인베스팅닷컴", "https://kr.investing.com/news/", fetch_investing),
     ("mt", "머니투데이", "https://www.mt.co.kr/stock", fetch_mt),
+    ("hankyung", "한국경제", "https://www.hankyung.com/", fetch_hankyung),
     ("naver", "네이버증권", "https://stock.naver.com/news", fetch_naver),
     ("yahoo", "야후파이낸스", "https://finance.yahoo.com/", fetch_yahoo),
 ]

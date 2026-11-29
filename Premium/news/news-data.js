@@ -1,7 +1,7 @@
 /* Premium/news/update_news.py 가 매시간 다시 만듭니다. 직접 고치지 마세요. */
 window.HANS_NEWS = {
- "updated": "2026-11-29T18:11+09:00",
- "updatedLabel": "2026-11-29 18:11",
+ "updated": "2026-11-29T18:19+09:00",
+ "updatedLabel": "2026-11-29 18:19",
  "groups": [
   {
    "id": "einfomax",
@@ -183,6 +183,48 @@ window.HANS_NEWS = {
        "url": "https://www.mt.co.kr/stock/2026/11/29/2026112909535569289",
        "time": "09:53",
        "meta": "머니투데이"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hankyung",
+   "name": "한국경제",
+   "url": "https://www.hankyung.com/",
+   "blocks": [
+    {
+     "name": "오늘 주요 뉴스",
+     "items": [
+      {
+       "title": "토크노믹스 시대 개막…'회사채 토큰' 나온다",
+       "url": "https://www.hankyung.com/article/2026112972951",
+       "time": "17:58",
+       "meta": "한국경제"
+      },
+      {
+       "title": "삼성, CES서 '사람 같은 손' 단 로봇 공개한다",
+       "url": "https://www.hankyung.com/article/2026112972591",
+       "time": "18:10",
+       "meta": "한국경제"
+      },
+      {
+       "title": "'월가의 암살자' 파미 콰디르 \"한국 중소형주는 저평가\"",
+       "url": "https://www.hankyung.com/article/2026112972621",
+       "time": "18:15",
+       "meta": "한국경제"
+      },
+      {
+       "title": "이 대통령, 이용철 법무장관 임명…3개월여 수장 공백 해소",
+       "url": "https://www.hankyung.com/article/2026112970007",
+       "time": "14:44",
+       "meta": "한국경제"
+      },
+      {
+       "title": "대만 '탈원전 폐기' 수순…국민 60% 찬성",
+       "url": "https://www.hankyung.com/article/2026112972401",
+       "time": "18:13",
+       "meta": "한국경제"
       }
      ]
     }
