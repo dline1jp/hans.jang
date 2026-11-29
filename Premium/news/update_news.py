@@ -11,7 +11,7 @@
 3. 인베스팅닷컴  https://kr.investing.com/rss/news.rss → 오늘 주요 뉴스 7개
 4. 머니투데이    https://www.mt.co.kr/stock            → 오늘 주요 뉴스 7개
 5. 네이버증권    https://stock.naver.com/news          → 많이 본 뉴스 4개 + 해외 뉴스 3개
-6. 야후파이낸스  https://feeds.finance.yahoo.com/rss/2.0/headline → 뉴스 5개 (제목 한글 번역)
+6. 야후파이낸스  https://feeds.finance.yahoo.com/rss/2.0/headline → 뉴스 7개 (제목 한글 번역)
 7. 한국경제      https://www.hankyung.com/             → 헤드라인(주요뉴스) 7개
 
 출력
@@ -367,7 +367,7 @@ def fetch_yahoo():
             items.append(make_item(row["title"], row["link"], parse_dt(row["date"]), "야후파이낸스"))
     items = dedupe(items)
     log("  야후파이낸스: 후보 %d건" % len(items))
-    return [{"name": "뉴스 (제목 한글 번역)", "items": pick(items, 5)}]
+    return [{"name": "뉴스 (제목 한글 번역)", "items": pick(items, 7)}]
 
 
 # ------------------------------------------------------------------- 한국경제

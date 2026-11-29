@@ -1,7 +1,7 @@
 /* Premium/news/update_news.py 가 매시간 다시 만듭니다. 직접 고치지 마세요. */
 window.HANS_NEWS = {
- "updated": "2026-11-29T18:25+09:00",
- "updatedLabel": "2026-11-29 18:25",
+ "updated": "2026-11-29T18:29+09:00",
+ "updatedLabel": "2026-11-29 18:29",
  "groups": [
   {
    "id": "einfomax",
@@ -379,6 +379,20 @@ window.HANS_NEWS = {
        "time": "11:26",
        "meta": "야후파이낸스",
        "original": "The S&P 500 Index Recently Fell to Its Lowest Level Since the 2022 Bear Market. Here's What History Says About Whether You Should Buy Stocks Right Now."
+      },
+      {
+       "title": "그녀는 2028년 초에 은퇴하여 120만 달러의 401(k), 80%의 주식을 보유할 계획입니다. 월스트리트의 기록적인 이익 베팅이 반등하고 주가가 10% 하락하면 인출이 시작되자마자 그녀는 $96,000를 잃게 됩니다",
+       "url": "https://247wallst.com/personal-finance/2026/11/28/she-plans-to-retire-in-early-2028-with-a-1-2-million-401k-80-in-stocks-if-wall-streets-record-profit-bet-snaps-back-and-stocks-fall-10-she-loses-96000-just-as-withdrawals-begin/?.tsrc=rss",
+       "time": "11:18",
+       "meta": "야후파이낸스",
+       "original": "She Plans to Retire in Early 2028 With a $1.2 Million 401(k), 80% in Stocks. If Wall Street’s Record-Profit Bet Snaps Back and Stocks Fall 10%, She Loses $96,000 Just as Withdrawals Begin"
+      },
+      {
+       "title": "엄청난 시장 반등이 투자를 유지하는 것이 왜 도움이 되는지 보여줍니다",
+       "url": "https://www.fool.com/investing/2026/11/28/huge-market-rebound-shows-why-it-pays-to-stay-invested/?.tsrc=rss",
+       "time": "10:22",
+       "meta": "야후파이낸스",
+       "original": "Huge Market Rebound Shows Why It Pays to Stay Invested"
       }
      ]
     }
