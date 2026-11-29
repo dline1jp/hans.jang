@@ -1,7 +1,7 @@
 /* Premium/news/update_news.py 가 매시간 다시 만듭니다. 직접 고치지 마세요. */
 window.HANS_NEWS = {
- "updated": "2026-11-29T19:06+09:00",
- "updatedLabel": "2026-11-29 19:06",
+ "updated": "2026-11-29T19:11+09:00",
+ "updatedLabel": "2026-11-29 19:11",
  "groups": [
   {
    "id": "einfomax",
@@ -72,6 +72,22 @@ window.HANS_NEWS = {
      "name": "뉴스 (본문 한글 번역)",
      "items": [
       {
+       "title": "주식 시장은 145년 만에 두 번째로 뭔가를 하고 있으며, 역사는 다음에 무슨 일이 일어날지 분명하다고 말합니다.",
+       "url": "https://www.fool.com/investing/2026/11/29/stock-market-2nd-time-145-years-what-happens-next/?.tsrc=rss",
+       "time": "19:08",
+       "meta": "야후파이낸스",
+       "original": "The Stock Market Is Doing Something for Only the 2nd Time in 145 Years, and History Says It's Clear What Happens Next",
+       "body": true
+      },
+      {
+       "title": "11월 아마존 주식은 6% 상승한 반면 나스닥은 5% 하락했습니다. 역사는 나머지 7번의 일이 뒤따랐음을 말해줍니다.",
+       "url": "https://www.fool.com/investing/2026/11/29/amazon-stock-is-up-6-in-november-while-the-nasdaq-is-down-5-history-says-what-followed-the-other-7-times/?.tsrc=rss",
+       "time": "18:57",
+       "meta": "야후파이낸스",
+       "original": "Amazon Stock Is Up 6% in November While the Nasdaq Is Down 5%. History Says What Followed the Other 7 Times.",
+       "body": true
+      },
+      {
        "title": "도널드 트럼프 대통령은 최근 \"인플레이션은 해결됐다\"고 선언했지만 경제학자들과 여러 경제 데이터 포인트는 이에 크게 동의하지 않습니다.",
        "url": "https://www.fool.com/investing/2026/11/29/donald-trump-recently-proclaimed-inflation-is-solved-economists-several-economic-data-points-strongly-disagree/?.tsrc=rss",
        "time": "18:26",
@@ -109,21 +125,6 @@ window.HANS_NEWS = {
        "time": "13:43",
        "meta": "야후파이낸스",
        "original": "Warren Buffett Said \"Mr. Market Is There to Serve You, Not to Guide You.\" It's the Best Rule I Know for a Stock Market Correction.",
-       "body": true
-      },
-      {
-       "title": "Bank of America는 시장 하락 후 2027 S&P 500 목표를 재설정합니다.",
-       "url": "https://www.thestreet.com/investing/stocks/bank-of-america-resets-2027-sp-500-target-after-market-pullback?.tsrc=rss",
-       "time": "12:33",
-       "meta": "야후파이낸스",
-       "original": "Bank of America resets 2027 S&P 500 target after market pullback"
-      },
-      {
-       "title": "S&P 500 지수는 최근 2022년 약세장 이후 최저 수준으로 떨어졌습니다. 지금 당장 주식을 매수해야 하는지에 대해 역사가 말하는 내용은 다음과 같습니다.",
-       "url": "https://www.fool.com/investing/2026/11/28/the-s-and-p-500-index-recently-fell-to-its-lowest-level-since-the-2022-bear-market-here-s-what-history-says-about-whether-you-should-buy-stocks-right-now/?.tsrc=rss",
-       "time": "11:26",
-       "meta": "야후파이낸스",
-       "original": "The S&P 500 Index Recently Fell to Its Lowest Level Since the 2022 Bear Market. Here's What History Says About Whether You Should Buy Stocks Right Now.",
        "body": true
       }
      ]
