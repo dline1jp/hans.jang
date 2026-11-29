@@ -4,11 +4,12 @@
 규칙 출처: 첫책핵심 -CLI.xlsx(바닥시그널 시트) + 주가바닥잡기및계단식법비결.docx
   1. G20 CLI 전월비(mom) 하락폭이 커지다가 2달 연속 줄어들면 매수 시그널.
   2. 시그널 후 4개월 이내 주가 하락이 오면 쌍바닥을 찾는다.
-  3. 쌍바닥의 2번째 바닥에서 매수.
-  4. Case A(천장->1쌍바닥 4개월 초과 ~ 18개월 미만): 2쌍이 1쌍보다 낮음 -> 2쌍이 1쌍을 뚫은 뒤부터 카운트 -> 3단계 매수.
-     Case B(4개월 이하 또는 18개월 이상): 1쌍이 더 낮음 -> 2쌍 시작(전고점)부터 카운트 -> 4단계 매수.
+  3. Rule 10(매수): 2번째 쌍바닥에서 1쌍 골(1쌍 종가)보다 낮아지면, 그로부터 3거래일 뒤 매수한다.
+  4. Case A/B 와 계단식 하락법 단계는 흐름 확인용 참고값이다(매수 판정은 Rule 10).
+     - Case A(천장->1쌍바닥 4개월 초과 ~ 18개월 미만): 2쌍이 1쌍보다 낮음.
+     - Case B(4개월 이하 또는 18개월 이상): 1쌍이 더 낮음.
   5. 계단식 하락법: 일봉 하락률을 절대치 크기순으로 카운트(1단계=최대 하락, 2단계=2번째 ...).
-  6. CLI 2달 축소 시그널은 필수다. 사례 구간에 시그널이 없으면 계단식 단계가 차도 매수 타점을 인정하지 않는다.
+  6. CLI 2달 축소 시그널은 필수다. 사례 구간에 시그널이 없으면 매수 타점을 인정하지 않는다.
 
 v1 가정(검증 필요)
   - 천장/바닥: S&P 500 일봉 종가 지그재그(반전 ZIGZAG_PCT).
@@ -34,6 +35,7 @@ TICKER_NAME = "S&P 500"  # 화면 표시용 이름
 ZIGZAG_PCT = 0.08       # 스윙(천장/바닥) 판정 반전폭
 CLI_DECIMALS = 2        # Rule 7: CLI 는 소수점 두자리
 MAX_STEP = 6            # 계단식 단계 표시 상한
+RULE10_DAYS = 3         # Rule 10: 1쌍 골을 하회한 날부터 이 거래일(3거래일) 후 매수
 
 # 사례(폭락) 구간. anchor 는 문서에 나온 확정 천장/쌍바닥 날짜, ref 는 엑셀 Sheet1 참고값(검증용).
 CASES = [
@@ -150,6 +152,36 @@ def cli_narrowing(cli):
     return state
 
 
+def rule10_buy(bars, first_idx, to_idx, cli_ok):
+    """Rule 10(매수): 2번째 쌍바닥에서 1쌍 골보다 낮아지면, 그로부터 3거래일 뒤 매수한다.
+
+    - 1쌍 골 = 1쌍 바닥의 종가(bars[first_idx][4]).
+    - 사례 구간(from~to) 안에서 1쌍 이후 처음으로 1쌍 골보다 낮게 마감한 날을 찾는다.
+    - 그 날부터 RULE10_DAYS(3) 거래일 뒤 종가로 매수한다.
+    - CLI 2달 축소 시그널이 없으면 매수하지 않는다.
+    """
+    if not cli_ok:
+        return None
+    level = bars[first_idx][4]
+    cross = None
+    for i in range(first_idx, min(to_idx, len(bars) - 1) + 1):
+        if bars[i][4] < level:
+            cross = i
+            break
+    if cross is None:
+        return None
+    buy_idx = cross + RULE10_DAYS
+    if buy_idx >= len(bars):
+        return None
+    return {
+        "date": bars[buy_idx][0],
+        "price": bars[buy_idx][4],
+        "crossDate": bars[cross][0],
+        "crossPrice": bars[cross][4],
+        "firstPrice": level,
+    }
+
+
 def build_case(bars, pivots, cli_state, case):
     from_idx = index_on_or_after(bars, case["from"])
     to_idx = index_on_or_after(bars, case["to"])
@@ -200,12 +232,13 @@ def build_case(bars, pivots, cli_state, case):
         start_idx = before[-1] if before else first
         start_note = "2쌍 직전 전고점"
 
-    steps = staircase(bars, start_idx, second)     # 2쌍바닥까지 카운트
-    target = 3 if kind == "A" else 4               # Case A: 3단계 매수 / Case B: 4단계 매수
+    steps = staircase(bars, start_idx, second)     # 계단식 단계 (참고용)
+    target = 3 if kind == "A" else 4               # Case A: 3단계 / Case B: 4단계 (참고값)
     signals = sorted(p for p, n in cli_state.items() if n >= 2 and case["from"][:7] <= p <= case["to"][:7])
-    # CLI 2달 축소 시그널은 필수(규칙 6): 사례 구간에 시그널이 없으면 계단식 단계가 차도 매수하지 않는다.
+    # CLI 2달 축소 시그널은 필수(규칙 6): 사례 구간에 시그널이 없으면 매수하지 않는다.
     cli_ok = bool(signals)
-    buy = next((s for s in steps if s["step"] >= target), None) if cli_ok else None
+    # Rule 10(매수): 1쌍 골을 처음 하회한 날부터 3거래일 뒤 매수.
+    buy = rule10_buy(bars, first, to_idx, cli_ok)
 
     return {
         "key": case["key"],
@@ -241,6 +274,7 @@ def main():
         "tickerName": TICKER_NAME,
         "zigzagPct": ZIGZAG_PCT,
         "cliDecimals": CLI_DECIMALS,
+        "rule10Days": RULE10_DAYS,
         "bars": [[b[0], b[4]] for b in bars],     # 일봉 종가 (차트용)
         "cases": cases,
     }
@@ -252,7 +286,7 @@ def main():
     print("bars=%d %s..%s  zigzag=%d%%" % (len(bars), bars[0][0], bars[-1][0], int(ZIGZAG_PCT * 100)))
     for c in cases:
         buy = c["buy"]
-        buy_text = ("%d단계 %s (%.2f%%)" % (buy["step"], buy["date"], buy["pct"])) if buy else "미도달"
+        buy_text = ("Rule10 %s (1쌍골 %.2f 하회 %s)" % (buy["date"], buy["firstPrice"], buy["crossDate"])) if buy else "미도달"
         print("  %-16s 천장 %s | 1쌍 %s %.2f | 2쌍 %s %.2f | Case %s | 낮은쪽 %s | 신호 %s%s | 매수 %s"
               % (c["key"], c["peak"]["date"], c["first"]["date"], c["first"]["price"],
                  c["second"]["date"], c["second"]["price"], c["caseKind"], c["lower"],
