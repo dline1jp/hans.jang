@@ -13,6 +13,7 @@
   5. 계단식 하락법: 일봉 하락률을 절대치 크기순으로 카운트(1단계=최대 하락, 2단계=2번째 ...).
   6. CLI 2달 축소 시그널은 필수다. 사례 구간에 시그널이 없으면 매수 타점을 인정하지 않는다.
   7. 작은 하락사이클(하락폭 15% 이하)은 본 투자법 타점에서 제외한다.
+  8. 수조억 달러 이상 유동성 공급을 선언한 날(2022-03-23) 근처에서는 무조건 매수한다.
 
 v1 가정(검증 필요)
   - 천장/바닥: S&P 500 일봉 종가 지그재그(반전 ZIGZAG_PCT).
@@ -39,6 +40,12 @@ ZIGZAG_PCT = 0.08       # 스윙(천장/바닥) 판정 반전폭
 CLI_DECIMALS = 2        # CLI 전월비는 소수점 두자리
 MAX_STEP = 6            # 계단식 단계 표시 상한
 SECOND_DECLINE_DAYS = 3  # 2차 하락 대비: 1쌍 골을 하회한 날부터 이 거래일(3거래일) 후 매수
+
+# 규칙 12: 수조억 달러 이상 유동성 공급을 선언한 날 근처에서는 무조건 매수한다.
+# {기준 월(YYYY-MM): {"date": 매수일(YYYY-MM-DD), "note": 사유}}
+LIQUIDITY_EVENTS = {
+    "2022-03": {"date": "2022-03-23", "note": "수조억 달러 이상 유동성 공급 선언"},
+}
 
 # 사례(폭락) 구간. anchor 는 문서에 나온 확정 천장/쌍바닥 날짜, ref 는 원본 문서 참고값(검증용).
 CASES = [
@@ -254,6 +261,13 @@ def build_case(bars, pivots, cli_state, case):
             if rule_buy:
                 rule_buy["secondDecline"] = True
                 buy = rule_buy
+    # 규칙 12: 유동성 공급을 선언한 날 근처(사례 구간 안)에서는 무조건 매수한다.
+    liquidity_buys = []
+    for month in sorted(LIQUIDITY_EVENTS):
+        if case["from"][:7] <= month <= case["to"][:7]:
+            event = LIQUIDITY_EVENTS[month]
+            liq_idx = index_on_or_after(bars, event["date"])
+            liquidity_buys.append({"date": bars[liq_idx][0], "price": bars[liq_idx][4], "note": event["note"]})
 
     return {
         "key": case["key"],
@@ -267,6 +281,7 @@ def build_case(bars, pivots, cli_state, case):
         "lower": "2쌍" if bars[second][4] < bars[first][4] else "1쌍",
         "drop30": round(drop_from_peak, 3),
         "smallCycle": small_cycle,
+        "liquidityBuys": liquidity_buys,
         "startDate": bars[start_idx][0], "startNote": start_note,
         "target": target, "buy": buy,
         "steps": steps,
@@ -310,6 +325,8 @@ def main():
             buy_text = "2차하락대비 %s (1쌍골 %.2f 하회 %s +3일)" % (buy["date"], buy["firstPrice"], buy["crossDate"])
         else:
             buy_text = "2쌍바닥 %s" % buy["date"]
+        for lb in c["liquidityBuys"]:
+            buy_text += " | 규칙12 유동성매수 %s" % lb["date"]
         print("  %-16s 천장 %s | 1쌍 %s %.2f | 2쌍 %s %.2f | Case %s | 낮은쪽 %s | 신호 %s%s | 매수 %s"
               % (c["key"], c["peak"]["date"], c["first"]["date"], c["first"]["price"],
                  c["second"]["date"], c["second"]["price"], c["caseKind"], c["lower"],

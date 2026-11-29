@@ -54,6 +54,7 @@
       <li>바닥으로부터 <b>만 5개월</b> 이후 쌍바닥 사이 <b>전고점</b>을 넘으면 바닥 탈출, 못 넘으면 <b>2차 하락 대비</b>(해당: 닷컴버블2).</li>
       <li>2차 하락 대비(닷컴버블2): 선행지수 2회 이상 증가하면 두 번째 쌍봉에서 매도, 선행지수 2회 이상 하락 후 두 번째 쌍바닥에서 1쌍 골보다 낮아지면 3일 후 매수.</li>
       <li>선행지수가 전월대비 <b>2달 이상 마이너스</b>에서 하락폭을 줄였는데, 하락폭이 <b>15% 이하</b>이면(<b>작은 하락사이클</b>) 본 <b>타점에서 제외</b>합니다.</li>
+      <li><b>수조억 달러 이상 유동성 공급을 선언한 2022년 3월</b> 이후부터 카운트해서 <b>계단식 하락법 4단계</b>인 <b>2022-03-23</b>의 경우에는 <b>무조건 매수</b>합니다.</li>
     </ol>
   </section>
 
@@ -103,7 +104,8 @@
     "(3) 계단식 = 카운트 시작점부터 일봉 하락률을 시간순으로 보며 폭락폭이 줄면 단계+1, 늘면 앞 단계로 복귀. " +
     "(4) 매수 = 쌍바닥의 2번째 바닥(2쌍) 날짜. 닷컴버블2만 2차 하락 대비 룰(1쌍 골 하회 +3거래일) 적용. " +
     "(5) 작은 하락사이클(하락폭 15% 이하)은 타점에서 제외. " +
-    "(6) Case A/B 와 계단식 단계는 참고용입니다. → 가정이 실제와 다르면 알려주세요.";
+    "(6) Case A/B 와 계단식 단계는 참고용입니다. " +
+    "(7) 유동성 공급 선언(2022년 3월) 이후 계단식 4단계(2022-03-23)는 무조건 매수. → 가정이 실제와 다르면 알려주세요.";
 
   var head = "<thead><tr><th>사례</th><th>구간</th><th>천장</th><th>1쌍바닥</th><th>2쌍바닥</th>"
     + "<th>Case</th><th>천장~1쌍</th><th>2쌍까지</th><th>낮은쪽</th><th>하락폭</th><th>선행지수 2달축소 신호월</th><th>매수 타점<br>(2번째 쌍바닥)</th><th>참고</th></tr></thead>";
@@ -122,6 +124,9 @@
     } else {
       buyCell = '<span class="muted">없음</span>';
     }
+    (c.liquidityBuys || []).forEach(function (lb) {
+      buyCell += ' <span class="buy">유동성매수 ' + lb.date + '</span>';
+    });
     var ref = c.ref || {};
     var refCell = "";
     if (ref.case) { refCell += "Case " + ref.case + " "; }
@@ -229,6 +234,12 @@
       chartSvg.appendChild(nd("polygon", { points: bx + "," + (by + 10) + " " + (bx - 8) + "," + (by + 26) + " " + (bx + 8) + "," + (by + 26), fill: "#7dcea0" }));
       chartSvg.appendChild(nd("text", { x: bx, y: by + 42, fill: "#7dcea0", "font-size": 11, "font-weight": 700, "text-anchor": "middle" }, "매수 " + c.buy.date));
     }
+    (c.liquidityBuys || []).forEach(function (lb) {
+      var lx = X(lb.date), ly = Y(lb.price);
+      chartSvg.appendChild(nd("line", { x1: lx, y1: CT, x2: lx, y2: CH - CB, stroke: "#ff9f43", "stroke-width": 1, "stroke-dasharray": "3 3" }));
+      chartSvg.appendChild(nd("polygon", { points: lx + "," + (ly + 10) + " " + (lx - 8) + "," + (ly + 26) + " " + (lx + 8) + "," + (ly + 26), fill: "#ff9f43" }));
+      chartSvg.appendChild(nd("text", { x: lx, y: ly + 42, fill: "#ff9f43", "font-size": 11, "font-weight": 700, "text-anchor": "middle" }, "유동성매수 " + lb.date));
+    });
     for (g = 0; g <= 5; g++) {
       chartSvg.appendChild(nd("text", { x: CL + (CW - CL - CR) * g / 5, y: CH - 14, fill: "#999", "font-size": 11, "text-anchor": "middle" },
         new Date(tMin + span * g / 5).toISOString().slice(0, 7)));
@@ -276,6 +287,14 @@
       allSvg.appendChild(nd("polygon", { points: bx + "," + (by + 8) + " " + (bx - 7) + "," + (by + 22) + " " + (bx + 7) + "," + (by + 22), fill: "#7dcea0" }));
       allSvg.appendChild(nd("text", { x: bx, y: CT + 12 + (idx % 2) * 13, fill: "#7dcea0", "font-size": 10, "font-weight": 700, "text-anchor": "middle" }, String(idx + 1)));
       legend += '<span style="margin-right:14px;white-space:nowrap">' + (idx + 1) + ". " + c.key + ' → <b style="color:#7dcea0">' + c.buy.date + "</b></span>";
+    });
+    data.cases.forEach(function (c) {
+      (c.liquidityBuys || []).forEach(function (lb) {
+        var lx = AX(lb.date), ly = AY(lb.price);
+        allSvg.appendChild(nd("line", { x1: lx, y1: CT, x2: lx, y2: CH - CB, stroke: "#ff9f43", "stroke-width": 1, "stroke-dasharray": "3 3" }));
+        allSvg.appendChild(nd("polygon", { points: lx + "," + (ly + 8) + " " + (lx - 7) + "," + (ly + 22) + " " + (lx + 7) + "," + (ly + 22), fill: "#ff9f43" }));
+        legend += '<span style="margin-right:14px;white-space:nowrap">유동성매수 <b style="color:#ff9f43">' + lb.date + "</b></span>";
+      });
     });
     for (var k = 0; k <= 6; k++) {
       allSvg.appendChild(nd("text", { x: CL + (CW - CL - CR) * k / 6, y: CH - 14, fill: "#999", "font-size": 11, "text-anchor": "middle" },
