@@ -7,12 +7,12 @@
 1. 연합인포맥스  https://news.einfomax.co.kr/news/articleList.html
    - 해외주식(S1N21)·국제뉴스(S1N23) RSS 에서 오늘 주요 미국 뉴스 5개
    - 증권(S1N2) RSS 에서 오늘 주요 한국 뉴스 2개
-2. 블록미디어    https://www.blockmedia.co.kr/feed/  → 오늘 주요 뉴스 5개
-3. 인베스팅닷컴  https://kr.investing.com/rss/news.rss → 오늘 주요 뉴스 5개
-4. 머니투데이    https://www.mt.co.kr/stock            → 오늘 주요 뉴스 5개
-5. 네이버증권    https://stock.naver.com/news          → 많이 본 뉴스 5개 + 해외 뉴스 5개
+2. 블록미디어    https://www.blockmedia.co.kr/feed/  → 오늘 주요 뉴스 7개
+3. 인베스팅닷컴  https://kr.investing.com/rss/news.rss → 오늘 주요 뉴스 7개
+4. 머니투데이    https://www.mt.co.kr/stock            → 오늘 주요 뉴스 7개
+5. 네이버증권    https://stock.naver.com/news          → 많이 본 뉴스 4개 + 해외 뉴스 3개
 6. 야후파이낸스  https://feeds.finance.yahoo.com/rss/2.0/headline → 뉴스 5개 (제목 한글 번역)
-7. 한국경제      https://www.hankyung.com/             → 헤드라인(주요뉴스) 5개
+7. 한국경제      https://www.hankyung.com/             → 헤드라인(주요뉴스) 7개
 
 출력
 - news-data.json : 페이지가 fetch 로 다시 읽는 데이터 (매시간 새로고침)
@@ -245,7 +245,7 @@ def fetch_blockmedia():
         for row in rows
     ]
     log("  블록미디어: 후보 %d건" % len(items))
-    return [{"name": "오늘 주요 뉴스", "items": pick(items, 5)}]
+    return [{"name": "오늘 주요 뉴스", "items": pick(items, 7)}]
 
 
 # ---------------------------------------------------------------- 인베스팅닷컴
@@ -256,7 +256,7 @@ def fetch_investing():
         for row in rows
     ]
     log("  인베스팅닷컴: 후보 %d건" % len(items))
-    return [{"name": "오늘 주요 뉴스", "items": pick(items, 5)}]
+    return [{"name": "오늘 주요 뉴스", "items": pick(items, 7)}]
 
 
 # ------------------------------------------------------------------ 머니투데이
@@ -292,7 +292,7 @@ def fetch_mt():
     items = dedupe(items)
     todays = [item for item in items if is_today(item["_dt"])]
     log("  머니투데이: 후보 %d건 (오늘 %d건)" % (len(items), len(todays)))
-    return [{"name": "오늘 주요 뉴스", "items": pick(items, 5)}]
+    return [{"name": "오늘 주요 뉴스", "items": pick(items, 7)}]
 
 
 # ------------------------------------------------------------------ 네이버증권
@@ -347,8 +347,8 @@ def fetch_naver():
 
     log("  네이버증권: 많이본 %d건 / 해외 %d건" % (len(rank_items), len(world_items)))
     return [
-        {"name": "많이 본 뉴스", "items": pick(rank_items, 5)},
-        {"name": "해외 뉴스", "items": pick(world_items, 5)},
+        {"name": "많이 본 뉴스", "items": pick(rank_items, 4)},
+        {"name": "해외 뉴스", "items": pick(world_items, 3)},
     ]
 
 
@@ -437,7 +437,7 @@ def fetch_hankyung():
     rest = [item for item in items if not item["_today"]]
     log("  한국경제: 헤드라인 %d건 (오늘 %d건)" % (len(items), len(todays)))
     # 헤드라인은 편집자가 고른 순서라 시간 정렬 대신 화면 순서를 지킵니다.
-    return [{"name": "오늘 주요 뉴스", "items": strip_private((todays + rest)[:5])}]
+    return [{"name": "오늘 주요 뉴스", "items": strip_private((todays + rest)[:7])}]
 
 
 # -------------------------------------------------------------------- 번역

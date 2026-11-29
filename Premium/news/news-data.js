@@ -1,7 +1,7 @@
 /* Premium/news/update_news.py 가 매시간 다시 만듭니다. 직접 고치지 마세요. */
 window.HANS_NEWS = {
- "updated": "2026-11-29T18:21+09:00",
- "updatedLabel": "2026-11-29 18:21",
+ "updated": "2026-11-29T18:25+09:00",
+ "updatedLabel": "2026-11-29 18:25",
  "groups": [
   {
    "id": "einfomax",
@@ -99,6 +99,18 @@ window.HANS_NEWS = {
        "url": "https://www.blockmedia.co.kr/archives/1171869",
        "time": "10:40",
        "meta": "블록미디어"
+      },
+      {
+       "title": "트럼프 WLFI · USD1에 무슨 일? 가격 급락에 상폐 주장까지",
+       "url": "https://www.blockmedia.co.kr/archives/1171863",
+       "time": "09:53",
+       "meta": "블록미디어"
+      },
+      {
+       "title": "고점 대비 90% 빠진 헤데라…2030년 반등 가능성은",
+       "url": "https://www.blockmedia.co.kr/archives/1171845",
+       "time": "09:36",
+       "meta": "블록미디어"
       }
      ]
     }
@@ -140,6 +152,18 @@ window.HANS_NEWS = {
        "title": "[2027 전망] ① 메모리 시장 갈림길…고점론 경계 속 삼전닉스 ’D램 독주’ 지속",
        "url": "https://kr.investing.com/news/stock-market-news/article-2192304",
        "time": "05:11",
+       "meta": "인베스팅닷컴"
+      },
+      {
+       "title": "시간이 얼마 남지 않았다: InvestingPro 60% 할인, 사이버 먼데이가 마지막 기회",
+       "url": "https://kr.investing.com/news/stock-market-news/article-2192301",
+       "time": "04:56",
+       "meta": "인베스팅닷컴"
+      },
+      {
+       "title": "마지막 기회: 사이버 먼데이 종료 전 InvestingPro 2026년 최저가 확보",
+       "url": "https://kr.investing.com/news/stock-market-news/article-2192300",
+       "time": "04:47",
        "meta": "인베스팅닷컴"
       }
      ]
@@ -183,6 +207,18 @@ window.HANS_NEWS = {
        "url": "https://www.mt.co.kr/stock/2026/11/29/2026112909535569289",
        "time": "09:53",
        "meta": "머니투데이"
+      },
+      {
+       "title": "매출은 제자리, 주가는 84%↑…빚 갚아 주주 몫 키운 에너자이저",
+       "url": "https://www.mt.co.kr/stock/2026/11/29/2026112823030528629",
+       "time": "11/28 23:03",
+       "meta": "머니투데이"
+      },
+      {
+       "title": "회사 보유자산으로 DLS 만들어 팔고 '쉬쉬'…금감원 '미흡'",
+       "url": "https://www.mt.co.kr/stock/2026/11/29/2026112720025889270",
+       "time": "11/27 20:02",
+       "meta": "머니투데이"
       }
      ]
     }
@@ -225,6 +261,18 @@ window.HANS_NEWS = {
        "url": "https://www.hankyung.com/article/2026112972401",
        "time": "18:13",
        "meta": "한국경제"
+      },
+      {
+       "title": "이 대통령 \"증안펀드 효과 의문\"…증액 힘실려",
+       "url": "https://www.hankyung.com/article/2026112973101",
+       "time": "17:51",
+       "meta": "한국경제"
+      },
+      {
+       "title": "고리 1호기 철거 본격화…1000조 원전 해체시장 조준",
+       "url": "https://www.hankyung.com/article/2026112972671",
+       "time": "18:15",
+       "meta": "한국경제"
       }
      ]
     }
@@ -261,12 +309,6 @@ window.HANS_NEWS = {
        "url": "https://n.news.naver.com/article/008/0005447935",
        "time": "16:30",
        "meta": "머니투데이"
-      },
-      {
-       "title": "매도→매수→매도 사이드카...'롤러코스피' 5000 회복 갈림길",
-       "url": "https://n.news.naver.com/article/008/0005447927",
-       "time": "16:01",
-       "meta": "머니투데이"
       }
      ]
     },
@@ -289,18 +331,6 @@ window.HANS_NEWS = {
        "title": "알렉스 마르케스, 기관지 경련으로 입원… 발렌시아 그랑프리 불참",
        "url": "https://stock.naver.com/news/worldnews/2830915?officeId=fnGuide",
        "time": "17:26",
-       "meta": "로이터"
-      },
-      {
-       "title": "이란 분쟁과 생산 능력 격차가 지속되는 가운데 OPEC+는 원유 생산량을 현 수준으로 유지할 전망이다",
-       "url": "https://stock.naver.com/news/worldnews/2830914?officeId=fnGuide",
-       "time": "17:25",
-       "meta": "로이터"
-      },
-      {
-       "title": "인도는 폭스바겐이 “수입차 부품도 같은 방식으로 경쟁한다”는 주장이 “오해를 불러일으키는 것”이라고 밝혔다.",
-       "url": "https://stock.naver.com/news/worldnews/2830913?officeId=fnGuide",
-       "time": "16:19",
        "meta": "로이터"
       }
      ]
