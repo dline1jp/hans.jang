@@ -1,7 +1,7 @@
 /* Premium/news/update_news.py 가 매시간 다시 만듭니다. 직접 고치지 마세요. */
 window.HANS_NEWS = {
- "updated": "2026-11-29T18:36+09:00",
- "updatedLabel": "2026-11-29 18:36",
+ "updated": "2026-11-29T18:37+09:00",
+ "updatedLabel": "2026-11-29 18:37",
  "groups": [
   {
    "id": "einfomax",
@@ -125,12 +125,6 @@ window.HANS_NEWS = {
      "name": "오늘 주요 뉴스",
      "items": [
       {
-       "title": "파키스탄, 역내 안보 우려 고조에 사우디아라비아에 병력 파견",
-       "url": "https://kr.investing.com/news/economy-news/article-2192318",
-       "time": "09:24",
-       "meta": "인베스팅닷컴"
-      },
-      {
        "title": "영국-EU 관계 재설정 합의, GDP에 미치는 영향은?",
        "url": "https://kr.investing.com/news/stock-market-news/article-2192312",
        "time": "08:30",
@@ -164,6 +158,12 @@ window.HANS_NEWS = {
        "title": "시간이 얼마 남지 않았다: InvestingPro 60% 할인, 사이버 먼데이가 마지막 기회",
        "url": "https://kr.investing.com/news/stock-market-news/article-2192301",
        "time": "04:56",
+       "meta": "인베스팅닷컴"
+      },
+      {
+       "title": "마지막 기회: 사이버 먼데이 종료 전 InvestingPro 2026년 최저가 확보",
+       "url": "https://kr.investing.com/news/stock-market-news/article-2192300",
+       "time": "04:47",
        "meta": "인베스팅닷컴"
       }
      ]
@@ -358,6 +358,13 @@ window.HANS_NEWS = {
      "name": "뉴스 (제목 한글 번역)",
      "items": [
       {
+       "title": "도널드 트럼프 대통령은 최근 \"인플레이션은 해결됐다\"고 선언했지만 경제학자들과 여러 경제 데이터 포인트는 이에 크게 동의하지 않습니다.",
+       "url": "https://www.fool.com/investing/2026/11/29/donald-trump-recently-proclaimed-inflation-is-solved-economists-several-economic-data-points-strongly-disagree/?.tsrc=rss",
+       "time": "18:26",
+       "meta": "야후파이낸스",
+       "original": "President Donald Trump Recently Proclaimed That \"Inflation Is Solved\" -- but Economists and Several Economic Data Points Strongly Disagree"
+      },
+      {
        "title": "주식 시장 조정: 역사에 따르면 이 단 하나의 결정을 내리는 투자자가 승리할 것입니다.",
        "url": "https://www.fool.com/investing/2026/11/29/stock-market-correction-history-says-investors-who-make-this-1-decision-will-win/?.tsrc=rss",
        "time": "18:22",
@@ -398,13 +405,6 @@ window.HANS_NEWS = {
        "time": "11:26",
        "meta": "야후파이낸스",
        "original": "The S&P 500 Index Recently Fell to Its Lowest Level Since the 2022 Bear Market. Here's What History Says About Whether You Should Buy Stocks Right Now."
-      },
-      {
-       "title": "그녀는 2028년 초에 은퇴하여 120만 달러의 401(k), 80%의 주식을 보유할 계획입니다. 월스트리트의 기록적인 이익 베팅이 반등하고 주가가 10% 하락하면 인출이 시작되자마자 그녀는 $96,000를 잃게 됩니다",
-       "url": "https://247wallst.com/personal-finance/2026/11/28/she-plans-to-retire-in-early-2028-with-a-1-2-million-401k-80-in-stocks-if-wall-streets-record-profit-bet-snaps-back-and-stocks-fall-10-she-loses-96000-just-as-withdrawals-begin/?.tsrc=rss",
-       "time": "11:18",
-       "meta": "야후파이낸스",
-       "original": "She Plans to Retire in Early 2028 With a $1.2 Million 401(k), 80% in Stocks. If Wall Street’s Record-Profit Bet Snaps Back and Stocks Fall 10%, She Loses $96,000 Just as Withdrawals Begin"
       }
      ]
     }
