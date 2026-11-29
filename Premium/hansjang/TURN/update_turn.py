@@ -11,12 +11,12 @@
   6. CLI 2달 축소 시그널은 필수다. 사례 구간에 시그널이 없으면 계단식 단계가 차도 매수 타점을 인정하지 않는다.
 
 v1 가정(검증 필요)
-  - 천장/바닥: QQQ 일봉 종가 지그재그(반전 ZIGZAG_PCT).
+  - 천장/바닥: S&P 500 일봉 종가 지그재그(반전 ZIGZAG_PCT).
   - 쌍바닥: 케이스 구간의 마지막 두 스윙 저점.
   - CLI: G20 전월비를 소수점 두자리(Rule 7)로 반올림해 2달 연속 축소를 판정.
   - CLI 2달 축소 시그널은 필수: 사례 구간에 시그널이 없으면 매수 타점을 인정하지 않는다.
 
-데이터: G20 CLI(LEAD와 동일) + QQQ 일봉(Yahoo).
+데이터: G20 CLI(LEAD와 동일) + S&P 500 일봉(Yahoo).
     python Premium/hansjang/TURN/update_turn.py
 결과는 같은 폴더의 turn-data.js 로 쓴다.
 """
@@ -29,7 +29,8 @@ sys.path.insert(0, str(HERE.parent / "LEAD"))
 import update_lead as lead  # noqa: E402
 
 DATA = HERE / "turn-data.js"
-TICKER = "QQQ"
+TICKER = "^GSPC"         # S&P 500 지수 (Yahoo)
+TICKER_NAME = "S&P 500"  # 화면 표시용 이름
 ZIGZAG_PCT = 0.08       # 스윙(천장/바닥) 판정 반전폭
 CLI_DECIMALS = 2        # Rule 7: CLI 는 소수점 두자리
 MAX_STEP = 6            # 계단식 단계 표시 상한
@@ -229,7 +230,7 @@ def build_case(bars, pivots, cli_state, case):
 
 def main():
     cli = lead.build_cli()
-    bars, _ = lead.fetch_bars("1d")
+    bars, _ = lead.fetch_bars("1d", TICKER)   # S&P 500 일봉 (LEAD 는 QQQ 그대로)
     cli_state = cli_narrowing(cli)
     pivots = zigzag(bars, ZIGZAG_PCT)
     cases = [build_case(bars, pivots, cli_state, case) for case in CASES]
@@ -237,6 +238,7 @@ def main():
     payload = {
         "asof": bars[-1][0],
         "ticker": TICKER,
+        "tickerName": TICKER_NAME,
         "zigzagPct": ZIGZAG_PCT,
         "cliDecimals": CLI_DECIMALS,
         "bars": [[b[0], b[4]] for b in bars],     # 일봉 종가 (차트용)

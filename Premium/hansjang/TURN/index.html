@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="/Premium/gate.js"></script>
-  <title>쌍바닥 계단식 타점</title>
+  <title>선행지수 쌍바닥 계단식 타점</title>
   <style>
     body { background: #111; color: #fff; font-family: "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif; margin: 0; padding: 16px; }
     a { color: #4da3ff; }
@@ -36,7 +36,7 @@
 </head>
 <body>
   <p><a class="home" href="../index.html">← 한스장 타점</a></p>
-  <h1>쌍바닥 계단식 타점</h1>
+  <h1>선행지수 쌍바닥 계단식 타점</h1>
   <p class="warn">투자 권유가 아닙니다. 참고용. <b>G20 경기선행지수(CLI) 전월비 하락폭이 2달 연속 줄어든 뒤</b>, 주가 <b>쌍바닥</b>의 <b>2번째 바닥</b>에서 <b>계단식 하락법</b> 단계가 오면 매수하는 기법입니다. (v1 · 아래 계산 가정은 검증 중입니다.)</p>
   <p class="note" id="asof">불러오는 중…</p>
 
@@ -54,7 +54,7 @@
       <li>Rule 6: 바닥으로부터 <b>만 5개월</b> 이후 쌍바닥 사이 <b>전고점</b>을 넘으면 바닥 탈출, 못 넘으면 2차 하락 대비(Rule 8).</li>
       <li>Rule 9(매도): CLI 2회 이상 증가 → 두번째 쌍봉에서 매도. Rule 10(매수): CLI 2회 이상 하락 후 두번째 쌍바닥에서, 1쌍 골보다 낮아지고 3일 후 매수.</li>
       <li>Rule 7: CLI 값은 <b>소수점 두자리</b>까지만 적용합니다.</li>
-      <li>데이터: G20 CLI(OECD·Supabase, 선행지수 타점과 동일), 주가는 QQQ(Yahoo).</li>
+      <li>데이터: G20 CLI(OECD·Supabase, 선행지수 타점과 동일), 주가는 S&amp;P 500(Yahoo).</li>
     </ol>
   </section>
 
@@ -66,7 +66,7 @@
 
   <section class="card">
     <h2>사례별 상세 (스윙 천장/저점 · 계단식 단계)</h2>
-    <p class="sub">스윙은 QQQ 일봉 종가 지그재그입니다. 쌍바닥 후보를 눈으로 확인하세요.</p>
+    <p class="sub">스윙은 S&amp;P 500 일봉 종가 지그재그입니다. 쌍바닥 후보를 눈으로 확인하세요.</p>
     <div id="detail"></div>
   </section>
 
@@ -89,7 +89,7 @@
   function fmt(v) { return (v === null || v === undefined) ? "-" : Number(v).toFixed(2); }
   function esc(s) { return String(s == null ? "" : s); }
 
-  asofEl.textContent = "기준 " + data.ticker + " " + data.asof + " · 지그재그 " + Math.round(data.zigzagPct * 100) + "% · CLI 소수점 " + data.cliDecimals + "자리";
+  asofEl.textContent = "기준 " + (data.tickerName || data.ticker) + " (" + data.ticker + ") " + data.asof + " · 지그재그 " + Math.round(data.zigzagPct * 100) + "% · CLI 소수점 " + data.cliDecimals + "자리";
 
   document.getElementById("assump").textContent =
     "v1 계산 가정: (1) 천장/바닥 = 일봉 종가 지그재그 " + Math.round(data.zigzagPct * 100) + "% 스윙. " +

@@ -23,6 +23,7 @@ import csv
 import io
 import json
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -170,9 +171,13 @@ def build_cli():
     return series
 
 
-def fetch_bars(interval):
-    """Yahoo Finance 봉(수정주가) 전체 이력. [[date, open, high, low, close], ...]"""
-    url = CHART_URL.format(ticker=TICKER, interval=interval,
+def fetch_bars(interval, ticker=None):
+    """Yahoo Finance 봉(수정주가) 전체 이력. [[date, open, high, low, close], ...]
+
+    ticker 를 주면 그 종목을, 없으면 기본 TICKER(QQQ) 를 쓴다. (TURN 은 S&P 500 을 쓴다)
+    """
+    symbol = ticker or TICKER
+    url = CHART_URL.format(ticker=urllib.parse.quote(symbol, safe=".-"), interval=interval,
                            period1=START_EPOCH, period2=int(time.time()) + 86400)
     last_error = None
     for attempt in range(4):
@@ -210,7 +215,7 @@ def fetch_bars(interval):
         except Exception as error:  # noqa: BLE001
             last_error = error
             time.sleep(1.2 * (attempt + 1))
-    raise SystemExit("QQQ 데이터를 가져오지 못했습니다: %s" % last_error)
+    raise SystemExit("%s 데이터를 가져오지 못했습니다: %s" % (symbol, last_error))
 
 
 def narrowing_state(cli):
