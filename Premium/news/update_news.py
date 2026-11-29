@@ -16,6 +16,8 @@
 - news-data.json     : 페이지가 fetch 로 다시 읽는 데이터 (매시간 새로고침)
 - news-data.js       : 위와 같은 내용을 window.HANS_NEWS 로 감싼 파일 (첫 렌더링용)
 - news-articles.json : 야후파이낸스 기사 본문 번역 (article.html 이 읽어 갑니다)
+- hotissue-data.js   : '오늘의 미국증시 핫이슈' 단어구름용 헤드라인(한글) 묶음
+- hotissue-data.json : 위와 같은 내용의 json 판
 
 한 곳이라도 수집에 실패하면 직전 파일의 해당 묶음을 그대로 유지합니다.
 """
@@ -331,6 +333,92 @@ def fetch_yahoo():
     items = dedupe(items)
     log("  야후파이낸스: 후보 %d건" % len(items))
     return [{"name": "뉴스 (본문 한글 번역)", "items": pick(items, YAHOO_LIMIT)}]
+
+
+# ------------------------------------------------- 오늘의 미국증시 핫이슈 자료
+# 첫 화면의 '오늘의 미국증시 핫이슈' 단어구름은 예전에 브라우저가 r.jina.ai 로
+# 야후 RSS 를 긁었지만, r.jina.ai 가 API 키를 요구하면서 막혔습니다.
+# 이제는 이 스크립트가 헤드라인을 모아 hotissue-data.js 로 미리 만들어 두고,
+# 화면은 그 파일만 읽습니다. (번역도 여기서 미리 끝냅니다)
+HOT_FEEDS = YAHOO_FEEDS + [
+    "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5ETNX&region=US&lang=en-US",
+    "https://feeds.finance.yahoo.com/rss/2.0/headline?s=CL%3DF&region=US&lang=en-US",
+    "https://feeds.finance.yahoo.com/rss/2.0/headline?s=DX-Y.NYB&region=US&lang=en-US",
+    "https://feeds.finance.yahoo.com/rss/2.0/headline?s=BTC-USD&region=US&lang=en-US",
+]
+HOT_LIMIT = 90  # 단어구름에 쓸 헤드라인 수
+HOT_JSON = HERE / "hotissue-data.json"
+HOT_JS = HERE / "hotissue-data.js"
+
+
+def fetch_hot_rows():
+    """핫이슈 단어구름에 쓸 야후파이낸스 헤드라인을 최신 순으로 모읍니다."""
+    items = []
+    for feed in HOT_FEEDS:
+        try:
+            rows = rss_items(feed)
+        except Exception as exc:  # noqa: BLE001 - 피드 하나가 죽어도 나머지는 살림
+            log("  ! 핫이슈 피드 실패 (%s): %s" % (feed[-24:], exc))
+            continue
+        for row in rows:
+            items.append(make_item(row["title"], row["link"], parse_dt(row["date"]), ""))
+    items = order(dedupe(items))[:HOT_LIMIT]
+    log("  핫이슈 후보: %d건" % len(items))
+    return items
+
+
+def load_hot_previous():
+    try:
+        with HOT_JSON.open(encoding="utf-8") as handle:
+            data = json.load(handle)
+        if isinstance(data, dict) and isinstance(data.get("items"), list):
+            return data
+    except (OSError, ValueError):
+        pass
+    return {}
+
+
+def build_hotissue(cache):
+    """헤드라인을 한글로 바꿔 화면용 목록을 만듭니다."""
+    rows = fetch_hot_rows()
+    items = []
+    for row in rows:
+        original = row["title"]
+        items.append(
+            {
+                "t": translate(original, cache),  # 한글 제목
+                "o": original,  # 원문 제목
+                "u": row["url"],
+                "d": row["time"],
+            }
+        )
+    return items
+
+
+def save_hotissue(items, previous):
+    if not items:
+        log("  핫이슈: 새 헤드라인이 없어 직전 자료를 유지합니다.")
+        return False
+    if previous.get("items") == items:
+        log("  핫이슈: 변경 없음")
+        return False
+    payload = {
+        "updated": NOW.isoformat(timespec="minutes"),
+        "updatedLabel": NOW.strftime("%Y-%m-%d %H:%M"),
+        "source": "Yahoo Finance RSS",
+        "items": items,
+    }
+    body = json.dumps(payload, ensure_ascii=False, indent=1) + "\n"
+    HOT_JSON.write_text(body, encoding="utf-8")
+    HOT_JS.write_text(
+        "/* Premium/news/update_news.py 가 매시간 다시 만듭니다. 직접 고치지 마세요. */\n"
+        "window.HANS_HOTISSUE = "
+        + body
+        + ";\n",
+        encoding="utf-8",
+    )
+    log("저장 완료: %s, %s (%d건)" % (HOT_JSON.name, HOT_JS.name, len(items)))
+    return True
 
 
 # ------------------------------------------------------------------- 한국경제
@@ -772,6 +860,7 @@ def main():
 
     translate_groups(groups, cache)
     prepare_articles(groups, cache, articles)
+    save_hotissue(build_hotissue(cache), load_hot_previous())
     save_cache(cache)
     if save_articles(articles):
         log("저장 완료: %s" % ARTICLES_JSON.name)

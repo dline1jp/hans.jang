@@ -22,6 +22,6 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Premium/news/news-data.js Premium/news/news-data.json Premium/news/translation-cache.json Premium/news/news-articles.json
+          git add Premium/news/news-data.js Premium/news/news-data.json Premium/news/translation-cache.json Premium/news/news-articles.json Premium/news/hotissue-data.js Premium/news/hotissue-data.json
           git diff --cached --quiet || git commit -m "Update hourly news links"
           git push

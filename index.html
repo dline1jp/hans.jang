@@ -775,6 +775,7 @@ body.menu-open { overflow: hidden; }
     <a class="cycle-card" href="Premium/cycle/index.html" target="_blank"><span class="name">중국</span><span class="state" data-area="China">불러오는 중</span></a>
   </div>
 </section>
+<script src="Premium/news/hotissue-data.js"></script>
   <script>
 
     var TERMS = [
@@ -812,24 +813,41 @@ body.menu-open { overflow: hidden; }
     var issues = [];
     var selected = "";
 
-    var FEEDS = [
-      "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC&region=US&lang=en-US",
-      "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EIXIC&region=US&lang=en-US",
-      "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EDJI&region=US&lang=en-US"
-    ];
-
-    function titlesFrom(text) {
-      var out = [];
+    function titlesFromData(pack) {
       var seen = {};
-      var re = /^#{2,3} \[(.+?)\]\((https?:\/\/[^)\s]+)\)/gm;
-      var m;
-      while ((m = re.exec(text))) {
-        var title = m[1].replace(/\s+/g, " ").trim();
-        if (!title || seen[title]) continue;
-        seen[title] = 1;
-        out.push({ title: title, url: m[2] });
+      var articles = [];
+      function add(title, original, url) {
+        var text = String(title || "").trim();
+        if (!text || seen[text]) return;
+        seen[text] = 1;
+        articles.push({ title: text, original: original || text, url: url || "" });
       }
-      return out;
+      ((pack && pack.items) || []).forEach(function (row) { add(row.t, row.o, row.u); });
+      if (!articles.length) {
+        // 자료 파일이 없으면 '주요 뉴스' 카드가 이미 받아 둔 야후 제목으로 대신합니다.
+        var news = window.HANS_NEWS;
+        ((news && news.groups) || []).forEach(function (group) {
+          if (group.id !== "yahoo") return;
+          (group.blocks || []).forEach(function (block) {
+            (block.items || []).forEach(function (item) {
+              add(item.title, item.original, item.url);
+            });
+          });
+        });
+      }
+      var stamp = (pack && pack.updatedLabel) || (window.HANS_NEWS && window.HANS_NEWS.updatedLabel) || "";
+      return { articles: articles, stamp: stamp };
+    }
+
+    // 다시 불러오기는 json 을 새로 받아 옵니다. 실패하면 페이지에 실린 js 자료를 씁니다.
+    function hotPayload() {
+      return fetch("Premium/news/hotissue-data.json?ts=" + Date.now(), { cache: "no-store" })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .catch(function () { return null; })
+        .then(function (data) {
+          if (data && data.items && data.items.length) return data;
+          return window.HANS_HOTISSUE || null;
+        });
     }
 
     function score(articles) {
@@ -960,8 +978,8 @@ body.menu-open { overflow: hidden; }
         a.href = "Premium/news/article.html?u=" + encodeURIComponent(article.url);
         a.target = "_blank";
         a.rel = "noopener";
-        a.title = article.title + " — 본문 한글 번역";
-        a.textContent = article.ko || article.title;
+        a.title = (article.original || article.title) + " — 본문 한글 번역";
+        a.textContent = article.title;
         li.appendChild(a);
         heads.appendChild(li);
       });
@@ -977,139 +995,21 @@ body.menu-open { overflow: hidden; }
       document.getElementById("reload").disabled = busy;
     }
 
-    function shownArticles(list) {
-      var seen = {};
-      var out = [];
-      list.forEach(function (issue) {
-        issue.headlines.forEach(function (article) {
-          if (seen[article.title]) return;
-          seen[article.title] = 1;
-          out.push(article);
-        });
-      });
-      return out;
-    }
-
-    function prepTitle(text) {
-      var swaps = [
-        ["EXCLUSIVE:", "단독:"],
-        ["Exclusive:", "단독:"],
-        ["Anthropic", "앤트로픽"],
-        ["SpaceX", "스페이스X"],
-        ["NVIDIA", "엔비디아"],
-        ["Nvidia", "엔비디아"],
-        ["Micron", "마이크론"],
-        ["Dow Jones", "다우존스"],
-        ["CoreWeave", "코어위브"],
-        ["Microsoft", "마이크로소프트"],
-        ["Palantir", "팔란티어"],
-        ["Broadcom", "브로드컴"]
-      ];
-      swaps.forEach(function (pair) {
-        text = text.split(pair[0]).join(pair[1]);
-      });
-      return text.replace(/\bLoom\b/g, "임박");
-    }
-
-    function briefKo(text) {
-      var rules = [
-        ["했습니다", "했음"],
-        ["하였습니다", "했음"],
-        ["하겠습니다", "하겠음"],
-        ["됐습니다", "됐음"],
-        ["되었습니다", "되었음"],
-        ["있습니다", "있음"],
-        ["없습니다", "없음"],
-        ["아닙니다", "아님"],
-        ["입니다", "임"],
-        ["합니까", "함"],
-        ["할까요", "할지"],
-        ["습니까", "는지"],
-        ["합니다", "함"],
-        ["됩니다", "됨"],
-        ["했어요", "했음"],
-        ["예요", "임"],
-        ["이에요", "임"]
-      ];
-      rules.forEach(function (pair) {
-        text = text.split(pair[0]).join(pair[1]);
-      });
-      text = text.replace(/했다(?=$|[.?!])/g, "했음");
-      text = text.replace(/였다(?=$|[.?!])/g, "였음");
-      text = text.replace(/었다(?=$|[.?!])/g, "었음");
-      text = text.replace(/았다(?=$|[.?!])/g, "았음");
-      text = text.replace(/됐다(?=$|[.?!])/g, "됐음");
-      text = text.replace(/말함/g, "언급");
-      return text.replace(/[.]+$/g, "").replace(/\s+/g, " ").trim();
-    }
-
-    async function translateText(text) {
-      var google = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ko&dt=t&q=" + encodeURIComponent(prepTitle(text));
-      try {
-        var response = await fetch(google);
-        if (!response.ok) throw new Error("google");
-        var data = await response.json();
-        var out = "";
-        (data[0] || []).forEach(function (row) {
-          if (row && row[0]) out += row[0];
-        });
-        out = briefKo(out);
-        if (!out || out === text) throw new Error("google");
-        return out;
-      } catch (e) {
-        var chunk = text.length > 450 ? text.slice(0, 450) : text;
-        var memory = "https://api.mymemory.translated.net/get?langpair=en|ko&q=" + encodeURIComponent(chunk);
-        var response2 = await fetch(memory);
-        if (!response2.ok) throw new Error("memory");
-        var data2 = await response2.json();
-        var text2 = data2 && data2.responseData && data2.responseData.translatedText;
-        if (!text2 || data2.responseStatus !== 200) throw new Error("memory");
-        if (/MYMEMORY WARNING/i.test(text2)) throw new Error("memory");
-        return briefKo(text2);
-      }
-    }
-
-    async function translateHeadlines(list) {
-      var articles = shownArticles(list);
-      var size = 4;
-      var index;
-      for (index = 0; index < articles.length; index += size) {
-        var batch = articles.slice(index, index + size);
-        await Promise.all(batch.map(function (article) {
-          return translateText(article.title).then(function (ko) {
-            if (ko) article.ko = ko;
-          }).catch(function () {});
-        }));
-      }
-    }
-
     async function loadIssues() {
       var status = document.getElementById("status");
       var error = document.getElementById("error");
       error.hidden = true;
       setBusy(true);
-      status.textContent = "미국 증시 기사를 모으는 중";
+      status.textContent = "핫이슈를 정리하는 중";
       try {
-        var feeds = await Promise.all(FEEDS.map(function (url) {
-          return fetch("https://r.jina.ai/" + url).then(function (r) { return r.text(); }).catch(function () { return ""; });
-        }));
-        var seen = {};
-        var articles = [];
-        feeds.forEach(function (text) {
-          titlesFrom(text).forEach(function (article) {
-            if (seen[article.title]) return;
-            seen[article.title] = 1;
-            articles.push(article);
-          });
-        });
+        var result = titlesFromData(await hotPayload());
+        var articles = result.articles;
         if (articles.length < 8) throw new Error("empty");
         issues = score(articles);
         if (!issues.length) throw new Error("empty");
         if (!issues.some(function (issue) { return issue.label === selected; })) selected = issues[0].label;
-        status.textContent = "제목을 한국어로 바꾸는 중";
-        await translateHeadlines(issues);
-        var now = new Date();
-        status.textContent = "기사 " + articles.length + "건 · " + now.toLocaleString("ko-KR");
+        var stamp = result.stamp || new Date().toLocaleString("ko-KR");
+        status.textContent = "기사 " + articles.length + "건 · " + stamp + " 갱신";
         drawCloud();
         showLists();
       } catch (e) {
