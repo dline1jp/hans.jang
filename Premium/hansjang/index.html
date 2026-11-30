@@ -233,7 +233,7 @@
 </style>
 <section class="market-board" aria-labelledby="market-title">
     <h2 id="market-title">시장 개요</h2>
-    <p class="market-meta"><span id="market-stamp">불러오는 중</span> · 매시간 자동 갱신 · 종목 구성 <a href="https://kr.investing.com/" target="_blank" rel="noopener">investing.com</a> 기준</p>
+    <p class="market-meta"><span id="market-stamp">불러오는 중</span> · 볼 때마다 자동 갱신 · 종목 구성 <a href="https://kr.investing.com/" target="_blank" rel="noopener">investing.com</a> 기준</p>
     <div class="market-wrap">
       <table class="market-table">
         <thead>
@@ -320,28 +320,50 @@
         "</tr>";
     }
 
-    if (!DATA || !DATA.rows || !DATA.rows.length) {
-      if (stamp) { stamp.textContent = "시세 준비 중"; }
-      body.innerHTML = '<tr><td colspan="10" class="mk-flat" style="text-align:center;padding:16px 0">' +
-        "시세를 준비 중입니다. 매시간 자동으로 갱신됩니다.</td></tr>";
-      return;
+    function paint(payload) {
+      if (!payload || !payload.rows || !payload.rows.length) { return false; }
+      var titles = {};
+      (payload.groups || []).forEach(function (group) { titles[group.id] = group.title; });
+      var html = "";
+      var current = null;
+      payload.rows.forEach(function (row) {
+        if (row.group && row.group !== current) {
+          current = row.group;
+          html += '<tr class="mk-group-row"><td colspan="10">' +
+            esc(titles[current] || current) + "</td></tr>";
+        }
+        html += rowHtml(row);
+      });
+      body.innerHTML = html;
+      if (stamp) { stamp.textContent = (payload.updated || "") + " 기준"; }
+      if (errorBox) { errorBox.hidden = true; }
+      return true;
     }
 
-    var titles = {};
-    (DATA.groups || []).forEach(function (group) { titles[group.id] = group.title; });
-    var html = "";
-    var current = null;
-    DATA.rows.forEach(function (row) {
-      if (row.group && row.group !== current) {
-        current = row.group;
-        html += '<tr class="mk-group-row"><td colspan="10">' +
-          esc(titles[current] || current) + "</td></tr>";
-      }
-      html += rowHtml(row);
-    });
-    body.innerHTML = html;
-    if (stamp) { stamp.textContent = (DATA.updated || "") + " 기준"; }
-    if (errorBox) { errorBox.hidden = true; }
+    var shown = paint(DATA);
+    if (!shown) {
+      if (stamp) { stamp.textContent = "시세 준비 중"; }
+      body.innerHTML = '<tr><td colspan="10" class="mk-flat" style="text-align:center;padding:16px 0">' +
+        "시세를 준비 중입니다.</td></tr>";
+    }
+
+    // 방문할 때마다 서버(/api/market)에서 최신 시세를 받아 표를 다시 그립니다.
+    // (깃허브 예약 갱신이 멈춰도 표가 옛날 값에 머물지 않도록)
+    function refresh() {
+      if (!window.fetch) { return; }
+      fetch("/api/market", { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) { throw new Error("HTTP " + response.status); }
+          return response.json();
+        })
+        .then(function (payload) { shown = paint(payload) || shown; })
+        .catch(function () {
+          // 실패하면 지금 보이는 값(정적 스냅샷)을 그대로 둡니다.
+          if (!shown && errorBox) { errorBox.hidden = false; }
+        });
+    }
+    refresh();
+    window.setInterval(refresh, 600000);
   })();
   </script>
   <!-- 야후파이낸스 뉴스 (저작권 문제로 프리미엄에서만 노출) -->
