@@ -213,6 +213,14 @@
   .fg-card--fedwatch .fg-foot { margin-top: auto; }
   .fg-fedwatch { display: block; margin: 10px 0 8px; }
   .fg-fedwatch img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #444; border-radius: 8px; }
+  /* FedWatch 확률 표 — /api/fedwatch 값으로 직접 그립니다. (실패하면 위 이미지를 그대로 사용) */
+  .fg-fw { margin: 10px 0 8px; overflow-x: auto; background: #fff; border: 1px solid #444; border-radius: 8px; }
+  .fg-fw table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .fg-fw th, .fg-fw td { padding: 3px 2px; font-size: 11px; line-height: 1.25; text-align: center; color: #111; border: 1px solid #ddd; white-space: nowrap; }
+  .fg-fw th { background: #f2f2f2; font-weight: 700; }
+  .fg-fw td.fw-date { font-weight: 700; color: #333; }
+  .fg-fw td.fw-max { background: #b7e6f9; font-weight: 700; }
+  .fg-fw td.fw-some { background: #fff9c4; }
   @media (max-width: 1000px) { .fg-grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 800px) {
     .market-board h2, .fear-greed h2 { font-size: 19px; }
@@ -412,10 +420,13 @@
           <a href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool?redirect=/trading/interest-rates/countdown-to-fomc.html" target="_blank" rel="noopener">CME ↗</a>
         </div>
         <p class="fg-sub">연준 회의별 금리 확률</p>
-        <a class="fg-fedwatch" href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool?redirect=/trading/interest-rates/countdown-to-fomc.html" target="_blank" rel="noopener">
-          <img src="/Premium/market/fedwatch.png" alt="CME FedWatch 연준 회의별 금리 확률 표">
-        </a>
-        <p class="fg-foot">매시간 자동 갱신</p>
+        <div id="fg-fw-wrap">
+          <a class="fg-fedwatch" href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool?redirect=/trading/interest-rates/countdown-to-fomc.html" target="_blank" rel="noopener">
+            <img src="/Premium/market/fedwatch.png" alt="CME FedWatch 연준 회의별 금리 확률 표">
+          </a>
+          <div class="fg-fw" id="fg-fw" hidden></div>
+        </div>
+        <p class="fg-foot" id="fg-fw-foot">매시간 자동 갱신</p>
       </article>
     </div>
   </section>
@@ -576,16 +587,66 @@
       crHist.innerHTML = "";
     }
 
-    // FedWatch 표는 매시간 새 이미지로 바뀔 수 있으므로, 시간 단위 키를 붙여 새 그림을 받습니다.
-    var fedwatch = document.querySelector(".fg-fedwatch img");
-    if (fedwatch) {
-      var today = new Date();
-      var stamp = today.getFullYear() +
-        ("0" + (today.getMonth() + 1)).slice(-2) +
-        ("0" + today.getDate()).slice(-2) +
-        ("0" + today.getHours()).slice(-2);
-      fedwatch.src = "/Premium/market/fedwatch.png?v=" + stamp;
+    // FedWatch 표: 서버리스 API(/api/fedwatch)에서 최신 확률을 받아 직접 그립니다.
+    // 받지 못하면 미리 만들어 둔 이미지(fedwatch.png)를 그대로 보여 줍니다.
+    var fwBox = document.getElementById("fg-fw");
+    var fwLink = document.querySelector(".fg-fedwatch");
+    var fwFoot = document.getElementById("fg-fw-foot");
+
+    function fwEsc(text) {
+      return String(text == null ? "" : text).replace(/[&<>"]/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+      });
     }
+
+    function fwTable(payload) {
+      var columns = (payload && payload.columns) || [];
+      var rows = (payload && payload.rows) || [];
+      if (!fwBox || !columns.length || !rows.length) { return false; }
+      var head = '<tr><th scope="col">회의일</th>';
+      columns.forEach(function (label) { head += '<th scope="col">' + fwEsc(label) + "</th>"; });
+      head += "</tr>";
+      var body = "";
+      rows.forEach(function (row) {
+        var values = row[1] || [];
+        var top = 0;
+        values.forEach(function (value) { if (value > top) { top = value; } });
+        var date = String(row[0] || "");
+        body += '<tr><td class="fw-date" title="' + fwEsc(date) + '">' +
+          fwEsc(date.length > 8 ? date.slice(5) : date) + "</td>";
+        values.forEach(function (value) {
+          var cls = value > 0 && value === top ? "fw-max" : (value > 0 ? "fw-some" : "");
+          body += '<td class="' + cls + '">' + value.toFixed(2) + "%</td>";
+        });
+        body += "</tr>";
+      });
+      fwBox.innerHTML = "<table><thead>" + head + "</thead><tbody>" + body + "</tbody></table>";
+      fwBox.hidden = false;
+      if (fwLink) { fwLink.hidden = true; }
+      if (fwFoot) { fwFoot.textContent = (payload.updated || "") + " KST 기준 · 볼 때마다 자동 갱신"; }
+      return true;
+    }
+
+    function fwRefresh() {
+      // 이미지도 매시간 새로 그려질 수 있어 시간 단위 키를 붙입니다. (API 실패 시 사용)
+      if (fwLink) {
+        var img = fwLink.querySelector("img");
+        var now = new Date();
+        if (img) {
+          img.src = "/Premium/market/fedwatch.png?v=" + now.getFullYear() +
+            ("0" + (now.getMonth() + 1)).slice(-2) +
+            ("0" + now.getDate()).slice(-2) +
+            ("0" + now.getHours()).slice(-2);
+        }
+      }
+      fetch("/api/fedwatch", { cache: "no-store" })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (payload) { if (payload) { fwTable(payload); } })
+        .catch(function () {});
+    }
+
+    fwRefresh();
+    setInterval(fwRefresh, 600000);
   })();
   </script>
 
