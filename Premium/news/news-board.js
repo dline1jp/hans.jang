@@ -38,10 +38,11 @@
       var row = make("li");
       var link = makeLink(item.title, item.url);
       if (item.original) { link.title = item.original; }
-      if (item.body) {
-        // 본문 한글 번역이 준비된 기사는 사이트 안 번역 페이지로 엽니다.
-        link.href = articleUrl + encodeURIComponent(item.url);
-        link.title = (item.original || item.title) + " — 본문 한글 번역";
+      if (item.body || group.id === "yahoo") {
+        // 야후파이낸스 기사는 본문 번역이 준비되지 않았더라도 한글 제목을 보여 주는
+        // 사이트 안 번역 페이지로 엽니다. (원문 링크는 그 페이지에 함께 있습니다)
+        link.href = articleUrl + encodeURIComponent(item.url) + "&t=" + encodeURIComponent(item.title);
+        link.title = (item.original || item.title) + (item.body ? " — 본문 한글 번역" : " — 한글 제목");
       }
       row.appendChild(link);
       var time = make("span", "news-time");

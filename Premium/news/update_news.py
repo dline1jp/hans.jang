@@ -188,7 +188,7 @@ def pick(items, limit, hint=None):
 
 
 def rss_items(url, headers=None):
-    """RSS/Atom 피드를 [{title, link, date}] 로 파싱합니다."""
+    """RSS/Atom 피드를 [{title, link, date, desc}] 로 파싱합니다."""
     response = http_get(url, headers=headers)
     root = ET.fromstring(response.content)
     out = []
@@ -198,6 +198,7 @@ def rss_items(url, headers=None):
         title = ""
         link = ""
         date = ""
+        desc = ""
         for child in node:
             name = child.tag.split("}")[-1]
             if name == "title" and child.text:
@@ -206,8 +207,17 @@ def rss_items(url, headers=None):
                 link = child.get("href") or (child.text or "")
             elif name in ("pubDate", "published", "updated", "date") and child.text:
                 date = child.text
+            elif name in ("description", "summary") and child.text:
+                desc = child.text
         if title and link:
-            out.append({"title": title, "link": link.strip(), "date": date})
+            out.append(
+                {
+                    "title": title,
+                    "link": link.strip(),
+                    "date": date,
+                    "desc": clean_text(desc)[:300],
+                }
+            )
     return out
 
 
@@ -361,7 +371,10 @@ def fetch_hot_rows():
             log("  ! 핫이슈 피드 실패 (%s): %s" % (feed[-24:], exc))
             continue
         for row in rows:
-            items.append(make_item(row["title"], row["link"], parse_dt(row["date"]), ""))
+            item = make_item(row["title"], row["link"], parse_dt(row["date"]), "")
+            if item:
+                item["desc"] = row.get("desc", "")
+            items.append(item)
     items = order(dedupe(items))[:HOT_LIMIT]
     log("  핫이슈 후보: %d건" % len(items))
     return items
@@ -379,17 +392,19 @@ def load_hot_previous():
 
 
 def build_hotissue(cache):
-    """헤드라인을 한글로 바꿔 화면용 목록을 만듭니다."""
+    """헤드라인과 한 줄 요약을 한글로 바꿔 화면용 목록을 만듭니다."""
     rows = fetch_hot_rows()
     items = []
     for row in rows:
         original = row["title"]
+        summary = row.get("desc") or ""
         items.append(
             {
                 "t": translate(original, cache),  # 한글 제목
                 "o": original,  # 원문 제목
                 "u": row["url"],
                 "d": row["time"],
+                "s": (translate(summary, cache) if summary else "")[:300],  # 한글 요약
             }
         )
     return items
@@ -511,6 +526,7 @@ def fetch_hankyung():
 
 # -------------------------------------------------------------------- 번역
 TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"
+DICT_TRANSLATE_URL = "https://clients5.google.com/translate_a/t"  # gtx 가 429 로 막힐 때 쓰는 보조 경로
 HANGUL = re.compile(r"[가-힣]")
 
 
@@ -532,32 +548,61 @@ def save_cache(cache):
 
 
 def translate(text, cache):
-    """영문 제목을 구글 번역으로 한글화합니다. 실패하면 원문을 그대로 씁니다."""
+    """영문을 구글 번역으로 한글화합니다. 실패하면 원문을 그대로 씁니다."""
     source = clean_text(text)
     if not source or HANGUL.search(source):
         return source
     if source in cache:
         return cache[source]
     for attempt in range(3):
-        try:
-            response = requests.get(
-                TRANSLATE_URL,
-                params={"client": "gtx", "sl": "en", "tl": "ko", "dt": "t", "q": source},
-                headers=HEADERS,
-                timeout=20,
-            )
-            if response.status_code == 200:
-                data = response.json()
-                translated = "".join(part[0] for part in data[0] if part and part[0]).strip()
-                if translated:
-                    cache[source] = translated
-                    return translated
-            elif response.status_code in (429, 500, 503):
-                time.sleep(2.0 * (attempt + 1))
-                continue
-        except Exception:  # noqa: BLE001 - 번역 실패는 치명적이지 않음
-            time.sleep(1.5 * (attempt + 1))
+        for translate_fn in (translate_gtx, translate_dict):
+            translated = translate_fn(source)
+            if translated:
+                cache[source] = translated
+                return translated
+        time.sleep(1.5 * (attempt + 1))
     return source
+
+
+def translate_gtx(text):
+    """기본 번역 경로(translate.googleapis.com). 막히면 빈 문자열."""
+    try:
+        response = requests.get(
+            TRANSLATE_URL,
+            params={"client": "gtx", "sl": "en", "tl": "ko", "dt": "t", "q": text},
+            headers=HEADERS,
+            timeout=20,
+        )
+        if response.status_code == 200:
+            data = response.json()
+            return "".join(part[0] for part in data[0] if part and part[0]).strip()
+    except Exception:  # noqa: BLE001 - 번역 실패는 치명적이지 않음
+        pass
+    return ""
+
+
+def translate_dict(text):
+    """gtx 가 429 로 막힐 때 쓰는 보조 경로(clients5, 크롬 사전용). 실패하면 빈 문자열."""
+    try:
+        response = requests.get(
+            DICT_TRANSLATE_URL,
+            params={"client": "dict-chrome-ex", "sl": "en", "tl": "ko", "q": text},
+            headers=HEADERS,
+            timeout=20,
+        )
+        if response.status_code != 200:
+            return ""
+        data = response.json()
+    except Exception:  # noqa: BLE001
+        return ""
+    parts = []
+    if isinstance(data, list):
+        for row in data:
+            if isinstance(row, str):
+                parts.append(row)
+            elif isinstance(row, list) and row and isinstance(row[0], str):
+                parts.append(row[0])
+    return " ".join(part.strip() for part in parts if part and part.strip()).strip()
 
 
 def translate_groups(groups, cache):
@@ -575,8 +620,8 @@ def translate_groups(groups, cache):
 # --------------------------------------------------------------- 기사 본문 번역
 # 야후파이낸스 링크는 매체가 제각각(fool.com, yahoo 자체 기사 등)이라
 # <article> 안의 <p> 를 우선 쓰고, 없으면 caas-body, 그래도 없으면 페이지 전체를 씁니다.
-ARTICLE_KEEP = 40        # 저장해 둘 기사 수(최근 순)
-ARTICLE_NEW_LIMIT = 7    # 한 번 실행에서 새로 번역할 기사 수
+ARTICLE_KEEP = 60        # 저장해 둘 기사 수(최근 순)
+ARTICLE_NEW_LIMIT = 24   # 한 번 실행에서 새로 번역할 기사 수
 ARTICLE_PARA_LIMIT = 30  # 기사당 문단 상한
 ARTICLE_PARA_CHARS = 900  # 문단 길이 상한
 ARTICLE_CHUNK = 1000     # 한 요청에 묶어 보낼 글자 수
@@ -599,11 +644,8 @@ ARTICLE_STOP = re.compile(
 )
 # 문단 어디에 있든 빼야 하는 광고/구독 유도 문구
 ARTICLE_PROMO = re.compile(r"stock advisor|motley fool|fool\.com|disclosure policy|has a disclosure", re.I)
-# 봇 차단(403)으로 본문을 못 받는 매체를 위한 텍스트 리더 + 마크다운에서 건너뛸 줄
-JINA_READER = "https://r.jina.ai/%s"
-MARKDOWN_SKIP = re.compile(
-    r"^(#|!|\[|title:|url source:|published time:|markdown content:|warning:|image)", re.I
-)
+# 봇 차단(403)으로 본문을 못 받거나, 야후가 재배포한 기사는 원문 주소를 찾아 다시 시도합니다.
+CANONICAL_LINK = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)["\']', re.I)
 
 
 def article_key(url):
@@ -647,37 +689,33 @@ def article_paragraphs(url):
     return paragraphs[:ARTICLE_PARA_LIMIT]
 
 
-def markdown_paragraphs(markdown):
-    """r.jina.ai 가 돌려준 마크다운에서 문단을 골라냅니다."""
-    paragraphs = []
-    seen = set()
-    for block in re.split(r"\n\s*\n", markdown):
-        lines = [line.strip() for line in block.splitlines() if line.strip()]
-        if not lines or MARKDOWN_SKIP.match(lines[0]):
-            continue
-        text = re.sub(r"\s+", " ", " ".join(lines)).strip()
-        if ARTICLE_STOP.match(text):
-            break
-        # 링크 목록·목차·표 같은 잡음은 걸러냅니다.
-        if "](" in text or text.count("http") > 1 or text.startswith(("*", "-", "|", ">")):
-            continue
-        if len(text) < 80 or ARTICLE_JUNK.match(text) or ARTICLE_PROMO.search(text) or text in seen:
-            continue
-        seen.add(text)
-        paragraphs.append(text[:ARTICLE_PARA_CHARS])
-    return paragraphs
+def canonical_url(url):
+    """야후가 재배포한 기사에서 원문(발행사) 주소를 찾습니다. 없으면 빈 문자열."""
+    try:
+        page = http_get(url, tries=1).text
+    except Exception:  # noqa: BLE001 - 원문 주소를 못 찾아도 괜찮습니다.
+        return ""
+    match = CANONICAL_LINK.search(page)
+    if not match:
+        return ""
+    target = html.unescape(match.group(1)).strip()
+    if not target.startswith("http"):
+        return ""
+    if urlparse(target).netloc == urlparse(url).netloc:
+        return ""
+    return target
 
 
 def article_body(url, title=""):
-    """본문 문단을 모읍니다. 봇 차단(403)으로 막힌 매체는 r.jina.ai 리더로 한 번 더 시도합니다."""
+    """본문 문단을 모읍니다. 본문이 거의 없으면 발행사 원문 주소로 한 번 더 시도합니다."""
     paragraphs = article_paragraphs(url)
     if len(paragraphs) < 2:
-        try:
-            markdown = http_get(JINA_READER % url, timeout=45, tries=2).text
-        except Exception as exc:  # noqa: BLE001 - 대체 경로도 실패하면 원문 링크만 남깁니다.
-            log("    본문 대체 조회 실패: %s" % exc)
-        else:
-            paragraphs = markdown_paragraphs(markdown)[:ARTICLE_PARA_LIMIT] or paragraphs
+        source = canonical_url(url)
+        if source:
+            log("    원문 주소로 재시도: %s" % urlparse(source).netloc)
+            more = article_paragraphs(source)
+            if len(more) > len(paragraphs):
+                paragraphs = more
     # 본문 첫머리에 제목이 한 번 더 나오는 경우가 있어 걸러냅니다.
     head = clean_text(title)[:40]
     return [para for para in paragraphs if not head or clean_text(para)[:40] != head]
@@ -752,47 +790,60 @@ def save_articles(articles):
     return True
 
 
-def prepare_articles(groups, cache, articles):
-    """야후파이낸스 기사 본문을 번역해 모아 둡니다. 이미 있는 기사는 건너뜁니다.
+def prepare_articles(groups, hot_items, cache, articles):
+    """야후파이낸스 카드와 핫이슈 기사 본문을 번역해 모아 둡니다. 이미 있는 기사는 건너뜁니다.
 
     문단 번역은 제목용 번역 캐시(translation-cache.json)를 부풀리지 않도록
     매번 새 사전을 씁니다. 번역 결과는 news-articles.json 에 기사별로 남습니다.
+
+    본문이 준비된 기사에는 화면이 사이트 안 번역 페이지로 링크할 수 있도록
+    표시를 남깁니다(카드: body, 핫이슈: tr).
     """
-    fresh = 0
+    queue = []
     for group in groups:
         if group.get("id") != "yahoo":
             continue
         for block in group["blocks"]:
             for item in block["items"]:
-                url = item.get("url") or ""
-                key = article_key(url)
-                if not key:
-                    continue
-                entry = articles.get(key)
-                if entry and entry.get("paras"):
-                    entry["title"] = item["title"]
-                    entry["original"] = item.get("original") or entry.get("original") or item["title"]
-                    item["body"] = True
-                    continue
-                if fresh >= ARTICLE_NEW_LIMIT:
-                    continue
-                fresh += 1
-                paragraphs = article_body(url, item.get("original") or item["title"])
-                if not paragraphs:
-                    log("    본문 없음: %s" % item["title"][:28])
-                    continue
-                translated = translate_paragraphs(paragraphs, {})
-                if not translated:
-                    continue
-                articles[key] = {
-                    "title": item["title"],
-                    "original": item.get("original") or item["title"],
-                    "source": urlparse(url).netloc,
-                    "fetched": NOW.strftime("%Y-%m-%d %H:%M"),
-                    "paras": translated,
-                }
-                item["body"] = True
-                log("    본문 번역: %s (%d문단)" % (item["title"][:28], len(translated)))
+                queue.append((item, "url", "title", "original", "body"))
+    for row in hot_items or []:
+        queue.append((row, "u", "t", "o", "tr"))
+
+    fresh = 0
+    for holder, url_field, title_field, original_field, flag in queue:
+        url = holder.get(url_field) or ""
+        key = article_key(url)
+        if not key:
+            continue
+        title = holder.get(title_field) or ""
+        original = holder.get(original_field) or ""
+        entry = articles.get(key)
+        if entry and entry.get("paras"):
+            if flag == "body":
+                # 카드(야후파이낸스 뉴스) 제목을 우선하고, 핫이슈는 본문만 붙입니다.
+                entry["title"] = title
+                entry["original"] = original or entry.get("original") or title
+            holder[flag] = True
+            continue
+        if fresh >= ARTICLE_NEW_LIMIT:
+            continue
+        fresh += 1
+        paragraphs = article_body(url, original or title)
+        if not paragraphs:
+            log("    본문 없음: %s" % title[:28])
+            continue
+        translated = translate_paragraphs(paragraphs, {})
+        if not translated:
+            continue
+        articles[key] = {
+            "title": title,
+            "original": original or title,
+            "source": urlparse(url).netloc,
+            "fetched": NOW.strftime("%Y-%m-%d %H:%M"),
+            "paras": translated,
+        }
+        holder[flag] = True
+        log("    본문 번역: %s (%d문단)" % (title[:28], len(translated)))
 
 
 # -------------------------------------------------------------------- 실행
@@ -859,8 +910,9 @@ def main():
         groups.append({"id": key, "name": name, "url": url, "blocks": blocks})
 
     translate_groups(groups, cache)
-    prepare_articles(groups, cache, articles)
-    save_hotissue(build_hotissue(cache), load_hot_previous())
+    hot_items = build_hotissue(cache)
+    prepare_articles(groups, hot_items, cache, articles)
+    save_hotissue(hot_items, load_hot_previous())
     save_cache(cache)
     if save_articles(articles):
         log("저장 완료: %s" % ARTICLES_JSON.name)
