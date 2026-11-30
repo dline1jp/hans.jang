@@ -1,7 +1,7 @@
 /* Premium/news/update_news.py 가 매시간 다시 만듭니다. 직접 고치지 마세요. */
 window.HANS_NEWS = {
- "updated": "2026-11-30T20:30+09:00",
- "updatedLabel": "2026-11-30 20:30",
+ "updated": "2026-12-01T07:53+09:00",
+ "updatedLabel": "2026-12-01 07:53",
  "groups": [
   {
    "id": "yahoo",
@@ -17,7 +17,6 @@ window.HANS_NEWS = {
        "time": "20:19",
        "meta": "야후파이낸스",
        "original": "Chip Still Hip on Wall Street Pre-Bell; Asia, Europe Up",
-       "grade": "주요",
        "body": true
       },
       {
@@ -26,7 +25,6 @@ window.HANS_NEWS = {
        "time": "20:14",
        "meta": "야후파이낸스",
        "original": "Sterling today: Pound slips as strong U.S. jobs outlook buoys dollar",
-       "grade": "핫이슈",
        "body": true
       },
       {
@@ -35,7 +33,6 @@ window.HANS_NEWS = {
        "time": "20:04",
        "meta": "야후파이낸스",
        "original": "Does Archer Aviation's Nine-Month Fall Change Anything?",
-       "grade": "일반",
        "body": true
       },
       {
@@ -44,7 +41,6 @@ window.HANS_NEWS = {
        "time": "20:01",
        "meta": "야후파이낸스",
        "original": "Should You Buy The Dip In Nextpower Stock?",
-       "grade": "일반",
        "body": true
       },
       {
@@ -53,7 +49,6 @@ window.HANS_NEWS = {
        "time": "20:01",
        "meta": "야후파이낸스",
        "original": "How Far Could AST SpaceMobile Stock Fall Next?",
-       "grade": "일반",
        "body": true
       },
       {
@@ -62,7 +57,6 @@ window.HANS_NEWS = {
        "time": "20:01",
        "meta": "야후파이낸스",
        "original": "Will The Nasdaq Jump Before Dec 31?",
-       "grade": "일반",
        "body": true
       },
       {
@@ -70,8 +64,7 @@ window.HANS_NEWS = {
        "url": "https://stocktwits.com/news-articles/markets/equity/ai-bust-fears-are-overblown-says-yardeni-research-investors-overestimating-potential-economic-fallout/cNR4OTlR9Fk?.tsrc=rss",
        "time": "19:46",
        "meta": "야후파이낸스",
-       "original": "AI Bust Fears Are Overblown, Says Yardeni Research — Investors Overestimating Potential Economic Fallout",
-       "grade": "주요"
+       "original": "AI Bust Fears Are Overblown, Says Yardeni Research — Investors Overestimating Potential Economic Fallout"
       },
       {
        "title": "월스트리트는 주식시장의 수익률이 내년에 장기 평균을 무너뜨릴 것이라고 말했습니다.",
@@ -79,7 +72,6 @@ window.HANS_NEWS = {
        "time": "19:32",
        "meta": "야후파이낸스",
        "original": "Wall Street Says the Stock Market's Return Will Crush the Long-Term Average in the Next Year",
-       "grade": "일반",
        "body": true
       },
       {
@@ -87,16 +79,14 @@ window.HANS_NEWS = {
        "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-futures-rise-as-tech-stocks-extend-gains-nvda-skhy-mrvl-sndk-in-focus/cNR4aSiR9FL?.tsrc=rss",
        "time": "19:25",
        "meta": "야후파이낸스",
-       "original": "Nasdaq Futures Rise As Tech Stocks Extend Gains — NVDA, SKHY, MRVL, SNDK In Focus",
-       "grade": "일반"
+       "original": "Nasdaq Futures Rise As Tech Stocks Extend Gains — NVDA, SKHY, MRVL, SNDK In Focus"
       },
       {
        "title": "AI 정서 개선으로 미국 주식 선물 상승, Nvidia CEO, 의회 청문회 준비 및 SpaceX-Tesla 합병 논의 진행: Dow Jones, S&P, Nasdaq, Wall Street",
        "url": "https://investorshub.advfn.com/market-news/article/40837/us-stock-futures-rise-as-ai-sentiment-improves-nvidia-ceo-prepares-for-congressional-hearings-and-spacex-tesla-merger-talks-advance-dow-jones-sp-nasdaq-wall-street?.tsrc=rss",
        "time": "19:21",
        "meta": "야후파이낸스",
-       "original": "US Stock Futures Rise as AI Sentiment Improves, Nvidia CEO Prepares for Congressional Hearings and SpaceX-Tesla Merger Talks Advance: Dow Jones, S&P, Nasdaq, Wall Street",
-       "grade": "핫이슈"
+       "original": "US Stock Futures Rise as AI Sentiment Improves, Nvidia CEO Prepares for Congressional Hearings and SpaceX-Tesla Merger Talks Advance: Dow Jones, S&P, Nasdaq, Wall Street"
       }
      ]
     }
@@ -114,71 +104,61 @@ window.HANS_NEWS = {
        "title": "모닝스타, 美 수출규제에도 내년까지 D램 가격 버틸 것",
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447280",
        "time": "17:04",
-       "meta": "연합인포맥스",
-       "grade": "일반"
+       "meta": "연합인포맥스"
       },
       {
        "title": "트럼프 대통령 \"스페인, 다시 위대해질 기회 얻었다\"",
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447260",
        "time": "15:16",
-       "meta": "연합인포맥스",
-       "grade": "일반"
+       "meta": "연합인포맥스"
       },
       {
        "title": "'돈나무 언니' 뼈아픈 엇박자…엔비디아 125달러에 투매 직후 31% 폭등",
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447253",
        "time": "14:32",
-       "meta": "연합인포맥스",
-       "grade": "핫이슈"
+       "meta": "연합인포맥스"
       },
       {
        "title": "골드만삭스, 하이퍼스케일러 메모리 구매액 5천억달러 유지",
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447243",
        "time": "13:40",
-       "meta": "연합인포맥스",
-       "grade": "주요"
+       "meta": "연합인포맥스"
       },
       {
        "title": "백악관 해싯 \"AI 열풍, 닷컴버블과 달라…실제로 돈 찍어내고 있다\"",
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447240",
        "time": "13:09",
-       "meta": "연합인포맥스",
-       "grade": "주요"
+       "meta": "연합인포맥스"
       },
       {
        "title": "S&P500 선물, 기술주 반등 흐름에 상승…美 국채금리↑",
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447221",
        "time": "11:45",
-       "meta": "연합인포맥스",
-       "grade": "핫이슈"
+       "meta": "연합인포맥스"
       },
       {
        "title": "日 증시, 美 강세장 훈풍에 1%대 상승",
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447215",
        "time": "11:24",
-       "meta": "연합인포맥스",
-       "grade": "일반"
+       "meta": "연합인포맥스"
       },
       {
        "title": "美 경제학자 \"젠슨 황 복귀, '분노의 시대' 촉발할 수도\"",
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447194",
        "time": "10:40",
-       "meta": "연합인포맥스",
-       "grade": "일반"
+       "meta": "연합인포맥스"
       },
       {
        "title": "美증시, 연준 인상 앞두고 츠바이크 상승 신호 나타날까",
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447192",
        "time": "10:36",
-       "meta": "연합인포맥스",
-       "grade": "주요"
+       "meta": "연합인포맥스"
       },
       {
        "title": "AI 피난처 된 월마트·코스트코, 과열 국면…스페이스X·마이크론은 저평가",
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447179",
        "time": "09:47",
-       "meta": "연합인포맥스",
-       "grade": "핫이슈"
+       "meta": "연합인포맥스"
       }
      ]
     }
@@ -196,71 +176,61 @@ window.HANS_NEWS = {
        "title": "11월 비트코인 ‘역대급 하락’은 세금 때문?…”연말 절세 매도로 폭락 가능성”",
        "url": "https://www.blockmedia.co.kr/archives/1172004",
        "time": "19:30",
-       "meta": "블록미디어",
-       "grade": "주요"
+       "meta": "블록미디어"
       },
       {
        "title": "스페인 우파 승리, 비트코인에 ‘유럽발 호재’ 될까…세금·규제 변화 주목",
        "url": "https://www.blockmedia.co.kr/archives/1172150",
        "time": "19:00",
-       "meta": "블록미디어",
-       "grade": "주요"
+       "meta": "블록미디어"
       },
       {
        "title": "[퇴근길시황] 코스피 5200선 단숨에 탈환⋯비트코인 6만달러 하회·ETF 4.6억달러 이탈",
        "url": "https://www.blockmedia.co.kr/archives/1172155",
        "time": "18:00",
-       "meta": "블록미디어",
-       "grade": "핫이슈"
+       "meta": "블록미디어"
       },
       {
        "title": "“AI가 ‘P=NP’ 난제 해결” 주장에 비트코인 하락 이유는?…”근거 없다” 반박도 나와",
        "url": "https://www.blockmedia.co.kr/archives/1172065",
        "time": "17:30",
-       "meta": "블록미디어",
-       "grade": "주요"
+       "meta": "블록미디어"
       },
       {
        "title": "“AI 슈퍼사이클 아직 안 끝났다”…JP모건, 내년 S&P500 8200 전망",
        "url": "https://www.blockmedia.co.kr/archives/1172131",
        "time": "17:00",
-       "meta": "블록미디어",
-       "grade": "주요"
+       "meta": "블록미디어"
       },
       {
        "title": "모건스탠리 “내년 말 코스피 7000… 강세장 땐 9000”",
        "url": "https://www.blockmedia.co.kr/archives/1172112",
        "time": "16:51",
-       "meta": "블록미디어",
-       "grade": "일반"
+       "meta": "블록미디어"
       },
       {
        "title": "피난처인 줄 알았는데…비트코인·금, 올해 주요 자산 수익률 나란히 ‘꼴찌’",
        "url": "https://www.blockmedia.co.kr/archives/1172127",
        "time": "16:15",
-       "meta": "블록미디어",
-       "grade": "주요"
+       "meta": "블록미디어"
       },
       {
        "title": "[마감시황] 코스피 6% 급등해 5220선 회복… 삼성전자 7%·SK하이닉스 11% 올라",
        "url": "https://www.blockmedia.co.kr/archives/1172124",
        "time": "15:54",
-       "meta": "블록미디어",
-       "grade": "주요"
+       "meta": "블록미디어"
       },
       {
        "title": "캐시 우드 “비트코인, AI 해킹에도 더 강해질 것…폐쇄형 은행 시스템보다 유리”",
        "url": "https://www.blockmedia.co.kr/archives/1172091",
        "time": "15:30",
-       "meta": "블록미디어",
-       "grade": "핫이슈"
+       "meta": "블록미디어"
       },
       {
        "title": "비트코인·이더리움 ETF서 하루 4.5억달러 이탈…XRP는 ‘나홀로 순유입’",
        "url": "https://www.blockmedia.co.kr/archives/1172076",
        "time": "15:00",
-       "meta": "블록미디어",
-       "grade": "핫이슈"
+       "meta": "블록미디어"
       }
      ]
     }
@@ -275,53 +245,64 @@ window.HANS_NEWS = {
      "name": "오늘 주요 뉴스",
      "items": [
       {
-       "title": "UBS, 주가 급락한 Rio Tinto·Antofagasta·Boliden 투자의견 상향",
-       "url": "https://kr.investing.com/news/stock-market-news/article-2192898",
-       "time": "11:21",
-       "meta": "인베스팅닷컴",
-       "grade": "일반"
+       "title": "연준 보먼 부의장 “바젤 III 은행 자본규제 곧 확정”",
+       "url": "https://kr.investing.com/news/economy-news/article-2193729",
+       "time": "11/30 22:42",
+       "meta": "인베스팅닷컴"
       },
       {
-       "title": "UBS, 자본시장 전망에 골드만삭스 투자의견 ‘매수’로 상향",
-       "url": "https://kr.investing.com/news/analyst-ratings/article-93CH-2192897",
-       "time": "11:19",
-       "meta": "인베스팅닷컴",
-       "grade": "일반"
+       "title": "VisionWave Holdings, 워런트 행사 후 발행주식 수 1억 1,338만 주로 증가",
+       "url": "https://kr.investing.com/news/sec-filings/article-93CH-2193728",
+       "time": "11/30 22:42",
+       "meta": "인베스팅닷컴"
       },
       {
-       "title": "UBS, 디지털 마케팅 변화 우려에 롤린스 투자의견 ‘중립’ 유지",
-       "url": "https://kr.investing.com/news/analyst-ratings/article-93CH-2192896",
-       "time": "11:19",
-       "meta": "인베스팅닷컴",
-       "grade": "일반"
+       "title": "Brookfield Renewable Partners, TD Cowen의 2027년 최선호 종목 선정",
+       "url": "https://kr.investing.com/news/stock-market-news/article-2193726",
+       "time": "11/30 22:38",
+       "meta": "인베스팅닷컴"
       },
       {
-       "title": "UBS, Evercore 투자의견 ‘매수’로 상향…자문 거래·실적 전망 주목",
-       "url": "https://kr.investing.com/news/analyst-ratings/article-93CH-2192894",
-       "time": "11:19",
-       "meta": "인베스팅닷컴",
-       "grade": "주요"
+       "title": "Personalis 주주, Tempus AI와의 합병 승인",
+       "url": "https://kr.investing.com/news/sec-filings/article-93CH-2193725",
+       "time": "11/30 22:38",
+       "meta": "인베스팅닷컴"
       },
       {
-       "title": "UBS, 11월 주가 하락에도 Bloom Energy 매수 의견 유지",
-       "url": "https://kr.investing.com/news/analyst-ratings/article-93CH-2192895",
-       "time": "11:19",
-       "meta": "인베스팅닷컴",
-       "grade": "일반"
+       "title": "MSCI, UBS 기술·AI 콘퍼런스서 성장 분야 확대 강조",
+       "url": "https://kr.investing.com/news/transcripts/article-93CH-2193724",
+       "time": "11/30 22:36",
+       "meta": "인베스팅닷컴"
       },
       {
-       "title": "Lithia Motors 임원, 자사주 11만9,515달러어치 매도",
-       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2192891",
-       "time": "11:16",
-       "meta": "인베스팅닷컴",
-       "grade": "주요"
+       "title": "Semtech, UBS 기술·AI 콘퍼런스서 성장 가속 강조",
+       "url": "https://kr.investing.com/news/transcripts/article-93CH-2193723",
+       "time": "11/30 22:35",
+       "meta": "인베스팅닷컴"
       },
       {
-       "title": "HRT Financial, Wheeler Real Estate 주식 7,427달러어치 매수",
-       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2192892",
-       "time": "11:16",
-       "meta": "인베스팅닷컴",
-       "grade": "주요"
+       "title": "Globa Terra Acquisition, 유통주식 수 요건 미달로 Nasdaq 통지 받아",
+       "url": "https://kr.investing.com/news/sec-filings/article-93CH-2193722",
+       "time": "11/30 22:34",
+       "meta": "인베스팅닷컴"
+      },
+      {
+       "title": "Stephen M. Case, Maui Land & Pineapple 주식 6만1,410달러어치 매수",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2193721",
+       "time": "11/30 22:31",
+       "meta": "인베스팅닷컴"
+      },
+      {
+       "title": "Upstream Bio, Evercore ISI HealthCONx서 verekitug 고용량 개발 추진",
+       "url": "https://kr.investing.com/news/transcripts/article-93CH-2193720",
+       "time": "11/30 22:31",
+       "meta": "인베스팅닷컴"
+      },
+      {
+       "title": "EverQuote CFO, 자사주 2만 주 매각…55만6200달러 규모",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2193719",
+       "time": "11/30 22:31",
+       "meta": "인베스팅닷컴"
       }
      ]
     }
@@ -336,67 +317,64 @@ window.HANS_NEWS = {
      "name": "오늘 주요 뉴스",
      "items": [
       {
-       "title": "단독 앤트로픽, GS '15조 AI 데이터센터' 입주",
-       "url": "https://www.hankyung.com/article/2026113099451",
-       "time": "17:58",
-       "meta": "한국경제",
-       "grade": "주요"
+       "title": "앤트로픽에 무슨 일이…AI 개발 늦춘다는데 주가는 16% '급등'",
+       "url": "https://www.hankyung.com/article/2026120104037",
+       "time": "07:01",
+       "meta": "한국경제"
       },
       {
-       "title": "김정은 첫 '국빈 방중' 시진핑 만난다…단둥 경유 베이징行",
-       "url": "https://www.hankyung.com/article/2026113099471",
-       "time": "18:00",
-       "meta": "한국경제",
-       "grade": "일반"
+       "title": "10월 기업 직접금융 조달 17% 증가…CP·단기사채 12%↑",
+       "url": "https://www.hankyung.com/article/2026113089536",
+       "time": "06:00",
+       "meta": "한국경제"
       },
       {
-       "title": "전·월세 불안에…1000가구도 재건축 이주시기 조정",
-       "url": "https://www.hankyung.com/article/2026113097731",
-       "time": "17:24",
-       "meta": "한국경제",
-       "grade": "일반"
+       "title": "강릉 산불에 주민·학생 478명 대피…국가소방동원령",
+       "url": "https://www.hankyung.com/article/2026120104587",
+       "time": "07:25",
+       "meta": "한국경제"
       },
       {
-       "title": "단독 숨돌린 중소형 증권사…새 유동성 규제 '점진 적용' 가닥",
-       "url": "https://www.hankyung.com/article/2026113098101",
-       "time": "17:28",
-       "meta": "한국경제",
-       "grade": "일반"
+       "title": "김정은 방중에 부인 리설주 동행…조용원, 최선희 등 수행",
+       "url": "https://www.hankyung.com/article/2026120103747",
+       "time": "06:14",
+       "meta": "한국경제"
       },
       {
-       "title": "공정 90% 자동화…中 뚫은 현대차그룹 '수소 전진기지'",
-       "url": "https://www.hankyung.com/article/2026113098061",
-       "time": "17:30",
-       "meta": "한국경제",
-       "grade": "일반"
+       "title": "강릉 산불 현장에 진화 헬기 투입…주불 진화 총력",
+       "url": "https://www.hankyung.com/article/2026120104387",
+       "time": "07:09",
+       "meta": "한국경제"
       },
       {
-       "title": "법관대표들 \"재판독립 흔드는 정치적 시도 반대\"",
-       "url": "https://www.hankyung.com/article/2026113001347",
-       "time": "19:41",
-       "meta": "한국경제",
-       "grade": "일반"
+       "title": "소방 당국, 강릉 성산면 산불 국가동원령 발령",
+       "url": "https://www.hankyung.com/article/2026120104327",
+       "time": "07:03",
+       "meta": "한국경제"
+      },
+      {
+       "title": "강릉 산불 피해 22.64㏊ 추정…주민·학생 478명 대피",
+       "url": "https://www.hankyung.com/article/2026120104297",
+       "time": "07:02",
+       "meta": "한국경제"
+      },
+      {
+       "title": "北, 김정은 전용열차로 방중 출발 확인",
+       "url": "https://www.hankyung.com/article/2026120103727",
+       "time": "06:13",
+       "meta": "한국경제"
       },
       {
        "title": "李대통령, 조작기소 특검에 이임성 변호사 임명",
        "url": "https://www.hankyung.com/article/2026113001311",
-       "time": "19:51",
-       "meta": "한국경제",
-       "grade": "일반"
+       "time": "11/30 19:51",
+       "meta": "한국경제"
       },
       {
        "title": "차기 국민은행장 서기원 내정…5대銀 첫 70년대생 행장",
        "url": "https://www.hankyung.com/article/2026113099441",
-       "time": "18:03",
-       "meta": "한국경제",
-       "grade": "일반"
-      },
-      {
-       "title": "증안펀드에 외국인 화답…\"반짝 상승\" vs \"랠리 2막\"",
-       "url": "https://www.hankyung.com/article/2026113099161",
-       "time": "17:55",
-       "meta": "한국경제",
-       "grade": "일반"
+       "time": "11/30 18:03",
+       "meta": "한국경제"
       }
      ]
     }
@@ -411,32 +389,40 @@ window.HANS_NEWS = {
      "name": "많이 본 뉴스",
      "items": [
       {
-       "title": "“반토막 났지만 이틀은 웃었네요”…20조 증안펀드 기대감에 증권주 부활",
-       "url": "https://n.news.naver.com/article/009/0005771188",
-       "time": "18:57",
-       "meta": "매일경제",
-       "grade": "일반"
+       "title": "[속보]美증시, AI주 반등 이어가며 상승 마감…나스닥 1.5%↑",
+       "url": "https://n.news.naver.com/article/018/0006417887",
+       "time": "06:10",
+       "meta": "이데일리"
       },
       {
-       "title": "‘흑자기업인데 상폐 당한다고?’ 결국 제도 바꿨다…업계는 안도 한숨 [투자360]",
-       "url": "https://n.news.naver.com/article/016/0002730575",
-       "time": "18:40",
-       "meta": "헤럴드경제",
-       "grade": "일반"
+       "title": "\"주가 폭락에 아파트 잔금도 포기\"…주담대 3조 늘었는데 금리까지..차주들의 탄식",
+       "url": "https://n.news.naver.com/article/014/0005612037",
+       "time": "06:00",
+       "meta": "파이낸셜뉴스"
       },
       {
-       "title": "\"증시 상승, ‘반도체 슈퍼사이클’ 덕…정부 자아도취\"[만났습니다②]",
-       "url": "https://n.news.naver.com/article/018/0006417776",
-       "time": "18:12",
-       "meta": "이데일리",
-       "grade": "주요"
+       "title": "반도체 전력기기株 살았다…증안펀드에 증시 수급 회복 기대감",
+       "url": "https://n.news.naver.com/article/009/0005771230",
+       "time": "05:48",
+       "meta": "매일경제"
       },
       {
-       "title": "엔비디아 다음은 SK하이닉스?…월가서 나온 '뜻밖의 전망'",
-       "url": "https://n.news.naver.com/article/015/0005360116",
-       "time": "18:07",
-       "meta": "한국경제",
-       "grade": "주요"
+       "title": "한 달 새 21% 올랐는데…'27만→22만원' 목표가 떨어진 회사 [주식R]",
+       "url": "https://n.news.naver.com/article/215/0001274512",
+       "time": "03:00",
+       "meta": "한국경제TV"
+      },
+      {
+       "title": "40% 급등에도 목표가 줄상향…증권가가 찍은 이 종목[종목e슈]",
+       "url": "https://n.news.naver.com/article/018/0006417843",
+       "time": "00:02",
+       "meta": "이데일리"
+      },
+      {
+       "title": "코스피 3조 가까이 쓸어담았다…외국인 매수 집중된 종목은",
+       "url": "https://n.news.naver.com/article/025/0003569034",
+       "time": "11/30 23:39",
+       "meta": "중앙일보"
       }
      ]
     },
@@ -444,25 +430,28 @@ window.HANS_NEWS = {
      "name": "해외 뉴스",
      "items": [
       {
-       "title": "일본 기업 57곳, 2030년대까지 핵융합로 건설을 위해 연합 결성",
-       "url": "https://stock.naver.com/news/worldnews/2831649?officeId=fnGuide",
-       "time": "19:57",
-       "meta": "로이터",
-       "grade": "일반"
+       "title": "[속보 1] 미국 관리, “트럼프, 아제르바이잔과의 협력에 대한 제한 조치 해제할 것”이라고 밝혀",
+       "url": "https://stock.naver.com/news/worldnews/2832479?officeId=fnGuide",
+       "time": "07:36",
+       "meta": "로이터"
       },
       {
-       "title": "액시오스 보도에 따르면, 트럼프는 새 정부가 구성되기 전까지 이스라엘이 이란을 공격해서는 안 된다고 말했다",
-       "url": "https://stock.naver.com/news/worldnews/2831648?officeId=fnGuide",
-       "time": "19:56",
-       "meta": "로이터",
-       "grade": "주요"
+       "title": "사비오 홀딩스, 캠페인 지연으로 3분기 매출 감소… 4분기 조정 EBITDA 이익 전망",
+       "url": "https://stock.naver.com/news/worldnews/2832478?officeId=fnGuide",
+       "time": "07:35",
+       "meta": "로이터"
       },
       {
-       "title": "[속보] 쓰촨 슈다오 장비·기술, 그린빌과 LNG 계약 확대 체결",
-       "url": "https://stock.naver.com/news/worldnews/2831647?officeId=fnGuide",
-       "time": "19:55",
-       "meta": "로이터",
-       "grade": "일반"
+       "title": "봄바르디어 몬트리올 지역 근로자들, 목요일 회사 측의 새로운 제안에 대한 투표 실시 예정",
+       "url": "https://stock.naver.com/news/worldnews/2832477?officeId=fnGuide",
+       "time": "07:34",
+       "meta": "로이터"
+      },
+      {
+       "title": "러시아, 자포리자 원전으로 가는 송전선 복구 위해 12월 5일부터 지역별 휴전을 제안",
+       "url": "https://stock.naver.com/news/worldnews/2832476?officeId=fnGuide",
+       "time": "07:32",
+       "meta": "로이터"
       }
      ]
     }

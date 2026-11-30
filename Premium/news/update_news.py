@@ -8,9 +8,9 @@
 2. 연합인포맥스  https://news.einfomax.co.kr/news/articleList.html
    - 해외주식(S1N21)·국제뉴스(S1N23) RSS 에서 오늘 주요 미국 뉴스 10개
 3. 블록미디어    https://www.blockmedia.co.kr/feed/  → 오늘 주요 뉴스 10개
-4. 인베스팅닷컴  https://kr.investing.com/rss/news.rss → 오늘 주요 뉴스 7개
-5. 한국경제      https://www.hankyung.com/             → 헤드라인(주요뉴스) 9개
-6. 네이버증권    https://stock.naver.com/news          → 많이 본 뉴스 4개 + 해외 뉴스 3개
+4. 인베스팅닷컴  https://kr.investing.com/rss/news.rss → 오늘 주요 뉴스 10개
+5. 한국경제      https://www.hankyung.com/             → 헤드라인(주요뉴스) 10개
+6. 네이버증권    https://stock.naver.com/news          → 많이 본 뉴스 6개 + 해외 뉴스 4개
 
 출력
 - news-data.json     : 페이지가 fetch 로 다시 읽는 데이터 (매시간 새로고침)
@@ -19,10 +19,8 @@
 - hotissue-data.js   : '오늘의 미국증시 핫이슈' 단어구름용 헤드라인(한글) 묶음
 - hotissue-data.json : 위와 같은 내용의 json 판
 
-기사 등급
-- 기사마다 grade 를 붙입니다. (제목에 걸린 핫이슈 키워드 2개 이상 = 핫이슈, 1개 = 주요, 0개 = 일반)
-- 메인(index.html)은 '핫이슈' 등급만 보여 주고, 그 기사가 3건보다 적으면 '주요' 등급으로 채웁니다.
-- 프리미엄(한스장 타점) 페이지는 등급과 상관없이 야후파이낸스 기사를 모두 보여 줍니다.
+기사 등급은 매기지 않습니다. 메인(index.html)은 수집한 매체 카드를 모두 보여 주고,
+프리미엄(한스장 타점) 페이지는 야후파이낸스 카드만 보여 줍니다.
 
 한 곳이라도 수집에 실패하면 직전 파일의 해당 묶음을 그대로 유지합니다.
 """
@@ -264,6 +262,9 @@ def fetch_blockmedia():
 
 
 # ---------------------------------------------------------------- 인베스팅닷컴
+INVESTING_LIMIT = 10  # 오늘 주요 뉴스 카드에 보여줄 기사 수
+
+
 def fetch_investing():
     rows = rss_items("https://kr.investing.com/rss/news.rss")
     items = [
@@ -271,12 +272,14 @@ def fetch_investing():
         for row in rows
     ]
     log("  인베스팅닷컴: 후보 %d건" % len(items))
-    return [{"name": "오늘 주요 뉴스", "items": pick(items, 7)}]
+    return [{"name": "오늘 주요 뉴스", "items": pick(items, INVESTING_LIMIT)}]
 
 
 # ------------------------------------------------------------------ 네이버증권
 NAVER_RANK_API = "https://stock.naver.com/api/domestic/news/list"
 NAVER_WORLD_API = "https://stock.naver.com/api/foreign/news/v1/foreign"
+NAVER_RANK_LIMIT = 6  # '많이 본 뉴스' 목록에 보여줄 기사 수
+NAVER_WORLD_LIMIT = 4  # '해외 뉴스' 목록에 보여줄 기사 수 (두 목록 합쳐 10개)
 
 
 def fetch_naver():
@@ -326,8 +329,8 @@ def fetch_naver():
 
     log("  네이버증권: 많이본 %d건 / 해외 %d건" % (len(rank_items), len(world_items)))
     return [
-        {"name": "많이 본 뉴스", "items": pick(rank_items, 4)},
-        {"name": "해외 뉴스", "items": pick(world_items, 3)},
+        {"name": "많이 본 뉴스", "items": pick(rank_items, NAVER_RANK_LIMIT)},
+        {"name": "해외 뉴스", "items": pick(world_items, NAVER_WORLD_LIMIT)},
     ]
 
 
@@ -444,7 +447,7 @@ def save_hotissue(items, previous):
 # ------------------------------------------------------------------- 한국경제
 HANKYUNG_MAIN = "https://www.hankyung.com/"
 HANKYUNG_RSS = "https://www.hankyung.com/feed/all-news"
-HANKYUNG_LIMIT = 9  # 카드에 보여줄 기사 수
+HANKYUNG_LIMIT = 10  # 카드에 보여줄 기사 수
 # 브라우저 UA 는 봇 차단(403)에 걸리고, 피드리더 UA 는 통과합니다.
 HANKYUNG_HEADERS = {
     "User-Agent": "Feedly/1.0 (+http://www.feedly.com/fetcher.html; 1 subscriber)",
@@ -620,70 +623,6 @@ def translate_groups(groups, cache):
                 original = item["title"]
                 item["title"] = translate(original, cache)
                 item["original"] = original
-
-
-# ------------------------------------------------------------------- 뉴스 등급
-# 화면 코드(index.html) 의 TERMS 와 같은 취지의 키워드입니다. 여기서는 기사 등급만 정합니다.
-# 제목에 걸린 키워드 개수 → 2개 이상 '핫이슈', 1개 '주요', 0개 '일반'
-HOT_KEYWORDS = [
-    ("연준", re.compile(r"연준|federal reserve|\bfed\b|\bfomc\b|파월|powell", re.I)),
-    ("금리", re.compile(r"금리|interest rate|rate (cut|hike|decision)|\byields?\b", re.I)),
-    ("물가", re.compile(r"물가|인플레|inflation|\bcpi\b|\bpce\b", re.I)),
-    ("고용", re.compile(r"고용|실업|payroll|unemployment|jobless", re.I)),
-    ("경기", re.compile(r"\bgdp\b|경기침체|recession|consumer confidence|소비자심리", re.I)),
-    ("관세", re.compile(r"관세|tariff|무역|trade (deal|war)", re.I)),
-    ("실적", re.compile(r"실적|earnings|guidance|가이던스|매출|revenue", re.I)),
-    (
-        "반도체",
-        re.compile(
-            r"반도체|semiconductor|\bchips?\b|파운드리|nvidia|엔비디아|hynix|하이닉스|"
-            r"micron|마이크론|broadcom|브로드컴|\btsmc\b|\bamd\b",
-            re.I,
-        ),
-    ),
-    ("인공지능", re.compile(r"인공지능|artificial intelligence|\bai\b|openai|앤트로픽|anthropic", re.I)),
-    (
-        "빅테크",
-        re.compile(
-            r"빅테크|big tech|\bapple\b|애플|microsoft|마이크로소프트|alphabet|구글|google|"
-            r"\bamazon\b|아마존|\bmeta\b|메타|tesla|테슬라|palantir|팔란티어",
-            re.I,
-        ),
-    ),
-    ("국채", re.compile(r"국채|treasury|\bbond\b", re.I)),
-    ("유가", re.compile(r"유가|원유|\bcrude\b|\boil\b|\bopec\b", re.I)),
-    ("달러", re.compile(r"달러|\bdollar\b|환율|\bdxy\b", re.I)),
-    ("비트코인", re.compile(r"비트코인|bitcoin|이더리움|ethereum|크립토|crypto", re.I)),
-    ("중국", re.compile(r"중국|china|홍콩|hong kong", re.I)),
-    ("지정학", re.compile(r"이란|\biran\b|전쟁|\bwar\b|제재|sanction|대만|taiwan|우크라이나|ukraine", re.I)),
-]
-GRADE_HOT = "핫이슈"
-GRADE_MAJOR = "주요"
-GRADE_NORMAL = "일반"
-
-
-def grade_label(title):
-    """제목에 걸린 핫이슈 키워드 개수로 등급을 정합니다."""
-    hits = sum(1 for _label, pattern in HOT_KEYWORDS if pattern.search(title or ""))
-    if hits >= 2:
-        return GRADE_HOT
-    if hits == 1:
-        return GRADE_MAJOR
-    return GRADE_NORMAL
-
-
-def grade_groups(groups):
-    """기사마다 grade 를 붙입니다. (화면이 등급으로 걸러 보여 줍니다)"""
-    counts = {GRADE_HOT: 0, GRADE_MAJOR: 0, GRADE_NORMAL: 0}
-    for group in groups:
-        for block in group["blocks"]:
-            for item in block["items"]:
-                item["grade"] = grade_label(item.get("title"))
-                counts[item["grade"]] += 1
-    log(
-        "  등급: %s %d건 / %s %d건 / %s %d건"
-        % (GRADE_HOT, counts[GRADE_HOT], GRADE_MAJOR, counts[GRADE_MAJOR], GRADE_NORMAL, counts[GRADE_NORMAL])
-    )
 
 
 # --------------------------------------------------------------- 기사 본문 번역
@@ -979,7 +918,6 @@ def main():
         groups.append({"id": key, "name": name, "url": url, "blocks": blocks})
 
     translate_groups(groups, cache)
-    grade_groups(groups)
     hot_items = build_hotissue(cache)
     prepare_articles(groups, hot_items, cache, articles)
     save_hotissue(hot_items, load_hot_previous())
