@@ -5,6 +5,8 @@
   야후파이낸스 차트 API(https://query1.finance.yahoo.com/v8/finance/chart/...)로 받아
   종가·시가·고가·저가·변동·변동%·거래량·기준시각을 뽑습니다.
   (investing.com 본문은 Cloudflare 로 막혀 403 이 오지만, 두 사이트가 쓰는 시세 원본은 같습니다.)
+- 코스피·코스닥만 네이버 금융 지수 시세를 씁니다. 야후(^KS11·^KQ11)는 하루치
+  일봉이 통째로 비는 일이 있어 전일 종가를 잘못 잡고 변동률이 두 배가 됩니다.
 - 국기 이미지는 flagcdn.com 주소를 넣어 두고, 그림은 index.html 에서 불러옵니다.
 - 결과를 Premium/market/market-data.js(window.HANS_MARKET)와 market-data.json 으로 저장합니다.
 - GitHub Actions(.github/workflows/update-market.yml)에서 매시간(05분) 실행합니다.
@@ -23,6 +25,8 @@ OUT_JS = HERE / "market-data.js"
 OUT_JSON = HERE / "market-data.json"
 
 CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/%s"
+NAVER_INDEX_URL = "https://api.stock.naver.com/chart/domestic/index/%s/day"
+NAVER_LIVE_URL = "https://polling.finance.naver.com/api/realtime/domestic/index/%s"
 
 HEADERS = {
     "User-Agent": (
@@ -48,8 +52,8 @@ ROWS = [
     {"name": "S&P 500", "code": "US500", "symbol": "^GSPC", "flag": "us", "digits": 2, "group": "global"},
     {"name": "다우존스", "code": "DJI", "symbol": "^DJI", "flag": "us", "digits": 2, "group": "global"},
     {"name": "VIX 공포지수", "code": "VIX", "symbol": "^VIX", "flag": "us", "digits": 2, "group": "global"},
-    {"name": "코스피", "code": "KOSPI", "symbol": "^KS11", "flag": "kr", "digits": 2, "group": "asia"},
-    {"name": "코스닥", "code": "KOSDAQ", "symbol": "^KQ11", "flag": "kr", "digits": 2, "group": "asia"},
+    {"name": "코스피", "code": "KOSPI", "symbol": "^KS11", "naver": "KOSPI", "flag": "kr", "digits": 2, "group": "asia"},
+    {"name": "코스닥", "code": "KOSDAQ", "symbol": "^KQ11", "naver": "KOSDAQ", "flag": "kr", "digits": 2, "group": "asia"},
     {"name": "닛케이 225", "code": "JP225", "symbol": "^N225", "flag": "jp", "digits": 2, "group": "asia"},
     {"name": "달러/엔", "code": "USD/JPY", "symbol": "JPY=X", "flag": "jp", "digits": 3, "group": "asia"},
     {"name": "달러/원", "code": "USD/KRW", "symbol": "KRW=X", "flag": "kr", "digits": 2, "group": "asia"},
@@ -146,15 +150,138 @@ def fetch_quote(symbol):
     if not isinstance(volume, (int, float)) or isinstance(volume, bool):
         volume = at("volume", last)
 
+    open_price = at("open", last)
+
+    # 마지막 일봉(전일)의 고·저를 0.2% 넘게 벗어난 가격은 '아직 일봉에 들어오지 않은
+    # 다음 거래일' 값입니다. 그대로 두면 전일 종가를 잘못 잡아 변동률이 두 배가 됩니다
+    # (예: 2026-11-30 코스피 실제 +6.21% 가 +10.82% 로 표시됨). 이때는 마지막 봉
+    # 종가를 전일 종가로 쓰고, 그 거래일의 시·고·저는 비웁니다.
+    last_close = at("close", last)
+    if (
+        isinstance(high, (int, float))
+        and not isinstance(high, bool)
+        and isinstance(low, (int, float))
+        and not isinstance(low, bool)
+        and high > 0
+        and low > 0
+        and last_close
+        and last_close != price
+        and (price > high * 1.002 or price < low * 0.998)
+    ):
+        previous = last_close
+        open_price = None
+        high = None
+        low = None
+
     return {
         "price": float(price),
-        "open": at("open", last),
+        "open": open_price,
         "high": float(high) if isinstance(high, (int, float)) and high else None,
         "low": float(low) if isinstance(low, (int, float)) and low else None,
         "previousClose": float(previous) if previous else None,
         "volume": int(volume) if isinstance(volume, (int, float)) and not isinstance(volume, bool) else 0,
         "stamp": meta.get("regularMarketTime"),
     }
+
+
+def pick_number(value):
+    """'5,221.17' 처럼 쉼표·문자열로 오는 값도 숫자로 바꿉니다. ('-' 는 None)"""
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return float(value)
+    if isinstance(value, str):
+        try:
+            return float(value.replace(",", ""))
+        except ValueError:
+            return None
+    return None
+
+
+def fetch_naver_index(spec):
+    """코스피·코스닥 지수를 네이버 금융에서 받아 fetch_quote 와 같은 모양으로 돌려줍니다.
+
+    야후(^KS11·^KQ11)는 하루치 일봉이 통째로 비는 일이 있어, 종가는 최신인데
+    전일 종가는 전전 거래일이 되어 변동률이 두 배로 부풀려집니다.
+    네이버는 KRX 지수를 한 표로 주고, 인베스팅닷컴도 같은 KRX 값을 씁니다.
+    """
+    code = spec["naver"]
+    today = datetime.datetime.now(KST)
+    start = (today - datetime.timedelta(days=20)).strftime("%Y%m%d")
+    end = (today + datetime.timedelta(days=1)).strftime("%Y%m%d")
+    chart = http_json(
+        NAVER_INDEX_URL % url_quote(code, safe=""),
+        params={"startDateTime": start + "0000", "endDateTime": end + "0000"},
+    )
+    series = []
+    if isinstance(chart, list):
+        for item in chart:
+            if not isinstance(item, dict):
+                continue
+            close = pick_number(item.get("closePrice"))
+            if not close or close <= 0:
+                continue
+            series.append(
+                {
+                    "date": str(item.get("localDate") or ""),
+                    "close": close,
+                    "open": pick_number(item.get("openPrice")),
+                    "high": pick_number(item.get("highPrice")),
+                    "low": pick_number(item.get("lowPrice")),
+                }
+            )
+    if len(series) < 2:
+        return None
+
+    live = http_json(NAVER_LIVE_URL % url_quote(code, safe=""))
+    datas = (live or {}).get("datas") if isinstance(live, dict) else None
+    live_row = datas[0] if isinstance(datas, list) and datas and isinstance(datas[0], dict) else None
+    live_price = pick_number((live_row or {}).get("closePrice"))
+
+    last = series[-1]
+    previous_bar = series[-2]
+    # 실시간 값이 마지막 봉 종가와 다르면 일봉이 하루 늦은 것이므로 봉을 하나 밀어 씁니다.
+    shifted = bool(live_price) and live_price != last["close"]
+    price = live_price if live_price else last["close"]
+    previous = last["close"] if shifted else previous_bar["close"]
+    same_day = None if shifted else last
+
+    open_price = same_day["open"] if same_day else None
+    high = same_day["high"] if same_day else None
+    low = same_day["low"] if same_day else None
+    if live_row:
+        live_open = pick_number(live_row.get("openPrice"))
+        live_high = pick_number(live_row.get("highPrice"))
+        live_low = pick_number(live_row.get("lowPrice"))
+        if live_open is not None and live_high is not None and live_low is not None:
+            open_price, high, low = live_open, live_high, live_low
+
+    stamp = None
+    if shifted and live_row:
+        traded_at = str(live_row.get("localTradedAt") or "")
+        if len(traded_at) >= 16:
+            stamp = traded_at[:16]
+    elif len(last["date"]) == 8:
+        stamp = last["date"]
+
+    return {
+        "price": float(price),
+        "open": open_price,
+        "high": high,
+        "low": low,
+        "previousClose": float(previous),
+        "volume": 0,
+        "stamp": stamp,
+        "day": True,
+    }
+
+
+def day_label(value):
+    """'20261130' → '11/30', '2026-12-01T08:26:03+09:00' → '12/01 08:26'"""
+    text = str(value or "")
+    if len(text) >= 16 and text[4] == "-":
+        return text[5:7] + "/" + text[8:10] + " " + text[11:13] + ":" + text[14:16]
+    if len(text) == 8 and text.isdigit():
+        return text[4:6] + "/" + text[6:8]
+    return ""
 
 
 def build_row(spec, quote):
@@ -180,7 +307,7 @@ def build_row(spec, quote):
         "change": change,
         "changePct": change_pct,
         "volume": quote["volume"],
-        "time": kst_label(quote["stamp"]),
+        "time": day_label(quote["stamp"]) if quote.get("day") else kst_label(quote["stamp"]),
     }
     if spec.get("flag"):
         row["flag"] = spec["flag"]
@@ -208,7 +335,7 @@ def main():
     rows = []
     failed = []
     for spec in ROWS:
-        quote = fetch_quote(spec["symbol"])
+        quote = fetch_naver_index(spec) if spec.get("naver") else fetch_quote(spec["symbol"])
         if quote:
             rows.append(build_row(spec, quote))
             continue
