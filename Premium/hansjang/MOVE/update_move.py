@@ -186,7 +186,7 @@ def main():
         with open(str(DATA_JS), "w", encoding="utf-8", newline="") as handle:
             handle.write(body.replace("<", "\\u003c"))
     else:
-        log("MOVE 데이터가 지난 실행과 같아 %s 는 그대로 둡니다." % DATA_JS.name)
+        print("MOVE 데이터가 지난 실행과 같아 %s 는 그대로 둡니다." % DATA_JS.name)
 
     note = (
         '<p class="move-sub" id="move-note">기준일 %s. ICE BofA 미국 국채 옵션 변동성 지수(MOVE)입니다. '
