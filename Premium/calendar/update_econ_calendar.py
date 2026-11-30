@@ -6,6 +6,7 @@
   같은 미국 지표와 중요도를 쓰는 TradingView 경제 캘린더 API 를 대신 읽습니다.
 - 이번 주(월~일)와 다음 주의 미국(US) 지표 중 중요도 최상위(★★★, importance=1)만 남깁니다.
 - 시각은 한국시간(KST)으로 바꾸고, 발표가 끝난 지표는 실제값까지 담습니다.
+- 지표마다 상세 페이지 주소(link)를 함께 담아, 화면에서 지표명을 눌러 열 수 있게 합니다.
 - 결과를 Premium/calendar/econ-calendar.js(window.HANS_ECON_CALENDAR)와 .json 으로 저장합니다.
 - GitHub Actions(.github/workflows/update-econ-calendar.yml)에서 매일 한 번 실행합니다.
 """
@@ -22,6 +23,11 @@ OUT_JS = HERE / "econ-calendar.js"
 OUT_JSON = HERE / "econ-calendar.json"
 
 API_URL = "https://economic-calendar.tradingview.com/events"
+
+# 지표별 상세 페이지(차트·설명·과거 발표값)와, 지표 정보가 없을 때 쓸 캘린더 주소입니다.
+CALENDAR_URL = "https://www.tradingview.com/economic-calendar/"
+SYMBOL_URL = "https://www.tradingview.com/symbols/%s/"
+
 
 HEADERS = {
     "User-Agent": (
@@ -59,6 +65,10 @@ KO_NAMES = [
     ("continuing jobless claims", "계속 실업수당 청구건수"),
     ("jolts job openings", "JOLTs 구인건수"),
     ("fed interest rate decision", "연준 기준금리 결정"),
+    ("interest rate decision", "연준 기준금리 결정"),
+    ("interest rate", "연준 기준금리"),
+    ("core inflation rate", "근원 소비자물가지수"),
+    ("inflation rate", "소비자물가지수"),
     ("fomc economic projections", "FOMC 경제전망"),
     ("fomc minutes", "FOMC 의사록"),
     ("fomc", "FOMC"),
@@ -152,13 +162,18 @@ def korean_name(title):
 
 
 def korean_period(period):
-    """'Oct. 2026' -> '2026.10', 'Q3 2026' -> '2026 Q3' 로 바꿉니다."""
+    """'Oct. 2026' -> '2026.10', 'Dec. 9, 2026' -> '2026.12.9', 'Q3 2026' -> '2026 Q3'."""
     text = (period or "").strip()
     match = re.match(r"^([A-Za-z]{3})\.?\s*(\d{4})$", text)
     if match:
         month = MONTHS.get(match.group(1).lower())
         if month:
             return "%s.%s" % (match.group(2), month)
+    match = re.match(r"^([A-Za-z]{3})\.?\s*(\d{1,2}),\s*(\d{4})$", text)
+    if match:
+        month = MONTHS.get(match.group(1).lower())
+        if month:
+            return "%s.%s.%d" % (match.group(3), month, int(match.group(2)))
     match = re.match(r"^(Q[1-4])\s*(\d{4})$", text, flags=re.I)
     if match:
         return "%s %s" % (match.group(2), match.group(1).upper())
@@ -191,6 +206,14 @@ def parse_utc(stamp):
     return moment.astimezone(KST)
 
 
+def detail_link(ticker):
+    """'ECONOMICS:USBCOI' -> 지표 상세 페이지 주소. 지표 정보가 없으면 캘린더 주소."""
+    symbol = (ticker or "").strip().upper()
+    if not re.match(r"^[A-Z0-9:_-]+$", symbol):
+        return CALENDAR_URL
+    return SYMBOL_URL % symbol.replace(":", "-")
+
+
 def build_event(item):
     moment = parse_utc(item.get("date"))
     if moment is None:
@@ -211,7 +234,9 @@ def build_event(item):
         "forecast": fmt_value(item.get("forecast"), unit, scale),
         "previous": fmt_value(item.get("previous"), unit, scale),
         "stars": 3,
+        "link": detail_link(item.get("ticker")),
     }
+
 
 
 def week_events(events, start, end):

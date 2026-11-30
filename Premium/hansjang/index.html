@@ -593,6 +593,10 @@
   .econ-body { display: block; min-width: 0; }
   .econ-name { display: block; font-size: 13px; font-weight: 700; color: #eee; line-height: 1.3; word-break: keep-all; }
   .econ-name em { font-style: normal; font-size: 11px; font-weight: 700; color: #999; margin-left: 4px; }
+  .econ-name a { color: inherit; text-decoration: none; border-bottom: 1px dotted #5a5a5a; }
+  .econ-name a:hover, .econ-name a:focus-visible { color: #ffd76a; border-bottom-color: #ffd76a; }
+  .econ-name a::after { content: "↗"; margin-left: 3px; font-size: 10px; font-weight: 700; color: #8f8f8f; }
+  .econ-name a:hover::after, .econ-name a:focus-visible::after { color: #ffd76a; }
   .econ-vals { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 2px; font-size: 11px; color: #bbb; line-height: 1.3; }
   .econ-vals span { white-space: nowrap; }
   .econ-vals i { font-style: normal; font-weight: 700; color: #8f8f8f; margin-right: 3px; }
@@ -622,7 +626,7 @@
 </style>
 <section class="econ-cal" aria-label="이번주 다음주 미국 주요 경제일정">
   <h2><a href="https://kr.investing.com/economic-calendar/" target="_blank" rel="noopener">미국 주요 경제일정</a></h2>
-  <p class="econ-cal-sub">이번 주 · 다음 주 <span class="stars">★★★</span> 지표만 · 한국시간</p>
+  <p class="econ-cal-sub">이번 주 · 다음 주 <span class="stars">★★★</span> 지표만 · 한국시간 · 지표명을 누르면 상세 차트</p>
   <div class="econ-weeks" id="econ-cal"></div>
   <p class="econ-cal-foot" id="econ-cal-foot"></p>
 </section>
@@ -659,6 +663,16 @@
     return parts.length ? '<span class="econ-vals">' + parts.join("") + "</span>" : "";
   }
 
+  // 지표명은 상세 페이지(차트·설명·과거 발표값)로 열립니다.
+  function nameOf(event) {
+    var label = esc(event.name || event.title);
+    var period = event.period ? "<em>" + esc(event.period) + "</em>" : "";
+    var link = String(event.link || "");
+    if (!/^https?:\/\//i.test(link)) return label + period;
+    return '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer"' +
+      ' title="' + esc((event.title || "") + " · 상세 차트") + '">' + label + "</a>" + period;
+  }
+
   function rowOf(event) {
     var classes = "econ-row";
     if (event.dt < nowKey) classes += " is-past";
@@ -667,8 +681,7 @@
       '<span class="econ-when"><b>' + esc(event.date) + " (" + esc(event.day) + ")</b>" +
         esc(event.time) + "</span>" +
       '<span class="econ-body">' +
-        '<span class="econ-name">' + esc(event.name || event.title) +
-          (event.period ? "<em>" + esc(event.period) + "</em>" : "") + "</span>" +
+        '<span class="econ-name">' + nameOf(event) + "</span>" +
         valuesOf(event) +
       "</span>" +
     "</li>";
