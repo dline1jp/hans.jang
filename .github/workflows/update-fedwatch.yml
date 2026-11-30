@@ -3,8 +3,9 @@ name: Update CME FedWatch table
 on:
   workflow_dispatch:
   schedule:
-    # 매일 22:20 UTC = 다음날 07:20 KST. 미국장이 마감된 뒤 FedWatch 확률을 다시 받습니다.
-    - cron: "20 22 * * *"
+    # 매시간 25분(UTC). 미국장 중에도 금리 확률이 바뀌면 바로 반영합니다.
+    # 표 내용이 지난 실행과 같으면 이미지를 다시 그리지 않아 불필요한 커밋이 쌓이지 않습니다.
+    - cron: "25 * * * *"
 
 permissions:
   contents: write
@@ -26,6 +27,8 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Premium/market/fedwatch.png
+          git add Premium/market/fedwatch.png Premium/market/fedwatch-data.json
           git diff --cached --quiet || git commit -m "Update CME FedWatch table"
+          # 같은 시각에 도는 다른 갱신 작업이 먼저 푸시했을 수 있으므로 리베이스 후 푸시합니다.
+          git pull --rebase --autostash origin main
           git push

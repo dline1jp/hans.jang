@@ -7,10 +7,13 @@
   'Aggregated' 탭(postback)을 눌러 회의일 × 금리구간 확률 표를 받습니다.
 - 표를 Pillow 로 그림(Premium/market/fedwatch.png)으로 그려 index.html 에서 보여 줍니다.
   · 가장 높은 확률 = 파랑, 나머지 0% 초과 확률 = 노랑 (CME 화면과 같은 색)
-- GitHub Actions(.github/workflows/update-fedwatch.yml)에서 매일 한 번 실행합니다.
+- 표 내용(회의일·확률)을 fedwatch-data.json 에 함께 남겨, 지난 실행과 같으면 그림을 다시 그리지 않습니다.
+  (1시간마다 돌아도 바뀐 것이 없을 때 불필요한 커밋이 쌓이지 않습니다)
+- GitHub Actions(.github/workflows/update-fedwatch.yml)에서 매시간 실행합니다.
 """
 import datetime
 import io
+import json
 import pathlib
 import re
 import time
@@ -22,6 +25,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT_PNG = HERE / "fedwatch.png"
+SNAPSHOT_JSON = HERE / "fedwatch-data.json"
 
 BASE_URL = "https://cmegroup-tools.quikstrike.net/User/QuikStrikeView.aspx?viewitemid=IntegratedFedWatchTool"
 REFERER = "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html"
@@ -339,10 +343,36 @@ def render(title, columns, rows, updated):
     return width, height
 
 
+def load_snapshot():
+    """직전에 그린 표의 내용(회의일·확률)을 읽습니다. 내용이 같으면 그림을 다시 그리지 않습니다."""
+    try:
+        data = json.loads(SNAPSHOT_JSON.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get("rows"), list):
+        return None
+    return data
+
+
 def main():
     title, columns, rows = fetch_table()
+    rows = [(text, [round(float(value), 2) for value in values]) for text, values in rows]
+    snapshot = {
+        "title": title,
+        "columns": columns,
+        "rows": [[text, values] for text, values in rows],
+    }
+    previous = load_snapshot()
+    if previous and all(previous.get(key) == snapshot[key] for key in snapshot):
+        log("FedWatch 표가 지난 실행과 같아 이미지를 그대로 둡니다.")
+        return
+
     updated = datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
     width, height = render(title, columns, rows, updated)
+    snapshot["updated"] = updated
+    SNAPSHOT_JSON.write_text(
+        json.dumps(snapshot, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
     log("FedWatch 표 저장: %s (%dx%d, %d개 회의, %d개 구간)"
         % (OUT_PNG.name, width, height, len(rows), len(columns)))
     for date_text, values in rows:

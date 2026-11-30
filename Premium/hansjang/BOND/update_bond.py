@@ -3,7 +3,8 @@
 
 - 야후 파이낸스 주봉(1wk) 20년 종가를 읽어 Premium/hansjang/BOND/index.html 의
   window.BOND_SERIES 를 새로 심고, 기준일 안내문(.note)을 갱신합니다.
-- GitHub Actions(.github/workflows/update-bond.yml)에서 매주 토요일 실행합니다.
+- GitHub Actions(.github/workflows/update-bond.yml)에서 매시간 실행합니다.
+  (주봉 데이터라 값은 주 1회만 바뀌므로, 바뀐 것이 없으면 화면 파일도 그대로입니다)
 """
 import datetime
 import json
@@ -162,7 +163,7 @@ def main():
     asof = max(row["dates"][-1] for row in rows)
     note = (
         '<p class="note">기준일 %s. TLT·EDV(미국 장기국채 ETF)와 TNX(미국 10년 국채금리)의 '
-        "주봉 20년 차트입니다. 클릭 없이 바로 보이며, 데이터는 매주 자동 갱신됩니다.</p>" % asof
+        "주봉 20년 차트입니다. 클릭 없이 바로 보이며, 데이터는 매시간 자동으로 확인합니다.</p>" % asof
     )
 
     text = PAGE.read_text(encoding="utf-8")

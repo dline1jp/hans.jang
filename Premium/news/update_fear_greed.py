@@ -6,7 +6,9 @@
 - 크립토 공포·탐욕 지수(https://alternative.me/crypto/fear-and-greed-index/)의 API 를 읽어
   현재·어제·1주 전·1달 전 값을 뽑습니다.
 - 결과를 Premium/news/fear-greed.js 의 window.HANS_FEAR_GREED 로 심습니다. (index.html 이 읽습니다)
-- GitHub Actions(.github/workflows/update-fear-greed.yml)에서 매일 한 번 실행합니다.
+- GitHub Actions(.github/workflows/update-fear-greed.yml)에서 매시간 실행합니다.
+- 한쪽(CNN 또는 크립토)만 받아 오지 못하면 직전 파일의 그 값을 그대로 유지합니다.
+  두 값이 모두 지난 실행과 같으면 파일을 다시 쓰지 않습니다.
 
 두 사이트 모두 게이지를 자바스크립트로 그려서 고정 이미지 주소가 없기 때문에,
 원본과 같은 모양의 게이지를 index.html 에서 직접 그리도록 수치만 내려 줍니다.
@@ -175,11 +177,41 @@ def build_crypto():
     }
 
 
+def load_previous():
+    """직전에 저장한 fear-greed.js 를 읽습니다. 한쪽 수집이 실패해도 그 값을 유지하려는 용도입니다."""
+    try:
+        text = OUT.read_text(encoding="utf-8")
+    except OSError:
+        return {}
+    marker = text.find("window.HANS_FEAR_GREED")
+    if marker < 0:
+        return {}
+    start = text.find("{", marker)
+    end = text.rfind("}")
+    if start < 0 or end <= start:
+        return {}
+    try:
+        data = json.loads(text[start:end + 1])
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
 def main():
+    previous = load_previous()
     cnn = build_cnn()
     crypto = build_crypto()
+    if not cnn and isinstance(previous.get("cnn"), dict):
+        cnn = previous["cnn"]
+        log("CNN 지수를 받지 못해 직전 값을 유지합니다.")
+    if not crypto and isinstance(previous.get("crypto"), dict):
+        crypto = previous["crypto"]
+        log("크립토 지수를 받지 못해 직전 값을 유지합니다.")
     if not cnn and not crypto:
         raise SystemExit("공포·탐욕 지수를 하나도 받지 못했습니다.")
+    if previous.get("cnn") == cnn and previous.get("crypto") == crypto:
+        log("변경 없음 - 파일을 그대로 둡니다.")
+        return
 
     payload = {
         "updated": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),

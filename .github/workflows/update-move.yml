@@ -2,8 +2,9 @@ name: Update MOVE index
 on:
   workflow_dispatch:
   schedule:
-    # 매일 22:15 UTC = 다음날 07:15 KST. 미국 장 마감 뒤 MOVE 지수를 갱신합니다.
-    - cron: "15 22 * * *"
+    # 매시간 45분(UTC). MOVE 지수를 1시간마다 확인합니다.
+    # (주봉·일봉 종가가 지난 실행과 같으면 파일을 다시 쓰지 않습니다)
+    - cron: "45 * * * *"
 permissions:
   contents: write
 concurrency:
@@ -24,4 +25,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Premium/hansjang/MOVE/move-data.js Premium/hansjang/index.html
           git diff --cached --quiet || git commit -m "Update MOVE index"
+          # 같은 시각에 도는 다른 갱신 작업이 먼저 푸시했을 수 있으므로 리베이스 후 푸시합니다.
+          git pull --rebase --autostash origin main
           git push

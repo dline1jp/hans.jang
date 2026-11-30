@@ -345,14 +345,23 @@ body.menu-open { overflow: hidden; }
 
 <section class="news-board" aria-labelledby="news-title">
   <h2 id="news-title">주요 뉴스</h2>
-  <p class="news-meta"><span id="news-stamp">불러오는 중</span> · 매일 오전 6시 자동 갱신</p>
+  <p class="news-meta"><span id="news-stamp">불러오는 중</span> · 매시간 자동 갱신 · 핫이슈 등급만 표시</p>
   <div class="news-grid" id="news-grid"></div>
   <p class="news-error" id="news-error" hidden>뉴스를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>
 </section>
 <script src="/Premium/news/news-data.js"></script>
 <script src="/Premium/news/news-board.js"></script>
 <script>
-renderNewsBoard({ grid: "news-grid", stamp: "news-stamp", error: "news-error", exclude: ["yahoo"] });
+renderNewsBoard({
+  grid: "news-grid",
+  stamp: "news-stamp",
+  error: "news-error",
+  exclude: ["yahoo"],
+  // 메인에는 '핫이슈' 등급 기사만 보여 줍니다. 3건보다 적으면 '주요' 등급으로 채웁니다.
+  grades: ["핫이슈"],
+  fallbackGrades: ["주요"],
+  minItems: 3
+});
 </script>
 
 <div id="hotissue">

@@ -4,7 +4,8 @@
 - 야후 파이낸스에서 주봉 10년(차트용)과 일봉 2년(등락 계산용) 종가를 읽어
   Premium/hansjang/MOVE/move-data.js (window.HANS_MOVE) 를 새로 심습니다.
 - Premium/hansjang/index.html 의 기준일 안내문(<!-- MOVE_NOTE_START -->)도 함께 갱신합니다.
-- GitHub Actions(.github/workflows/update-move.yml)에서 매일 실행합니다.
+- GitHub Actions(.github/workflows/update-move.yml)에서 매시간 실행합니다.
+  (주봉·일봉 종가가 지난 실행과 같으면 move-data.js 는 다시 쓰지 않습니다)
 """
 import datetime
 import json
@@ -75,6 +76,26 @@ def pct(new, old):
     if not isinstance(new, (int, float)) or not isinstance(old, (int, float)) or not old:
         return None
     return round((new - old) / old * 100.0, 2)
+
+
+def load_previous():
+    """직전 move-data.js 를 읽습니다. 값이 그대로면 파일을 다시 쓰지 않으려는 용도입니다."""
+    try:
+        text = DATA_JS.read_text(encoding="utf-8")
+    except OSError:
+        return {}
+    marker = text.find("window.HANS_MOVE")
+    if marker < 0:
+        return {}
+    start = text.find("{", marker)
+    end = text.rfind("}")
+    if start < 0 or end <= start:
+        return {}
+    try:
+        data = json.loads(text[start:end + 1])
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 def main():
@@ -153,12 +174,23 @@ def main():
         "stats": stats,
     }
     body = "window.HANS_MOVE = %s;\n" % json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    with open(str(DATA_JS), "w", encoding="utf-8", newline="") as handle:
-        handle.write(body.replace("<", "\\u003c"))
+    previous = load_previous()
+    changed = True
+    if previous:
+        old = dict(previous)
+        current = dict(payload)
+        old.pop("updated", None)
+        current.pop("updated", None)
+        changed = old != current
+    if changed:
+        with open(str(DATA_JS), "w", encoding="utf-8", newline="") as handle:
+            handle.write(body.replace("<", "\\u003c"))
+    else:
+        log("MOVE 데이터가 지난 실행과 같아 %s 는 그대로 둡니다." % DATA_JS.name)
 
     note = (
         '<p class="move-sub" id="move-note">기준일 %s. ICE BofA 미국 국채 옵션 변동성 지수(MOVE)입니다. '
-        "값이 높을수록 채권시장의 공포가 큽니다. 차트는 주봉 5년이며, 데이터는 매일 자동 갱신됩니다.</p>"
+        "값이 높을수록 채권시장의 공포가 큽니다. 차트는 주봉 5년이며, 데이터는 매시간 자동으로 확인합니다.</p>"
         % last_day.isoformat()
     )
     text = PAGE.read_text(encoding="utf-8")

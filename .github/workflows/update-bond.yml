@@ -2,10 +2,14 @@ name: Update bond entry points
 on:
   workflow_dispatch:
   schedule:
-    # 미국 금요일 종가가 확정된 뒤 토요일 03:00 UTC = 12:00 KST 에 갱신합니다.
-    - cron: "0 3 * * 6"
+    # 매시간 55분(UTC). 주봉 20년 차트라 값은 주 1회만 바뀌지만,
+    # 새 주봉이 올라오는 즉시 반영되도록 1시간마다 확인합니다.
+    - cron: "55 * * * *"
 permissions:
   contents: write
+concurrency:
+  group: update-bond
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -21,4 +25,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Premium/hansjang/BOND/index.html Premium/hansjang/BOND/bond-summary.js
           git diff --cached --quiet || git commit -m "Update bond entry point charts"
+          # 같은 시각에 도는 다른 갱신 작업이 먼저 푸시했을 수 있으므로 리베이스 후 푸시합니다.
+          git pull --rebase --autostash origin main
           git push

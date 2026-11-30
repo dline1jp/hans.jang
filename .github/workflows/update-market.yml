@@ -2,9 +2,9 @@ name: Update market overview
 on:
   workflow_dispatch:
   schedule:
-    # 매일 21:05 UTC = 다음날 06:05 KST. 미국장 마감(06:00 KST)과 한국장 마감이 모두 끝난 직후,
-    # 뉴스 갱신(update-news.yml)과 같은 시각에 돌려 아침에 '시장 개요'와 '주요 뉴스'가 함께 새로 갱신되어 있게 합니다.
-    - cron: "5 21 * * *"
+    # 매시간 05분(UTC). 1시간마다 시장 개요 표(지수·금리·환율·코인)를 새로 받습니다.
+    # 같은 시각에 다른 갱신 작업이 겹치지 않도록 분을 5·15·25·35·45·55 로 나눠 돌립니다.
+    - cron: "5 * * * *"
 permissions:
   contents: write
 concurrency:
