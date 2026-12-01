@@ -226,6 +226,8 @@
   .fg-wait { display: block; padding: 18px 0; font-size: 13px; color: #aaa; text-align: center; }
   .fg-card--fedwatch .fg-foot { margin-top: auto; }
   .fg-fedwatch { display: block; margin: 10px 0 8px; }
+  /* hidden 처리된 대체 이미지/표는 확실히 감춥니다. (display 규칙이 hidden 속성을 덮어쓰지 않도록) */
+  .fg-fedwatch[hidden], .fg-fw[hidden] { display: none; }
   .fg-fedwatch img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #444; border-radius: 8px; }
   /* FedWatch 확률 표 — /api/fedwatch 값으로 직접 그립니다. (실패하면 위 이미지를 그대로 사용) */
   .fg-fw { margin: 10px 0 8px; overflow-x: auto; background: #fff; border: 1px solid #444; border-radius: 8px; }
