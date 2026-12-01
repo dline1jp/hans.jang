@@ -580,15 +580,21 @@ renderNewsBoard({
       picked.textContent = current.label + " · 기사 " + current.count + "건";
       current.headlines.forEach(function (article) {
         var li = document.createElement("li");
+        // 기사 주소가 없으면 링크 대신 제목만 보여 줍니다.
+        if (!article.url) {
+          li.textContent = article.title;
+          heads.appendChild(li);
+          return;
+        }
         var a = document.createElement("a");
-        // 사이트 안 번역 리더로 열어서 제목·요약을 한국어로 보여 줍니다.
+        // 사이트 안 번역 리더로 열어서, 누른 그 자리에서 제목·요약·본문을 한국어로 보여 줍니다.
         var link = "/Premium/news/article.html?u=" + encodeURIComponent(article.url);
         link += "&t=" + encodeURIComponent(article.title);
         if (article.summary) { link += "&s=" + encodeURIComponent(article.summary); }
         a.href = link;
         a.target = "_blank";
         a.rel = "noopener";
-        a.title = (article.original || article.title) + (article.ready ? " — 본문 한글 번역" : " — 한글 제목·요약");
+        a.title = (article.original || article.title) + " — 누르면 한글 본문 번역";
         a.textContent = article.title;
         li.appendChild(a);
         heads.appendChild(li);

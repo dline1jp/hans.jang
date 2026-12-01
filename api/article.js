@@ -1,5 +1,5 @@
 /*
- * 야후파이낸스 기사 본문 번역 API (Vercel 서버리스 함수)
+ * 미국 증시 기사 본문 번역 API (Vercel 서버리스 함수)
  *
  * 왜 필요한가:
  *   Premium/news/article.html 은 지금까지 news-articles.json(매시간 깃허브 액션이
@@ -9,7 +9,8 @@
  *   (브라우저에서는 CORS 때문에 야후 기사를 직접 읽을 수 없습니다)
  *
  * - 입력: GET /api/article?u=<기사 주소>
- *   주소는 야후(yahoo.com) 기사만 받습니다. (남의 서버를 대신 읽어 주는 통로가 되지 않도록)
+ *   주소는 사이트가 이미 모아 오는 매체(아래 ALLOWED_HOSTS: 야후파이낸스·모틀리풀·
+ *   트레피스·스탁트위츠 등)만 받습니다. (남의 서버를 대신 읽어 주는 통로가 되지 않도록)
  * - 하는 일
  *   1) 기사 HTML 을 받아 <h1> 제목·바이라인·대표 이미지·본문 문단을 뽑고
  *   2) 제목+문단을 구글 번역(clients5)에 여러 개씩 묶어 POST 로 보내 한글로 바꿉니다.
@@ -56,8 +57,16 @@ const MAX_PARAS = 20; // 번역할 최대 문단 수 (함수 실행 시간 10초
 const MAX_CHARS = 7000;
 const MIN_PARA = 40; // 이보다 짧은 줄은 캡션·버튼 글자로 보고 건너뜁니다.
 
+// 본문이 아닌 안내 문구·광고 줄. (매체마다 표현이 달라 아는 것만 걸러 냅니다)
 const NOISE =
-  /^(read more|more from|related|advertisement|photo|image:|credit:|story continues|subscribe|sign up|follow us)/i;
+  /^(read more|more from|related|advertisement|advertise|photo|image|credit:|story continues|subscribe|sign up|sign in|log in|share|share on|summarize|key points|terms of|privacy|follow us|download the|get the|listen to|stock advisor|the motley fool|fool\.com|by\s+[A-Z][\w.'-]+\s+[A-Z][\w.'-]+.*\b(19|20)\d{2}\b)/i;
+
+// 본문이 끝나는 줄(저작권·광고 안내). 이 줄을 만나면 문단 모으기를 멈춥니다.
+const STOP_LINE =
+  /^(©|copyright|all rights reserved|disclosure|stocktwits, inc|the motley fool|this article was originally)/i;
+
+// '다음 기사' 링크에 붙는 화살표(› »)로 끝나는 줄은 본문이 아닙니다.
+const LINK_PROMO = /[›»]\s*$/;
 
 // 번역 결과를 잠깐 들고 있어, 같은 기사를 다시 열면 바로 돌려줍니다.
 const memo = new Map();
@@ -133,7 +142,34 @@ function headerOf(request, name) {
   return typeof value === "string" ? value : "";
 }
 
-// 야후 기사 주소만 받습니다.
+// '오늘의 미국증시 핫이슈'·'주요 뉴스'가 모아 오는 매체만 받습니다.
+// (아무 주소나 받으면 남의 서버를 대신 읽어 주는 통로가 되므로 목록으로 막습니다)
+const ALLOWED_HOSTS = [
+  "yahoo.com", // finance.yahoo.com 등
+  "fool.com",
+  "trefis.com",
+  "stocktwits.com",
+  "investorshub.advfn.com",
+  "intellinews.com",
+  "coingape.com",
+  "unchainedcrypto.com",
+  "ccn.com",
+  "tikr.com",
+  "247wallst.com",
+  "decrypt.co",
+  "moneylion.com",
+  "coinspeaker.com",
+  "nypost.com",
+];
+
+function hostAllowed(host) {
+  const name = String(host || "").toLowerCase();
+  return ALLOWED_HOSTS.some(function (allowed) {
+    return name === allowed || name.endsWith("." + allowed);
+  });
+}
+
+// 번역할 기사 주소인지 확인합니다. (모아 오는 매체가 아니면 null)
 function articleUrl(raw) {
   let parsed;
   try {
@@ -144,11 +180,19 @@ function articleUrl(raw) {
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
     return null;
   }
-  const host = parsed.hostname.toLowerCase();
-  if (host !== "yahoo.com" && !host.endsWith(".yahoo.com")) {
+  if (!hostAllowed(parsed.hostname)) {
     return null;
   }
   return parsed.toString();
+}
+
+// 매체 이름을 못 읽었을 때 화면에 보여 줄 주소(www 는 뗍니다).
+function hostOf(url) {
+  try {
+    return new URL(String(url || "")).hostname.replace(/^www\./i, "");
+  } catch (error) {
+    return "";
+  }
 }
 
 async function fetchHtml(url) {
@@ -208,28 +252,24 @@ function extractByline(html) {
   return text;
 }
 
-// 기사 본문 문단을 뽑습니다. (야후는 본문을 data-testid="article-body" 안에 그려 보냅니다)
-function extractParas(html) {
-  const start = html.indexOf('data-testid="article-body"');
-  if (start < 0) {
-    return [];
-  }
-  let end = html.length;
-  for (const stop of STOPS) {
-    const index = html.indexOf(stop, start);
-    if (index > start) {
-      end = Math.min(end, index);
-    }
-  }
-  const chunk = html.slice(start, end);
+// 문단 태그를 훑어 본문으로 볼 만한 줄만 골라냅니다.
+function collectParas(markup) {
   const paras = [];
   const seen = new Set();
   let chars = 0;
   const paraRe = /<p\b[^>]*>([\s\S]*?)<\/p\s*>/gi;
   let match;
-  while ((match = paraRe.exec(chunk)) !== null) {
+  while ((match = paraRe.exec(markup)) !== null) {
     const text = textOf(match[1]);
-    if (text.length < MIN_PARA || NOISE.test(text)) {
+    // 저작권 줄을 만나면 거기서 멈춥니다. 다만 본문이 나오기 전의 사진 출처·저작권
+    // 표시는 그냥 건너뜁니다. (기사 맨 앞에 © 표시가 붙는 매체가 있습니다)
+    if (STOP_LINE.test(text)) {
+      if (paras.length >= 2) {
+        break;
+      }
+      continue;
+    }
+    if (text.length < MIN_PARA || NOISE.test(text) || LINK_PROMO.test(text)) {
       continue;
     }
     const key = text.slice(0, 120);
@@ -244,6 +284,54 @@ function extractParas(html) {
     paras.push(text);
   }
   return paras;
+}
+
+// 야후는 본문을 data-testid="article-body" 안에 그려 보내므로 그 구간만 잘라 씁니다.
+function yahooChunk(html) {
+  const start = html.indexOf('data-testid="article-body"');
+  if (start < 0) {
+    return "";
+  }
+  let end = html.length;
+  for (const stop of STOPS) {
+    const index = html.indexOf(stop, start);
+    if (index > start) {
+      end = Math.min(end, index);
+    }
+  }
+  return html.slice(start, end);
+}
+
+const ARTICLE_TAG = /<article\b[\s\S]*?<\/article>/i;
+const CAAS_BLOCK = /<div class="caas-body">([\s\S]*?)<\/div>\s*<\/div>/i;
+
+// 기사 본문 문단을 뽑습니다.
+// 매체마다 본문을 담는 그릇이 달라서(야후 article-body · 모틀리풀 caas-body ·
+// 트레피스/더스트리트 <article>) 아는 그릇부터 차례로 확인하고,
+// 두 문단 이상 나오는 곳을 본문으로 봅니다. 다 실패하면 페이지 전체에서 고릅니다.
+function extractParas(html) {
+  const tried = [];
+  const chunk = yahooChunk(html);
+  if (chunk) {
+    tried.push(collectParas(chunk));
+  }
+  const article = ARTICLE_TAG.exec(html);
+  if (article) {
+    tried.push(collectParas(article[0]));
+  }
+  const caas = CAAS_BLOCK.exec(html);
+  if (caas) {
+    tried.push(collectParas(caas[1]));
+  }
+  for (const paras of tried) {
+    if (paras.length >= 2) {
+      return paras;
+    }
+  }
+  if (tried.length && tried[0].length) {
+    return tried[0];
+  }
+  return collectParas(html);
 }
 
 // 긴 문단을 번역기가 받아 주는 길이로 자릅니다.
@@ -450,7 +538,7 @@ async function build(url) {
     url: url,
     title: (localized && localized.title) || title,
     originalTitle: title,
-    source: metaContent(html, "og:site_name") || "Yahoo Finance",
+    source: metaContent(html, "og:site_name") || hostOf(url) || "원문",
     byline: extractByline(html),
     image: metaContent(html, "og:image"),
     updated: kstStamp(new Date()),
@@ -465,7 +553,7 @@ module.exports = async function handler(request, response) {
   response.setHeader("Content-Type", "application/json; charset=utf-8");
   if (!url) {
     response.setHeader("Cache-Control", "no-store");
-    response.status(400).send(JSON.stringify({ error: "야후파이낸스 기사 주소(?u=...)가 필요합니다." }));
+    response.status(400).send(JSON.stringify({ error: "번역할 기사 주소(?u=...)가 필요합니다." }));
     return;
   }
 
