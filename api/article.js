@@ -457,17 +457,22 @@ module.exports = async function handler(request, response) {
   }
 
   // 프리미엄 비밀번호 확인 (확인이 안 되는 상황이면 그대로 진행합니다)
-  const given = headerOf(request, "x-premium-pass") || queryOf(request, "pass");
+  // 주소(?pass=)로 받은 경우에만 CDN 캐시를 씁니다. (비밀번호별로 따로 캐시되도록)
+  const queryPass = queryOf(request, "pass");
+  const given = queryPass || headerOf(request, "x-premium-pass");
   const expected = await premiumPass();
   if (expected && given !== expected) {
     response.setHeader("Cache-Control", "no-store");
     response.status(403).send(JSON.stringify({ error: "프리미엄 전용입니다." }));
     return;
   }
+  const cacheControl = queryPass
+    ? "public, s-maxage=86400, stale-while-revalidate=604800"
+    : "private, no-store";
 
   const cached = memo.get(url);
   if (cached) {
-    response.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");
+    response.setHeader("Cache-Control", cacheControl);
     response.status(200).send(JSON.stringify(cached));
     return;
   }
@@ -475,7 +480,7 @@ module.exports = async function handler(request, response) {
   try {
     const payload = await build(url);
     remember(url, payload);
-    response.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");
+    response.setHeader("Cache-Control", cacheControl);
     response.status(200).send(JSON.stringify(payload));
   } catch (error) {
     response.setHeader("Cache-Control", "no-store");
