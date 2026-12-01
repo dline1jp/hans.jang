@@ -61,9 +61,13 @@ const MIN_PARA = 40; // 이보다 짧은 줄은 캡션·버튼 글자로 보고 
 const NOISE =
   /^(read more|more from|related|advertisement|advertise|photo|image|credit:|story continues|subscribe|sign up|sign in|log in|share|share on|summarize|key points|terms of|privacy|follow us|download the|get the|listen to|stock advisor|the motley fool|fool\.com|by\s+[A-Z][\w.'-]+\s+[A-Z][\w.'-]+.*\b(19|20)\d{2}\b)/i;
 
-// 본문이 끝나는 줄(저작권·광고 안내). 이 줄을 만나면 문단 모으기를 멈춥니다.
+// 본문이 끝나는 줄(저작권·광고·연락처·기자 소개). 이 줄을 만나면 문단 모으기를 멈춥니다.
 const STOP_LINE =
-  /^(©|copyright|all rights reserved|disclosure|stocktwits, inc|the motley fool|this article was originally)/i;
+  /^(©|copyright|all rights reserved|disclosure|stocktwits, inc|the motley fool|this article was originally|if you have (any )?questions?|for (any )?questions|questions? or corrections|contact\b|follow\b|when our analyst team|\*?stock advisor)/i;
+
+// "Sam Daodu is a crypto analyst and the editor of ..." 처럼 끝에 붙는 기자 소개 줄.
+const BIO_LINE =
+  /^[A-Z][\w.'-]+\s+[A-Z][\w.'-]+\s+is\s+(a|an|the)\s+[^.]{0,80}(editor|analyst|writer|reporter|correspondent|columnist)/;
 
 // '다음 기사' 링크에 붙는 화살표(› »)로 끝나는 줄은 본문이 아닙니다.
 const LINK_PROMO = /[›»]\s*$/;
@@ -261,9 +265,9 @@ function collectParas(markup) {
   let match;
   while ((match = paraRe.exec(markup)) !== null) {
     const text = textOf(match[1]);
-    // 저작권 줄을 만나면 거기서 멈춥니다. 다만 본문이 나오기 전의 사진 출처·저작권
-    // 표시는 그냥 건너뜁니다. (기사 맨 앞에 © 표시가 붙는 매체가 있습니다)
-    if (STOP_LINE.test(text)) {
+    // 저작권·연락처·기자 소개 줄을 만나면 거기서 멈춥니다. 다만 본문이 나오기 전의
+    // 사진 출처·저작권 표시는 그냥 건너뜁니다. (기사 맨 앞에 © 표시가 붙는 매체가 있습니다)
+    if (STOP_LINE.test(text) || BIO_LINE.test(text)) {
       if (paras.length >= 2) {
         break;
       }
