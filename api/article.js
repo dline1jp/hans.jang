@@ -83,8 +83,13 @@ function decodeEntities(text) {
 }
 
 // 태그를 지우고 눈에 보이는 글자만 남깁니다.
+// (문장 안의 링크 <a> 는 글자 사이에 끼어 있으므로 공백 대신 그냥 붙여 줍니다)
 function textOf(html) {
-  return decodeEntities(String(html).replace(/<[^>]*>/g, " "))
+  return decodeEntities(
+    String(html)
+      .replace(/<\/?a\b[^>]*>/gi, "")
+      .replace(/<[^>]*>/g, " ")
+  )
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -187,12 +192,20 @@ function extractTitle(html) {
   return fromHeading || metaContent(html, "og:title");
 }
 
+// "Updated Mon, November 30, 2026 at 1:39 PM EST" 처럼 사람 이름이 아니라
+// 날짜만 적힌 줄은 화면에 함께 보여 줄 필요가 없어 건너뜁니다.
+const DATE_LINE = /(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4}/i;
+
 function extractByline(html) {
   const byline = /<div class="byline[^"]*"[^>]*>([\s\S]{0,600}?)<\/div>/i.exec(html);
   if (!byline) {
     return "";
   }
-  return textOf(byline[1]).replace(/\s*\d+\s*min read\s*$/i, "").slice(0, 160);
+  const text = textOf(byline[1]).replace(/\s*\d+\s*min read\s*$/i, "").trim().slice(0, 160);
+  if (!text || DATE_LINE.test(text) || /^updated\b/i.test(text)) {
+    return "";
+  }
+  return text;
 }
 
 // 기사 본문 문단을 뽑습니다. (야후는 본문을 data-testid="article-body" 안에 그려 보냅니다)
