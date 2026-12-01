@@ -111,6 +111,13 @@
   .news-board .news-empty { margin: 0; padding: 8px 0; color: #8a8178; font-size: 16.9px; }
   .news-board .news-error { margin: 14px 0 0; text-align: center; color: #ff8a8a; font-size: 16.9px; }
   .news-card-compact .news-list li { padding: 4px 0; }
+  /* 실시간 톱(야후 첫 화면) 머리기사 사진과 종목 배지 */
+  .news-list li.news-lead { align-items: flex-start; gap: 10px; padding: 6px 0 8px; }
+  .news-list li.news-lead a { font-size: 19.8px; font-weight: 700; -webkit-line-clamp: 3; }
+  .news-list .news-thumb { flex: 0 0 auto; width: 132px; height: 76px; object-fit: cover; border-radius: 8px; border: 1px solid #e0d3bf; background: #efe9df; }
+  .news-list .news-ticker { margin-left: 4px; padding: 1px 5px; border-radius: 4px; font-size: 13.2px; font-weight: 700; border: 1px solid #d8cdb9; background: #f7f1e6; color: #6b6257; }
+  .news-list .news-ticker.up { color: #217a3c; border-color: #b7dcc0; background: #eef8f0; }
+  .news-list .news-ticker.down { color: #b03a2e; border-color: #e7c3bc; background: #fdf0ee; }
   @media (max-width: 800px) {
     .news-board h2 { font-size: 20.9px; }
     .news-board .news-meta { font-size: 13.2px; margin-bottom: 8px; }
@@ -121,6 +128,13 @@
     .news-block-name { font-size: 12.1px; }
     .news-list a { font-size: 15.7px; }
     .news-list .news-time { font-size: 12.1px; }
+    .news-list li.news-lead a { font-size: 16.5px; }
+    .news-list .news-thumb { width: 92px; height: 54px; }
+    .news-list .news-ticker { font-size: 11.5px; }
+    /* 좁은 화면에서는 제목과 (매체·시각·종목)을 두 줄로 나눠 제목이 잘리지 않게 합니다. */
+    .news-list li { flex-wrap: wrap; row-gap: 2px; }
+    .news-list a { flex: 1 1 60%; -webkit-line-clamp: 3; }
+    .news-list .news-time { flex: 1 1 100%; white-space: normal; }
   }
 
 </style>
@@ -376,15 +390,25 @@
   </script>
   <!-- 야후파이낸스 뉴스 (저작권 문제로 프리미엄에서만 노출) -->
   <section class="news-board" id="yahoo-news" aria-labelledby="news-title">
-    <h2 id="news-title">야후파이낸스 뉴스</h2>
-    <p class="news-meta"><span id="news-stamp">불러오는 중</span> · 매시간 자동 갱신</p>
+    <h2 id="news-title">야후파이낸스 실시간 톱</h2>
+    <p class="news-meta"><span id="news-stamp">불러오는 중</span> · 볼 때마다 자동 갱신</p>
     <div class="news-grid" id="news-grid"></div>
     <p class="news-error" id="news-error" hidden>뉴스를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>
   </section>
   <script src="/Premium/news/news-data.js"></script>
   <script src="/Premium/news/news-board.js"></script>
   <script>
-  renderNewsBoard({ grid: "news-grid", stamp: "news-stamp", error: "news-error", only: ["yahoo"] });
+  // 서버(/api/news)가 야후파이낸스 첫 화면의 실시간 톱을 그대로 읽어 옵니다.
+  // (깃허브 예약 갱신이 멈춰도 목록이 옛 기사에 머물지 않도록)
+  // API 가 실패하면 news-data.json 의 마지막 수집분을 그대로 보여 줍니다.
+  renderNewsBoard({
+    grid: "news-grid",
+    stamp: "news-stamp",
+    error: "news-error",
+    only: ["yahoo"],
+    apiUrl: "/api/news",
+    refreshMs: 600000
+  });
   </script>
 
   <section class="fear-greed" aria-labelledby="fg-title">
