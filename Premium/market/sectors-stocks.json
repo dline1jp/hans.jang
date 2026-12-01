@@ -1,95 +1,95 @@
 {
- "updated": "2026-11-30 12:27 KST",
- "session": "11/27",
+ "updated": "2026-12-01 19:55 KST",
+ "session": "11/30",
  "source": "Yahoo Finance · 섹터는 SPDR 섹터 ETF 기준",
  "sectors": [
-  {
-   "name": "기술",
-   "en": "Technology",
-   "ticker": "XLK",
-   "price": 160.15,
-   "day": 2.8,
-   "ytd": 11.24
-  },
-  {
-   "name": "경기소비재",
-   "en": "Consumer Cyclical",
-   "ticker": "XLY",
-   "price": 119.97,
-   "day": 2.11,
-   "ytd": 0.47
-  },
   {
    "name": "커뮤니케이션",
    "en": "Communication Services",
    "ticker": "XLC",
-   "price": 107.48,
-   "day": 1.99,
-   "ytd": -8.7
+   "price": 109.26,
+   "day": 1.66,
+   "ytd": -7.19
   },
   {
-   "name": "소재",
-   "en": "Basic Materials",
-   "ticker": "XLB",
-   "price": 52.15,
-   "day": 1.84,
-   "ytd": 14.99
-  },
-  {
-   "name": "산업재",
-   "en": "Industrials",
-   "ticker": "XLI",
-   "price": 165.56,
-   "day": 1.6,
-   "ytd": 6.73
+   "name": "기술",
+   "en": "Technology",
+   "ticker": "XLK",
+   "price": 161.85,
+   "day": 1.06,
+   "ytd": 12.42
   },
   {
    "name": "에너지",
    "en": "Energy",
    "ticker": "XLE",
-   "price": 61.67,
-   "day": 1.26,
-   "ytd": 37.93
+   "price": 62.22,
+   "day": 0.89,
+   "ytd": 39.16
   },
   {
-   "name": "금융",
-   "en": "Financial Services",
-   "ticker": "XLF",
-   "price": 57.16,
-   "day": 1.15,
-   "ytd": 4.36
+   "name": "산업재",
+   "en": "Industrials",
+   "ticker": "XLI",
+   "price": 166.95,
+   "day": 0.84,
+   "ytd": 7.63
   },
   {
-   "name": "부동산",
-   "en": "Real Estate",
-   "ticker": "XLRE",
-   "price": 44.14,
-   "day": 0.64,
-   "ytd": 9.39
-  },
-  {
-   "name": "필수소비재",
-   "en": "Consumer Defensive",
-   "ticker": "XLP",
-   "price": 92.68,
-   "day": 0.41,
-   "ytd": 19.31
-  },
-  {
-   "name": "헬스케어",
-   "en": "Healthcare",
-   "ticker": "XLV",
-   "price": 184.2,
-   "day": 0.28,
-   "ytd": 18.99
+   "name": "경기소비재",
+   "en": "Consumer Cyclical",
+   "ticker": "XLY",
+   "price": 120.29,
+   "day": 0.27,
+   "ytd": 0.74
   },
   {
    "name": "유틸리티",
    "en": "Utilities",
    "ticker": "XLU",
-   "price": 43.73,
-   "day": 0.28,
-   "ytd": 2.44
+   "price": 43.56,
+   "day": -0.39,
+   "ytd": 2.04
+  },
+  {
+   "name": "헬스케어",
+   "en": "Healthcare",
+   "ticker": "XLV",
+   "price": 183.3,
+   "day": -0.49,
+   "ytd": 18.41
+  },
+  {
+   "name": "금융",
+   "en": "Financial Services",
+   "ticker": "XLF",
+   "price": 56.87,
+   "day": -0.51,
+   "ytd": 3.83
+  },
+  {
+   "name": "소재",
+   "en": "Basic Materials",
+   "ticker": "XLB",
+   "price": 51.84,
+   "day": -0.59,
+   "ytd": 14.31
+  },
+  {
+   "name": "부동산",
+   "en": "Real Estate",
+   "ticker": "XLRE",
+   "price": 43.69,
+   "day": -1.02,
+   "ytd": 8.28
+  },
+  {
+   "name": "필수소비재",
+   "en": "Consumer Defensive",
+   "ticker": "XLP",
+   "price": 91.21,
+   "day": -1.59,
+   "ytd": 17.42
   }
  ],
  "stocks": {
@@ -97,58 +97,58 @@
    "label": "많이 거래",
    "rows": [
     {
-     "symbol": "NVDA",
-     "name": "NVIDIA",
-     "price": 150.49,
-     "chg": 0.8,
-     "volume": 185759641,
-     "cap": 3633882071040,
-     "pe": 16.0
-    },
-    {
      "symbol": "ANT",
      "name": "Anthropic, PBC",
-     "price": 91.88,
-     "chg": 10.98,
-     "volume": 143747654,
-     "cap": 1228127076352,
-     "pe": null
-    },
-    {
-     "symbol": "BBD",
-     "name": "Banco Bradesco",
-     "price": 2.8,
-     "chg": 15.23,
-     "volume": 114323109,
-     "cap": 31263055872,
-     "pe": 5.4
-    },
-    {
-     "symbol": "SNDK",
-     "name": "Sandisk",
-     "price": 85.36,
-     "chg": 15.96,
-     "volume": 97928204,
-     "cap": 97166557184,
-     "pe": 5.5
-    },
-    {
-     "symbol": "INTC",
-     "name": "Intel",
-     "price": 57.4,
-     "chg": 5.38,
-     "volume": 76574098,
-     "cap": 305080991744,
+     "price": 106.45,
+     "chg": 15.86,
+     "volume": 376763309,
+     "cap": 1422879096832,
      "pe": null
     },
     {
      "symbol": "RIG",
      "name": "Transocean",
-     "price": 5.18,
-     "chg": 2.98,
-     "volume": 68496881,
-     "cap": 5785655808,
+     "price": 5.08,
+     "chg": -1.93,
+     "volume": 267391393,
+     "cap": 5673963520,
      "pe": 11.8
+    },
+    {
+     "symbol": "NVDA",
+     "name": "NVIDIA",
+     "price": 152.55,
+     "chg": 1.37,
+     "volume": 279804220,
+     "cap": 3683624943616,
+     "pe": 16.4
+    },
+    {
+     "symbol": "GRAB",
+     "name": "Grab Holdings",
+     "price": 2.86,
+     "chg": -0.35,
+     "volume": 134970706,
+     "cap": 11545819136,
+     "pe": 28.6
+    },
+    {
+     "symbol": "INTC",
+     "name": "Intel",
+     "price": 59.2,
+     "chg": 3.14,
+     "volume": 124868112,
+     "cap": 314648002560,
+     "pe": null
+    },
+    {
+     "symbol": "SNDK",
+     "name": "Sandisk",
+     "price": 89.83,
+     "chg": 5.24,
+     "volume": 142667243,
+     "cap": 102254829568,
+     "pe": 5.7
     }
    ]
   },
@@ -156,58 +156,58 @@
    "label": "상승",
    "rows": [
     {
-     "symbol": "GUNN",
-     "name": "Gunnison Copper",
-     "price": 6.38,
-     "chg": 23.88,
-     "volume": 37788,
-     "cap": 3286043392,
+     "symbol": "SMMT",
+     "name": "Summit Therapeutics",
+     "price": 20.41,
+     "chg": 92.0,
+     "volume": 62980250,
+     "cap": 16323181568,
      "pe": null
     },
     {
-     "symbol": "XP",
-     "name": "XP",
-     "price": 16.99,
-     "chg": 18.07,
-     "volume": 23920261,
-     "cap": 8423278592,
-     "pe": 7.3
+     "symbol": "NLST",
+     "name": "Netlist",
+     "price": 5.55,
+     "chg": 33.41,
+     "volume": 1743247,
+     "cap": 2153630976,
+     "pe": 22.2
     },
     {
-     "symbol": "VERA",
-     "name": "Vera Therapeutics",
-     "price": 34.26,
-     "chg": 16.14,
-     "volume": 2804003,
-     "cap": 2476955648,
+     "symbol": "LIND",
+     "name": "Lindblad Expeditions Holdings",
+     "price": 40.56,
+     "chg": 24.84,
+     "volume": 13603167,
+     "cap": 2661638656,
      "pe": null
     },
     {
-     "symbol": "SNDK",
-     "name": "Sandisk",
-     "price": 85.36,
-     "chg": 15.96,
-     "volume": 97928204,
-     "cap": 97166557184,
-     "pe": 5.5
+     "symbol": "BE",
+     "name": "Bloom Energy",
+     "price": 192.42,
+     "chg": 18.03,
+     "volume": 25164460,
+     "cap": 56890261504,
+     "pe": 116.6
     },
     {
-     "symbol": "AYA",
-     "name": "Aya Gold & Silver",
-     "price": 22.84,
-     "chg": 15.01,
-     "volume": 1292411,
-     "cap": 3293422080,
-     "pe": 22.0
+     "symbol": "ANT",
+     "name": "Anthropic, PBC",
+     "price": 106.45,
+     "chg": 15.86,
+     "volume": 376763309,
+     "cap": 1422879096832,
+     "pe": null
     },
     {
-     "symbol": "COHR",
-     "name": "Coherent",
-     "price": 223.79,
-     "chg": 14.07,
-     "volume": 7155447,
-     "cap": 44077379584,
-     "pe": 40.6
+     "symbol": "VSAT",
+     "name": "Viasat",
+     "price": 73.82,
+     "chg": 14.27,
+     "volume": 2883771,
+     "cap": 10274974720,
+     "pe": null
     }
    ]
   },
@@ -215,143 +215,152 @@
    "label": "하락",
    "rows": [
     {
-     "symbol": "VRTX",
-     "name": "Vertex Pharmaceuticals",
-     "price": 534.57,
-     "chg": -5.24,
-     "volume": 2130854,
-     "cap": 135533641728,
-     "pe": 34.4
-    },
-    {
-     "symbol": "RHI",
-     "name": "Robert Half",
-     "price": 37.83,
-     "chg": -3.98,
-     "volume": 798000,
-     "cap": 3871913216,
-     "pe": 31.0
-    },
-    {
-     "symbol": "WIX",
-     "name": "Wix.com",
-     "price": 65.25,
-     "chg": -3.79,
-     "volume": 461938,
-     "cap": 2803474688,
+     "symbol": "MAAS",
+     "name": "Maase",
+     "price": 10.13,
+     "chg": -8.98,
+     "volume": 23550,
+     "cap": 4479692288,
      "pe": null
     },
     {
-     "symbol": "FRHC",
-     "name": "Freedom Holdings",
-     "price": 169.01,
-     "chg": -3.74,
-     "volume": 61128,
-     "cap": 10783647744,
-     "pe": 66.5
+     "symbol": "BBWI",
+     "name": "Bath & Body Works",
+     "price": 18.7,
+     "chg": -8.65,
+     "volume": 12625881,
+     "cap": 3699323136,
+     "pe": 5.2
     },
     {
-     "symbol": "SFM",
-     "name": "Sprouts Farmers Market",
-     "price": 51.37,
-     "chg": -3.66,
-     "volume": 1150234,
-     "cap": 4737990144,
-     "pe": 9.8
+     "symbol": "URBN",
+     "name": "Urban Outfitters",
+     "price": 72.69,
+     "chg": -8.61,
+     "volume": 2658851,
+     "cap": 6226701824,
+     "pe": 10.9
     },
     {
-     "symbol": "ERO",
-     "name": "Ero Copper",
-     "price": 21.6,
-     "chg": -3.44,
-     "volume": 2379224,
-     "cap": 2255454976,
-     "pe": 6.1
+     "symbol": "DKS",
+     "name": "DICK'S Sporting Goods",
+     "price": 150.55,
+     "chg": -8.43,
+     "volume": 7044302,
+     "cap": 13387893760,
+     "pe": 14.7
+    },
+    {
+     "symbol": "BZ",
+     "name": "Kanzhun",
+     "price": 14.09,
+     "chg": -7.58,
+     "volume": 8882726,
+     "cap": 6162267648,
+     "pe": 12.8
+    },
+    {
+     "symbol": "BFAM",
+     "name": "Bright Horizons Family Solutions",
+     "price": 49.45,
+     "chg": -7.34,
+     "volume": 1443467,
+     "cap": 2370189824,
+     "pe": null
     }
    ]
   }
  },
  "topLosers": [
   {
-   "symbol": "VRTX",
-   "name": "Vertex Pharmaceuticals",
-   "price": 534.57,
-   "chg": -5.24,
-   "volume": 2130854,
-   "cap": 135533641728,
-   "pe": 34.4
-  },
-  {
-   "symbol": "RHI",
-   "name": "Robert Half",
-   "price": 37.83,
-   "chg": -3.98,
-   "volume": 798000,
-   "cap": 3871913216,
-   "pe": 31.0
-  },
-  {
-   "symbol": "WIX",
-   "name": "Wix.com",
-   "price": 65.25,
-   "chg": -3.79,
-   "volume": 461938,
-   "cap": 2803474688,
+   "symbol": "MAAS",
+   "name": "Maase",
+   "price": 10.13,
+   "chg": -8.98,
+   "volume": 23550,
+   "cap": 4479692288,
    "pe": null
   },
   {
-   "symbol": "FRHC",
-   "name": "Freedom Holdings",
-   "price": 169.01,
-   "chg": -3.74,
-   "volume": 61128,
-   "cap": 10783647744,
-   "pe": 66.5
+   "symbol": "BBWI",
+   "name": "Bath & Body Works",
+   "price": 18.7,
+   "chg": -8.65,
+   "volume": 12625881,
+   "cap": 3699323136,
+   "pe": 5.2
   },
   {
-   "symbol": "SFM",
-   "name": "Sprouts Farmers Market",
-   "price": 51.37,
-   "chg": -3.66,
-   "volume": 1150234,
-   "cap": 4737990144,
-   "pe": 9.8
+   "symbol": "URBN",
+   "name": "Urban Outfitters",
+   "price": 72.69,
+   "chg": -8.61,
+   "volume": 2658851,
+   "cap": 6226701824,
+   "pe": 10.9
   },
   {
-   "symbol": "ERO",
-   "name": "Ero Copper",
-   "price": 21.6,
-   "chg": -3.44,
-   "volume": 2379224,
-   "cap": 2255454976,
-   "pe": 6.1
+   "symbol": "DKS",
+   "name": "DICK'S Sporting Goods",
+   "price": 150.55,
+   "chg": -8.43,
+   "volume": 7044302,
+   "cap": 13387893760,
+   "pe": 14.7
   },
   {
-   "symbol": "BSP",
-   "name": "Bending Spoons S.p.A",
-   "price": 45.03,
-   "chg": -2.72,
-   "volume": 2145699,
-   "cap": 29572962304,
-   "pe": 107.2
+   "symbol": "BZ",
+   "name": "Kanzhun",
+   "price": 14.09,
+   "chg": -7.58,
+   "volume": 8882726,
+   "cap": 6162267648,
+   "pe": 12.8
   },
   {
-   "symbol": "IONS",
-   "name": "Ionis Pharmaceuticals",
-   "price": 29.16,
-   "chg": -2.67,
-   "volume": 2170792,
-   "cap": 4856455168,
+   "symbol": "BFAM",
+   "name": "Bright Horizons Family Solutions",
+   "price": 49.45,
+   "chg": -7.34,
+   "volume": 1443467,
+   "cap": 2370189824,
    "pe": null
   },
   {
-   "symbol": "PODD",
-   "name": "Insulet",
-   "price": 138.9,
-   "chg": -2.65,
-   "volume": 605434,
-   "cap": 9635637248,
-   "pe": 22.7
+   "symbol": "UTHR",
+   "name": "United Therapeutics",
+   "price": 554.35,
+   "chg": -7.26,
+   "volume": 850358,
+   "cap": 23609059328,
+   "pe": 20.9
+  },
+  {
+   "symbol": "NSIT",
+   "name": "Insight Enterprises",
+   "price": 150.27,
+   "chg": -7.18,
+   "volume": 1049509,
+   "cap": 4329348096,
+   "pe": 25.4
+  },
+  {
+   "symbol": "TTAN",
+   "name": "ServiceTitan",
+   "price": 73.04,
+   "chg": -6.86,
+   "volume": 2988092,
+   "cap": 7046016000,
+   "pe": null
+  },
+  {
+   "symbol": "MBIN",
+   "name": "Merchants Bancorp",
+   "price": 46.81,
+   "chg": -6.57,
+   "volume": 323969,
+   "cap": 2150468864,
+   "pe": 7.7
   }
  ]
 }
