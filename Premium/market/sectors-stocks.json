@@ -1,95 +1,95 @@
 {
- "updated": "2026-12-01 19:55 KST",
- "session": "11/30",
+ "updated": "2026-12-03 02:28 KST",
+ "session": "12/02",
  "source": "Yahoo Finance · 섹터는 SPDR 섹터 ETF 기준",
  "sectors": [
   {
-   "name": "커뮤니케이션",
-   "en": "Communication Services",
-   "ticker": "XLC",
-   "price": 109.26,
-   "day": 1.66,
-   "ytd": -7.19
-  },
-  {
-   "name": "기술",
-   "en": "Technology",
-   "ticker": "XLK",
-   "price": 161.85,
-   "day": 1.06,
-   "ytd": 12.42
-  },
-  {
-   "name": "에너지",
-   "en": "Energy",
-   "ticker": "XLE",
-   "price": 62.22,
-   "day": 0.89,
-   "ytd": 39.16
-  },
-  {
-   "name": "산업재",
-   "en": "Industrials",
-   "ticker": "XLI",
-   "price": 166.95,
-   "day": 0.84,
-   "ytd": 7.63
-  },
-  {
-   "name": "경기소비재",
-   "en": "Consumer Cyclical",
-   "ticker": "XLY",
-   "price": 120.29,
-   "day": 0.27,
-   "ytd": 0.74
+   "name": "헬스케어",
+   "en": "Healthcare",
+   "ticker": "XLV",
+   "price": 183.82,
+   "day": 1.68,
+   "ytd": 18.75
   },
   {
    "name": "유틸리티",
    "en": "Utilities",
    "ticker": "XLU",
-   "price": 43.56,
-   "day": -0.39,
-   "ytd": 2.04
+   "price": 44.51,
+   "day": 1.41,
+   "ytd": 4.27
   },
   {
-   "name": "헬스케어",
-   "en": "Healthcare",
-   "ticker": "XLV",
-   "price": 183.3,
-   "day": -0.49,
-   "ytd": 18.41
-  },
-  {
-   "name": "금융",
-   "en": "Financial Services",
-   "ticker": "XLF",
-   "price": 56.87,
-   "day": -0.51,
-   "ytd": 3.83
-  },
-  {
-   "name": "소재",
-   "en": "Basic Materials",
-   "ticker": "XLB",
-   "price": 51.84,
-   "day": -0.59,
-   "ytd": 14.31
-  },
-  {
-   "name": "부동산",
-   "en": "Real Estate",
-   "ticker": "XLRE",
-   "price": 43.69,
-   "day": -1.02,
-   "ytd": 8.28
+   "name": "에너지",
+   "en": "Energy",
+   "ticker": "XLE",
+   "price": 63.92,
+   "day": 1.32,
+   "ytd": 42.97
   },
   {
    "name": "필수소비재",
    "en": "Consumer Defensive",
    "ticker": "XLP",
-   "price": 91.21,
-   "day": -1.59,
-   "ytd": 17.42
+   "price": 91.62,
+   "day": 1.22,
+   "ytd": 17.95
+  },
+  {
+   "name": "금융",
+   "en": "Financial Services",
+   "ticker": "XLF",
+   "price": 57.34,
+   "day": 0.88,
+   "ytd": 4.69
+  },
+  {
+   "name": "산업재",
+   "en": "Industrials",
+   "ticker": "XLI",
+   "price": 170.93,
+   "day": 0.54,
+   "ytd": 10.19
+  },
+  {
+   "name": "부동산",
+   "en": "Real Estate",
+   "ticker": "XLRE",
+   "price": 43.78,
+   "day": 0.52,
+   "ytd": 8.51
+  },
+  {
+   "name": "경기소비재",
+   "en": "Consumer Cyclical",
+   "ticker": "XLY",
+   "price": 121.27,
+   "day": -0.12,
+   "ytd": 1.56
+  },
+  {
+   "name": "소재",
+   "en": "Basic Materials",
+   "ticker": "XLB",
+   "price": 51.52,
+   "day": -0.35,
+   "ytd": 13.61
+  },
+  {
+   "name": "커뮤니케이션",
+   "en": "Communication Services",
+   "ticker": "XLC",
+   "price": 110.47,
+   "day": -0.38,
+   "ytd": -6.16
+  },
+  {
+   "name": "기술",
+   "en": "Technology",
+   "ticker": "XLK",
+   "price": 164.34,
+   "day": -0.73,
+   "ytd": 14.15
   }
  ],
  "stocks": {
@@ -97,58 +97,58 @@
    "label": "많이 거래",
    "rows": [
     {
-     "symbol": "ANT",
-     "name": "Anthropic, PBC",
-     "price": 106.45,
-     "chg": 15.86,
-     "volume": 376763309,
-     "cap": 1422879096832,
-     "pe": null
-    },
-    {
-     "symbol": "RIG",
-     "name": "Transocean",
-     "price": 5.08,
-     "chg": -1.93,
-     "volume": 267391393,
-     "cap": 5673963520,
-     "pe": 11.8
-    },
-    {
      "symbol": "NVDA",
      "name": "NVIDIA",
-     "price": 152.55,
-     "chg": 1.37,
-     "volume": 279804220,
-     "cap": 3683624943616,
-     "pe": 16.4
+     "price": 151.76,
+     "chg": -2.98,
+     "volume": 112532495,
+     "cap": 3664548462592,
+     "pe": 15.9
     },
     {
-     "symbol": "GRAB",
-     "name": "Grab Holdings",
-     "price": 2.86,
-     "chg": -0.35,
-     "volume": 134970706,
-     "cap": 11545819136,
-     "pe": 28.6
-    },
-    {
-     "symbol": "INTC",
-     "name": "Intel",
-     "price": 59.2,
-     "chg": 3.14,
-     "volume": 124868112,
-     "cap": 314648002560,
+     "symbol": "ANT",
+     "name": "Anthropic, PBC Class A Common Stock",
+     "price": 109.03,
+     "chg": -1.56,
+     "volume": 79937075,
+     "cap": 1457365057536,
      "pe": null
+    },
+    {
+     "symbol": "AES",
+     "name": "The AES",
+     "price": 15.04,
+     "chg": 0.07,
+     "volume": 74496917,
+     "cap": 10732012544,
+     "pe": 6.0
     },
     {
      "symbol": "SNDK",
      "name": "Sandisk",
-     "price": 89.83,
-     "chg": 5.24,
-     "volume": 142667243,
-     "cap": 102254829568,
-     "pe": 5.7
+     "price": 89.38,
+     "chg": -4.78,
+     "volume": 68577572,
+     "cap": 101742583808,
+     "pe": 5.5
+    },
+    {
+     "symbol": "RKT",
+     "name": "Rocket Companies",
+     "price": 15.61,
+     "chg": 3.55,
+     "volume": 54828486,
+     "cap": 44285374464,
+     "pe": null
+    },
+    {
+     "symbol": "INTC",
+     "name": "Intel",
+     "price": 60.49,
+     "chg": -3.28,
+     "volume": 48634479,
+     "cap": 321504346112,
+     "pe": null
     }
    ]
   },
@@ -156,58 +156,58 @@
    "label": "상승",
    "rows": [
     {
+     "symbol": "MAAS",
+     "name": "Maase",
+     "price": 12.15,
+     "chg": 20.06,
+     "volume": 27923,
+     "cap": 5372977664,
+     "pe": null
+    },
+    {
+     "symbol": "NWL",
+     "name": "Newell Brands",
+     "price": 7.03,
+     "chg": 19.88,
+     "volume": 14437967,
+     "cap": 2992649984,
+     "pe": null
+    },
+    {
+     "symbol": "ARGX",
+     "name": "argenx",
+     "price": 1145.96,
+     "chg": 16.13,
+     "volume": 729178,
+     "cap": 72065236992,
+     "pe": 40.1
+    },
+    {
      "symbol": "SMMT",
      "name": "Summit Therapeutics",
-     "price": 20.41,
-     "chg": 92.0,
-     "volume": 62980250,
-     "cap": 16323181568,
+     "price": 26.82,
+     "chg": 14.2,
+     "volume": 14623324,
+     "cap": 21445668864,
      "pe": null
     },
     {
-     "symbol": "NLST",
-     "name": "Netlist",
-     "price": 5.55,
-     "chg": 33.41,
-     "volume": 1743247,
-     "cap": 2153630976,
-     "pe": 22.2
-    },
-    {
-     "symbol": "LIND",
-     "name": "Lindblad Expeditions Holdings",
-     "price": 40.56,
-     "chg": 24.84,
-     "volume": 13603167,
-     "cap": 2661638656,
+     "symbol": "USAR",
+     "name": "USA Rare Earth",
+     "price": 8.17,
+     "chg": 12.08,
+     "volume": 18646146,
+     "cap": 3066363904,
      "pe": null
     },
     {
-     "symbol": "BE",
-     "name": "Bloom Energy",
-     "price": 192.42,
-     "chg": 18.03,
-     "volume": 25164460,
-     "cap": 56890261504,
-     "pe": 116.6
-    },
-    {
-     "symbol": "ANT",
-     "name": "Anthropic, PBC",
-     "price": 106.45,
-     "chg": 15.86,
-     "volume": 376763309,
-     "cap": 1422879096832,
-     "pe": null
-    },
-    {
-     "symbol": "VSAT",
-     "name": "Viasat",
-     "price": 73.82,
-     "chg": 14.27,
-     "volume": 2883771,
-     "cap": 10274974720,
-     "pe": null
+     "symbol": "CHA",
+     "name": "Chagee Holdings",
+     "price": 13.07,
+     "chg": 11.22,
+     "volume": 1211532,
+     "cap": 2493276672,
+     "pe": 12.2
     }
    ]
   },
@@ -215,57 +215,57 @@
    "label": "하락",
    "rows": [
     {
-     "symbol": "MAAS",
-     "name": "Maase",
-     "price": 10.13,
-     "chg": -8.98,
-     "volume": 23550,
-     "cap": 4479692288,
+     "symbol": "MDB",
+     "name": "MongoDB",
+     "price": 278.81,
+     "chg": -17.02,
+     "volume": 4197972,
+     "cap": 22459914240,
+     "pe": 376.8
+    },
+    {
+     "symbol": "M",
+     "name": "Macy's",
+     "price": 21.06,
+     "chg": -15.01,
+     "volume": 17345707,
+     "cap": 5500379648,
+     "pe": 7.7
+    },
+    {
+     "symbol": "ALAB",
+     "name": "Astera Labs",
+     "price": 200.78,
+     "chg": -11.29,
+     "volume": 4746647,
+     "cap": 35092746240,
+     "pe": 79.4
+    },
+    {
+     "symbol": "ARE",
+     "name": "Alexandria Real Estate Equities",
+     "price": 39.89,
+     "chg": -9.24,
+     "volume": 1903680,
+     "cap": 6947441664,
      "pe": null
     },
     {
-     "symbol": "BBWI",
-     "name": "Bath & Body Works",
-     "price": 18.7,
-     "chg": -8.65,
-     "volume": 12625881,
-     "cap": 3699323136,
-     "pe": 5.2
+     "symbol": "SWKS",
+     "name": "Skyworks Solutions",
+     "price": 77.3,
+     "chg": -8.36,
+     "volume": 1193728,
+     "cap": 18153539584,
+     "pe": 67.8
     },
     {
-     "symbol": "URBN",
-     "name": "Urban Outfitters",
-     "price": 72.69,
-     "chg": -8.61,
-     "volume": 2658851,
-     "cap": 6226701824,
-     "pe": 10.9
-    },
-    {
-     "symbol": "DKS",
-     "name": "DICK'S Sporting Goods",
-     "price": 150.55,
-     "chg": -8.43,
-     "volume": 7044302,
-     "cap": 13387893760,
-     "pe": 14.7
-    },
-    {
-     "symbol": "BZ",
-     "name": "Kanzhun",
-     "price": 14.09,
-     "chg": -7.58,
-     "volume": 8882726,
-     "cap": 6162267648,
-     "pe": 12.8
-    },
-    {
-     "symbol": "BFAM",
-     "name": "Bright Horizons Family Solutions",
-     "price": 49.45,
-     "chg": -7.34,
-     "volume": 1443467,
-     "cap": 2370189824,
+     "symbol": "DNTH",
+     "name": "Dianthus Therapeutics",
+     "price": 90.83,
+     "chg": -7.63,
+     "volume": 1999605,
+     "cap": 5114883584,
      "pe": null
     }
    ]
@@ -273,94 +273,94 @@
  },
  "topLosers": [
   {
-   "symbol": "MAAS",
-   "name": "Maase",
-   "price": 10.13,
-   "chg": -8.98,
-   "volume": 23550,
-   "cap": 4479692288,
-   "pe": null
+   "symbol": "MDB",
+   "name": "MongoDB",
+   "price": 278.81,
+   "chg": -17.02,
+   "volume": 4197972,
+   "cap": 22459914240,
+   "pe": 376.8
   },
   {
-   "symbol": "BBWI",
-   "name": "Bath & Body Works",
-   "price": 18.7,
-   "chg": -8.65,
-   "volume": 12625881,
-   "cap": 3699323136,
-   "pe": 5.2
-  },
-  {
-   "symbol": "URBN",
-   "name": "Urban Outfitters",
-   "price": 72.69,
-   "chg": -8.61,
-   "volume": 2658851,
-   "cap": 6226701824,
-   "pe": 10.9
-  },
-  {
-   "symbol": "DKS",
-   "name": "DICK'S Sporting Goods",
-   "price": 150.55,
-   "chg": -8.43,
-   "volume": 7044302,
-   "cap": 13387893760,
-   "pe": 14.7
-  },
-  {
-   "symbol": "BZ",
-   "name": "Kanzhun",
-   "price": 14.09,
-   "chg": -7.58,
-   "volume": 8882726,
-   "cap": 6162267648,
-   "pe": 12.8
-  },
-  {
-   "symbol": "BFAM",
-   "name": "Bright Horizons Family Solutions",
-   "price": 49.45,
-   "chg": -7.34,
-   "volume": 1443467,
-   "cap": 2370189824,
-   "pe": null
-  },
-  {
-   "symbol": "UTHR",
-   "name": "United Therapeutics",
-   "price": 554.35,
-   "chg": -7.26,
-   "volume": 850358,
-   "cap": 23609059328,
-   "pe": 20.9
-  },
-  {
-   "symbol": "NSIT",
-   "name": "Insight Enterprises",
-   "price": 150.27,
-   "chg": -7.18,
-   "volume": 1049509,
-   "cap": 4329348096,
-   "pe": 25.4
-  },
-  {
-   "symbol": "TTAN",
-   "name": "ServiceTitan",
-   "price": 73.04,
-   "chg": -6.86,
-   "volume": 2988092,
-   "cap": 7046016000,
-   "pe": null
-  },
-  {
-   "symbol": "MBIN",
-   "name": "Merchants Bancorp",
-   "price": 46.81,
-   "chg": -6.57,
-   "volume": 323969,
-   "cap": 2150468864,
+   "symbol": "M",
+   "name": "Macy's",
+   "price": 21.06,
+   "chg": -15.01,
+   "volume": 17345707,
+   "cap": 5500379648,
    "pe": 7.7
+  },
+  {
+   "symbol": "ALAB",
+   "name": "Astera Labs",
+   "price": 200.78,
+   "chg": -11.29,
+   "volume": 4746647,
+   "cap": 35092746240,
+   "pe": 79.4
+  },
+  {
+   "symbol": "ARE",
+   "name": "Alexandria Real Estate Equities",
+   "price": 39.89,
+   "chg": -9.24,
+   "volume": 1903680,
+   "cap": 6947441664,
+   "pe": null
+  },
+  {
+   "symbol": "SWKS",
+   "name": "Skyworks Solutions",
+   "price": 77.3,
+   "chg": -8.36,
+   "volume": 1193728,
+   "cap": 18153539584,
+   "pe": 67.8
+  },
+  {
+   "symbol": "DNTH",
+   "name": "Dianthus Therapeutics",
+   "price": 90.83,
+   "chg": -7.63,
+   "volume": 1999605,
+   "cap": 5114883584,
+   "pe": null
+  },
+  {
+   "symbol": "GRFS",
+   "name": "Grifols",
+   "price": 7.16,
+   "chg": -7.02,
+   "volume": 1006868,
+   "cap": 4870056960,
+   "pe": 8.4
+  },
+  {
+   "symbol": "XPEV",
+   "name": "XPeng",
+   "price": 8.22,
+   "chg": -6.7,
+   "volume": 6393097,
+   "cap": 7874568704,
+   "pe": null
+  },
+  {
+   "symbol": "BSP",
+   "name": "Bending Spoons S.p.A",
+   "price": 42.16,
+   "chg": -6.75,
+   "volume": 1545573,
+   "cap": 27688122368,
+   "pe": 93.7
+  },
+  {
+   "symbol": "NTAP",
+   "name": "NetApp",
+   "price": 168.09,
+   "chg": -6.48,
+   "volume": 1797051,
+   "cap": 33015091200,
+   "pe": 22.3
   }
  ]
 }
