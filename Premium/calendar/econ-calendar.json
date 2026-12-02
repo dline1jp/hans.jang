@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 19:49 KST",
+ "updated": "2026-12-03 02:26 KST",
  "source": "TradingView 경제 캘린더 · 미국 ★★★",
  "weeks": [
   {
@@ -17,7 +17,7 @@
      "title": "ISM Manufacturing PMI",
      "name": "ISM 제조업 PMI",
      "period": "2026.11",
-     "actual": "",
+     "actual": "55.4",
      "forecast": "55",
      "previous": "55.5",
      "stars": 3,
@@ -33,9 +33,9 @@
      "title": "JOLTs Job Openings",
      "name": "JOLTs 구인건수",
      "period": "2026.10",
-     "actual": "",
+     "actual": "7.739M",
      "forecast": "7.45M",
-     "previous": "7.523M",
+     "previous": "7.525M",
      "stars": 3,
      "link": "https://www.tradingview.com/symbols/ECONOMICS-USJO/"
     },
@@ -137,7 +137,7 @@
      "name": "연준 기준금리",
      "period": "2026.12.9",
      "actual": "",
-     "forecast": "",
+     "forecast": "4.25%",
      "previous": "",
      "stars": 3,
      "link": "https://www.tradingview.com/symbols/ECONOMICS-USINTR/"
