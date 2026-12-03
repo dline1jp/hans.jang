@@ -806,6 +806,616 @@
   }
 })();
 </script>
+<style id="nx-css">
+  /* 돈 될 수 있는 새이슈 · 새기술 — 미국 주요 경제일정 아래 (한스장 타점 다크 테마) */
+  .nx { max-width: 1100px; margin: 26px auto 6px; background: #111; color: #fff; border-radius: 12px; padding: 0 12px 8px; }
+  .nx h2 { margin: 4px 0 4px; font-size: 26px; line-height: 1.3; color: #FFFFE0; text-align: center; }
+  .nx-sub { margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: #aaa; text-align: center; word-break: keep-all; }
+  .nx-sub b { color: #ffd76a; font-weight: 700; }
+  .nx-toolbar { display: flex; align-items: center; justify-content: center; gap: 8px 12px; flex-wrap: wrap; margin: 0 0 4px; }
+  .nx-tr { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border: 1px solid #444; border-radius: 999px; background: #171717; color: #cfcfcf; font-size: 13px; font-weight: 700; cursor: pointer; user-select: none; }
+  .nx-tr input { width: 16px; height: 16px; margin: 0; accent-color: #3C9DDE; cursor: pointer; }
+  .nx-tr.on { border-color: #3C9DDE; color: #8ec8ff; }
+  .nx-stamp { font-size: 12px; color: #8f8f8f; }
+  .nx-cloud { position: relative; width: 100%; height: 520px; margin: 0 auto; overflow: hidden; }
+  .nx-word { position: absolute; margin: 0; padding: 0; border: 0; background: transparent; font-weight: 800; line-height: 1.05; white-space: nowrap; cursor: pointer; user-select: none; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); -webkit-tap-highlight-color: transparent; }
+  .nx-word.on { text-decoration: underline; text-underline-offset: 6px; }
+  .nx-word:hover { filter: brightness(1.15); }
+  .nx-rank { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 2px 0 10px; padding: 0; list-style: none; }
+  .nx-rank button { min-height: 34px; padding: 0 11px; border: 2px solid #3a3a3a; border-radius: 10px; background: #171717; color: #dcdcdc; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .nx-rank button:hover { border-color: #555; }
+  .nx-rank button.on { border-color: #ffd76a; color: #ffd76a; }
+  .nx-rank i { font-style: normal; margin-left: 4px; color: #8ec8ff; }
+  .nx-panel { background: #171717; border: 1px solid #444; border-radius: 14px; padding: 12px 14px 14px; }
+  .nx-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 8px; }
+  .nx-head h3 { margin: 0; font-size: 19px; line-height: 1.3; color: #ffd76a; }
+  .nx-head .nx-en { font-size: 12px; font-weight: 700; color: #8f8f8f; }
+  .nx-badge { margin-left: auto; padding: 3px 10px; border-radius: 999px; background: #2d2a1c; color: #ffd76a; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .nx-badge.hot { background: #33161a; color: #ff8a8a; }
+  .nx-badge.new { background: #16301f; color: #7dcea0; }
+  .nx-why { margin: 0 0 11px; font-size: 14.5px; line-height: 1.6; color: #ddd; word-break: keep-all; }
+  .nx-block { margin: 0 0 11px; }
+  .nx-block h4 { display: flex; align-items: baseline; gap: 6px; margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: #D8C0FF; letter-spacing: .2px; }
+  .nx-block h4 span { font-size: 11px; font-weight: 700; color: #777; }
+  .nx-money { margin: 0; padding: 0 0 0 17px; list-style: disc; }
+  .nx-money li { font-size: 13.5px; line-height: 1.65; color: #ddd; word-break: keep-all; }
+  .nx-money li b { color: #fff; }
+  .nx-tickers { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .nx-tickers a { display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 10px; border: 1px solid #3a3a3a; border-radius: 9px; background: #0f0f0f; color: #eee; font-size: 13px; font-weight: 700; text-decoration: none; }
+  .nx-tickers a:hover, .nx-tickers a:focus-visible { border-color: #3C9DDE; background: #101c26; color: #8ec8ff; }
+  .nx-tickers b { font-size: 11.5px; font-weight: 700; color: #8f8f8f; }
+  .nx-tickers a:hover b { color: #8ec8ff; }
+  .nx-news { margin: 0; padding: 0; list-style: none; }
+  .nx-news li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 8px 0; border-top: 1px dashed #333; }
+  .nx-news li:first-child { border-top: 0; padding-top: 0; }
+  .nx-news a.nx-t { font-size: 13.5px; line-height: 1.5; color: #8ec8ff; text-decoration: none; word-break: keep-all; }
+  .nx-news a.nx-t:hover, .nx-news a.nx-t:focus-visible { color: #ffd76a; text-decoration: underline; }
+  .nx-news .nx-src { font-size: 11.5px; font-weight: 700; color: #9a9a9a; }
+  .nx-news .nx-tag { padding: 1px 7px; border-radius: 999px; background: #101c26; color: #8ec8ff; font-size: 10.5px; font-weight: 700; }
+  .nx-news a.nx-orig { font-size: 11.5px; color: #7d7d7d; text-decoration: underline; }
+  .nx-news a.nx-orig:hover { color: #bbb; }
+  .nx-more { display: inline-flex; align-items: center; gap: 5px; margin: 2px 0 0; padding: 7px 12px; border: 1px solid #3C9DDE; border-radius: 9px; background: #101c26; color: #8ec8ff; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+  .nx-more:hover { background: #12263a; color: #ffd76a; border-color: #ffd76a; }
+  .nx-risk { margin: 12px 0 0; padding: 9px 11px; border-left: 3px solid #5c4030; border-radius: 8px; background: #1c100c; color: #c9b3a5; font-size: 12.5px; line-height: 1.6; word-break: keep-all; }
+  .nx-risk b { color: #ffb38a; }
+  .nx-foot { margin: 10px 0 0; font-size: 11.5px; line-height: 1.6; color: #8f8f8f; text-align: center; word-break: keep-all; }
+  .nx-empty { margin: 0; padding: 16px 0; font-size: 13px; color: #999; text-align: center; }
+  @media (max-width: 800px) {
+    .nx { margin: 20px auto 4px; padding: 0 8px 6px; }
+    .nx h2 { font-size: 20px; }
+    .nx-sub { font-size: 12px; }
+    .nx-cloud { height: 420px; }
+    .nx-panel { padding: 10px 11px 12px; border-radius: 12px; }
+    .nx-head h3 { font-size: 16.5px; }
+    .nx-why { font-size: 13.5px; }
+    .nx-money li { font-size: 13px; }
+    .nx-news a.nx-t { font-size: 13px; }
+    .nx-badge { margin-left: 0; }
+  }
+</style>
+<section class="nx" aria-labelledby="nx-title">
+  <h2 id="nx-title">돈 될 수 있는 새이슈 · 새기술</h2>
+  <p class="nx-sub">세상을 놀라게 한 뉴스가 그대로 돈이 된 사례를 모았습니다. <b>단어를 누르면</b> 왜 돈이 되는지 · 어떤 종목이 움직였는지 · 근거 기사가 나옵니다. 기사는 누르면 <b>한국어로 자동 번역</b>됩니다.</p>
+  <div class="nx-toolbar">
+    <label class="nx-tr on" id="nx-tr-wrap" for="nx-tr"><input type="checkbox" id="nx-tr" checked> 기사 링크 자동번역</label>
+    <span class="nx-stamp" id="nx-stamp"></span>
+  </div>
+  <div class="nx-cloud" id="nx-cloud"></div>
+  <ul class="nx-rank" id="nx-rank"></ul>
+  <div class="nx-panel" id="nx-panel"><p class="nx-empty">테마를 불러오는 중입니다.</p></div>
+  <p class="nx-foot">기사 원문은 각 언론사 것이며, 누르면 한스장 번역 리더에서 한국어 본문으로 열립니다. · 테마는 직접 고르고 기사만 자동으로 모읍니다. · 매수·매도 추천이 아닙니다.</p>
+</section>
+<script>
+/* ── 돈 될 수 있는 새이슈 · 새기술 : 테마 자료 ─────────────────────────────
+   테마를 추가하려면 아래 themes 목록에 한 덩어리만 복사해서 넣으면 됩니다.
+   label = 구름에 뜨는 짧은 이름, heat = 글자 크기(1~10), news.u = 원문 기사 주소 */
+var NX_DATA = {
+  updated: "2026-12-04",
+  themes: [
+    {
+      id: "ai-hack",
+      label: "AI 해킹",
+      title: "AI 해킹 · AI 보안",
+      en: "AI cyberattack",
+      heat: 10,
+      badge: "돈이 몰린 곳",
+      why: "AI가 암호를 뚫을 수 있다는 경고 한 줄에 비트코인은 급락하고 보안주는 하루 만에 두 자릿수로 뛰었습니다. 공포가 곧 예산이 되는 구조입니다.",
+      money: [
+        "<b>뚫린 뒤에 산다</b> — AI 공격이 실제 피해로 확인될 때마다 기업 보안 예산은 늦게라도 급히 늘어납니다.",
+        "<b>규제가 매출을 만든다</b> — 정부·빅테크가 암호 전환(양자내성)을 권고하면 몇 년치 교체 수요가 한꺼번에 몰립니다.",
+        "<b>방어와 공격 양쪽</b> — 제로트러스트·보안 SW와 함께, 공격 시나리오를 파는 AI 기업도 같이 재평가됩니다."
+      ],
+      tickers: [["CRWD", "크라우드스트라이크"], ["PANW", "팔로알토네트웍스"], ["ZS", "지스케일러"], ["FTNT", "포티넷"], ["PLTR", "팔란티어"], ["053800", "안랩"], ["263860", "지니언스"]],
+      news: [
+        { t: "Can AI crack Bitcoin? Anthropic breakthrough triggers crypto alarm", u: "https://www.msn.com/en-us/technology/cryptocurrencies/can-ai-crack-bitcoin-anthropic-breakthrough-triggers-crypto-alarm/ar-AA2iMFl1", s: "MSN", d: "2026-12-03" },
+        { t: "Cybersecurity Stocks Surge As Apple, Google And Other Tech Giants Back Encryption Upgrades Amid AI Threats", u: "https://finance.yahoo.com/technology/ai/articles/cybersecurity-stocks-surge-apple-google-110956772.html", s: "Yahoo Finance", d: "2026-12-03" },
+        { t: "AI encryption threat lifts cybersecurity stocks, hammers crypto", u: "https://biz.heraldcorp.com/article/10958748", s: "코리아헤럴드", d: "2026-12-03" }
+      ],
+      q: "AI 해킹 비트코인 보안주",
+      risk: "공포로 오른 종목은 뉴스가 잦아들면 되돌림이 빠릅니다. 실제 수주·실적으로 확인되기 전 추격매수는 위험합니다."
+    },
+    {
+      id: "quantum",
+      label: "양자컴퓨터",
+      title: "양자컴퓨터 · 양자내성암호",
+      en: "quantum & PQC",
+      heat: 8,
+      badge: "신규",
+      why: "‘암호가 뚫릴 수 있다’가 이론에서 현실로 넘어온 순간, 양자컴퓨터와 양자내성암호(PQC)가 동시에 다시 계산되기 시작했습니다.",
+      money: [
+        "<b>교체 수요</b> — 지금 쓰는 RSA·ECC를 갈아엎는 작업이 시작되면 보안·반도체·SW 전방에 수년짜리 수요가 생깁니다.",
+        "<b>표준이 먼저 움직인다</b> — 정부 조달과 PQC 표준에 이름을 올린 기업이 초기 물량을 가져갑니다.",
+        "<b>뉴스 탄력이 크다</b> — 아직 매출이 작아서 발표 한 건에 지수보다 몇 배로 움직입니다."
+      ],
+      tickers: [["IONQ", "아이온큐"], ["RGTI", "리게티"], ["QBTS", "디웨이브"], ["IBM", "아이비엠"]],
+      news: [
+        { t: "Quantum, security stocks rally as crypto shares sink on encryption warning", u: "https://finance.yahoo.com/technology/ai/articles/quantum-security-stocks-rally-crypto-120347180.html", s: "Yahoo Finance", d: "2026-12-03" },
+        { t: "Encryption panic proves quantum is no longer theory—and lights a fire under the stocks", u: "https://www.msn.com/en-us/news/other/encryption-panic-proves-quantum-is-no-longer-theory-and-lights-a-fire-under-the-stocks/ar-AA2iN3hQ", s: "MSN", d: "2026-12-03" }
+      ],
+      q: "양자컴퓨터 양자내성암호",
+      risk: "매출이 아직 작은 테마입니다. 주가가 아니라 계약·수주 공시로 확인해야 합니다."
+    },
+    {
+      id: "power",
+      label: "AI 전력",
+      title: "AI 전력 · 전력기기",
+      en: "AI power demand",
+      heat: 9,
+      badge: "진행중",
+      why: "AI 성능보다 먼저 막히는 것이 전기입니다. 데이터센터 증설 발표가 곧 변압기·전선·발전설비 수주로 이어집니다.",
+      money: [
+        "<b>리드타임이 곧 가격</b> — 변압기·차단기 납기가 몇 년으로 늘어 가격 결정력이 공급자에게 넘어갔습니다.",
+        "<b>계통 접속이 병목</b> — 전력망 접속 대기열이 길어져, 이미 붙어 있는 사업자와 장비사가 이깁니다.",
+        "<b>한국 3사의 달러 수주</b> — 미국·중동 수출 비중이 커서 수주잔고가 그대로 실적이 됩니다."
+      ],
+      tickers: [["GEV", "GE버노바"], ["ETN", "이튼"], ["VRT", "버티브"], ["PWR", "콴타서비스"], ["267260", "HD현대일렉트릭"], ["010120", "LS ELECTRIC"], ["062040", "산일전기"]],
+      news: [
+        { t: "GE Vernova vs. Eaton: Which electrification stock has the stronger backlog?", u: "https://www.msn.com/en-us/technology/tech-companies/ge-vernova-vs-eaton-which-electrification-stock-has-the-stronger-backlog/ar-AA2iOWPK", s: "MSN", d: "2026-12-03" },
+        { t: "AI data centers drive power demand: 3 stocks to watch in 2027", u: "https://www.msn.com/en-us/money/general/ai-data-centers-drive-power-demand-3-stocks-to-watch-in-2027/ar-AA2iNR59", s: "MSN", d: "2026-12-03" }
+      ],
+      q: "AI 데이터센터 전력 변압기",
+      risk: "전력 테마는 금리와 설비투자 사이클에 민감합니다. 수주잔고 추이를 분기마다 확인하세요."
+    },
+    {
+      id: "memory",
+      label: "HBM 메모리",
+      title: "HBM · 메모리 슈퍼사이클",
+      en: "HBM & memory",
+      heat: 9,
+      badge: "진행중",
+      why: "AI 학습용 GPU 옆에는 HBM이 붙습니다. GPU가 팔릴수록 HBM 가격과 장기 계약이 같이 올라갑니다.",
+      money: [
+        "<b>과점 + 한정 CAPA</b> — 3사 과점에 생산능력이 묶여 있어 판가 인상이 그대로 이익이 됩니다.",
+        "<b>공급 부족 전이</b> — HBM 라인을 돌리느라 범용 D램·낸드까지 가격이 같이 밀려 올라갑니다.",
+        "<b>한국이 1·2위</b> — 삼성전자·SK하이닉스가 글로벌 1·2위라 환율까지 겹쳐 실적 레버리지가 가장 직접적입니다."
+      ],
+      tickers: [["000660", "SK하이닉스"], ["005930", "삼성전자"], ["MU", "마이크론"], ["042700", "한미반도체"]],
+      news: [
+        { t: "Analysts differ on how long AI-driven memory chip boom will last", u: "https://biz.chosun.com/en/en-it/2026/11/30/G7UWFTCI75AJ7EXP6HPZXXNLXQ/", s: "조선비즈", d: "2026-11-30" },
+        { t: "Better Memory Stock: SK Hynix vs. Micron", u: "https://www.fool.com/investing/2026/10/23/better-memory-stock-sk-hynix-vs-micron/", s: "Motley Fool", d: "2026-10-23" }
+      ],
+      q: "HBM 메모리 가격",
+      risk: "메모리는 사이클 산업입니다. ‘이번엔 다르다’가 나올 때가 고점 논쟁의 시작입니다."
+    },
+    {
+      id: "cooling",
+      label: "액침냉각",
+      title: "데이터센터 냉각 · 액침",
+      en: "liquid cooling",
+      heat: 6,
+      badge: "관찰",
+      why: "전기를 더 넣을 수 없으면 열을 빼는 방식부터 바꿔야 합니다. 공랭에서 액침·수랭으로 넘어가는 교체 수요입니다.",
+      money: [
+        "<b>랙당 전력이 급증</b> — GPU 밀도가 올라가 공랭으로는 물리적 한계 → 냉각 장비 단가가 비싸집니다.",
+        "<b>규제가 예산을 만든다</b> — 물·전력 사용 규제가 강한 지역일수록 폐열 회수·냉각 솔루션에 예산이 먼저 붙습니다.",
+        "<b>밸류체인이 넓다</b> — 장비·배관·냉매·모니터링까지 중소형 부품사도 물량이 붙습니다."
+      ],
+      tickers: [["VRT", "버티브"], ["MOD", "모딘"], ["JCI", "존슨컨트롤즈"]],
+      news: [
+        { t: "Schneider Electric and Veolia Target Liquid Cooling Challenges in AI Data Centers", u: "https://www.contractormag.com/technology/news/55422692/schneider-electric-and-veolia-target-liquid-cooling-challenges-in-ai-data-centers", s: "Contractor Magazine", d: "2026-12-01" },
+        { t: "Why AI Data Centers Demand an Integrated Power and Cooling Strategy", u: "https://www.datacenterfrontier.com/sponsored/article/55421094/why-ai-data-centers-demand-an-integrated-power-and-cooling-strategy", s: "Data Center Frontier", d: "2026-11-29" }
+      ],
+      q: "액침냉각 데이터센터 냉각",
+      risk: "대형 프로젝트 물량은 버티브 같은 소수 강자에 몰립니다. 테마 전체가 아니라 수주가 확인된 기업만 보세요."
+    },
+    {
+      id: "humanoid",
+      label: "휴머노이드",
+      title: "휴머노이드 로봇",
+      en: "humanoid robots",
+      heat: 7,
+      badge: "진행중",
+      why: "로봇이 전시용에서 양산 라인으로 넘어가는 구간입니다. 완성품보다 감속기·액추에이터 같은 부품사가 먼저 숫자를 냅니다.",
+      money: [
+        "<b>부품이 먼저 팔린다</b> — 감속기·모터·센서는 로봇 1대당 여러 개가 들어가 물량이 배수로 늘어납니다.",
+        "<b>첫 고객은 자기 공장</b> — 자동차·가전 공장의 파일럿 발주가 곧 매출로 잡힙니다.",
+        "<b>전시회마다 다시 뜬다</b> — CES 같은 이벤트 전후로 테마가 반복해서 깨어나는 뉴스 민감도가 있습니다."
+      ],
+      tickers: [["TSLA", "테슬라"], ["277810", "레인보우로보틱스"], ["108490", "로보티즈"], ["005930", "삼성전자"]],
+      news: [
+        { t: "Robot stocks surge as Samsung Electronics prepares to unveil humanoid at CES 2027", u: "https://biz.heraldcorp.com/article/10954135", s: "코리아헤럴드", d: "2026-11-30" },
+        { t: "Xpeng’s $45,000 robots could reportedly steal the profit show from cars", u: "https://www.msn.com/en-us/autos/general/xpev-stock-in-focus-xpeng-s-45-000-robots-could-reportedly-steal-the-profit-show-from-cars/ar-AA2iAJRe", s: "MSN", d: "2026-11-30" }
+      ],
+      q: "휴머노이드 로봇 부품",
+      risk: "양산 시점이 계속 미뤄지는 테마입니다. ‘발표’와 ‘출하’를 꼭 구분하세요."
+    },
+    {
+      id: "robotaxi",
+      label: "로보택시",
+      title: "로보택시 · 자율주행",
+      en: "robotaxi",
+      heat: 7,
+      badge: "진행중",
+      why: "운전기사 없는 차가 한 도시에서 ‘돈 버는 단위’로 증명되면, 차량 1대당 매출로 기업가치를 다시 계산하게 됩니다.",
+      money: [
+        "<b>허가가 매출 상한</b> — 도시별 운행 허가가 풀릴 때마다 매출 상한이 같이 열립니다.",
+        "<b>어디에 서 있느냐</b> — 차를 만들면 원가, 라이다·칩을 팔면 부품, 앱을 쥐면 플랫폼 수수료로 수익 구조가 갈립니다.",
+        "<b>이기면 독점</b> — 한 도시를 먹으면 가격 결정력이 생겨 이익률이 빠르게 올라갑니다."
+      ],
+      tickers: [["TSLA", "테슬라"], ["GOOGL", "알파벳(웨이모)"], ["MBLY", "모빌아이"]],
+      news: [
+        { t: "Robotaxi Fleet ‘Key Reason’ Tesla Will Command Premium In SpaceX Merger: BofA", u: "https://www.investors.com/news/tesla-spacex-merger-robotaxi-fleet-cybercab-waymo/", s: "Investor's Business Daily", d: "2026-12-01" },
+        { t: "Tesla’s Texas Robotaxi Fleet Tops Waymo: Should You Get Bullish?", u: "https://finance.yahoo.com/markets/stocks/articles/teslas-texas-robotaxi-fleet-tops-113800730.html", s: "Yahoo Finance", d: "2026-11-12" }
+      ],
+      q: "로보택시 자율주행",
+      risk: "사고 한 건이 규제 중단으로 번질 수 있습니다. 도시별 운행 허가 뉴스를 추적하세요."
+    },
+    {
+      id: "agents",
+      label: "AI 에이전트",
+      title: "AI 에이전트 · 소프트웨어 과금",
+      en: "AI agents",
+      heat: 7,
+      badge: "관찰",
+      why: "AI가 답변을 넘어 ‘일을 처리’하기 시작하면, 소프트웨어는 사람 수(좌석)가 아니라 처리 건수로 돈을 받게 됩니다.",
+      money: [
+        "<b>과금 체계가 바뀐다</b> — 좌석 과금이 사용량 과금으로 바뀌면 매출 상한이 풀립니다.",
+        "<b>부속 수요</b> — 에이전트를 붙이려면 데이터·권한·감사가 필요해 보안·데이터 인프라가 동반 매출을 얻습니다.",
+        "<b>발표가 곧 이벤트</b> — 가격 개편과 실적 발표 때 단가(ARPU) 변화가 주가를 다시 계산시킵니다."
+      ],
+      tickers: [["MSFT", "마이크로소프트"], ["CRM", "세일즈포스"], ["NOW", "서비스나우"], ["PLTR", "팔란티어"]],
+      news: [
+        { t: "Do software and AI vendors have outsize expectations for customer spending?", u: "https://www.cfo.com/news/do-software-and-ai-vendors-have-outsize-expectations-for-customer-spending/875258/", s: "CFO Dive", d: "2026-11-23" },
+        { t: "Salesforce AI agent pricing: Advanced actions cost 10x standard as shares sink after hours", u: "https://www.msn.com/en-us/news/other/salesforce-ai-agent-pricing-advanced-actions-cost-10x-standard-as-shares-sink-after-hours/ar-AA2iLkuN", s: "MSN", d: "2026-12-03" }
+      ],
+      q: "AI 에이전트 소프트웨어",
+      risk: "사용량 과금은 고객 예산을 넘으면 이탈로 이어집니다. 매출 성장률보다 이익률을 함께 보세요."
+    },
+    {
+      id: "glp1",
+      label: "비만약",
+      title: "비만치료제 · GLP-1 알약",
+      en: "GLP-1 pills",
+      heat: 6,
+      badge: "관찰",
+      why: "주사에서 알약으로 넘어가면 처방 문턱이 확 낮아집니다. 시장이 한 번 더 커지는 구간입니다.",
+      money: [
+        "<b>가격 경쟁 → 처방량 폭발</b> — 알약은 유통이 단순해 가격이 내려가고, 그만큼 처방 건수가 늘어납니다.",
+        "<b>원료·CDMO가 먼저</b> — 경쟁자가 늘면 펩타이드 원료와 위탁생산 수주가 먼저 찹니다.",
+        "<b>적응증 확장</b> — 심혈관·간질환 등으로 승인이 넓어지면 시장 자체가 커집니다."
+      ],
+      tickers: [["LLY", "일라이릴리"], ["NVO", "노보노디스크"], ["PFE", "화이자"]],
+      news: [
+        { t: "Pfizer Is Running 10 Phase 3 Obesity Trials This Year. Here's What a Monthly GLP-1 Could Do for the Stock", u: "https://www.fool.com/investing/2026/12/01/pfizer-is-running-10-phase-3-obesity-trials-this-year-heres-what-a-monthly-glp-1-could-do-for-the-stock/", s: "Motley Fool", d: "2026-12-01" },
+        { t: "Will Wegovy Pill Drive Renewed GLP-1 Growth Momentum for Novo Stock?", u: "https://finance.yahoo.com/healthcare/articles/wegovy-pill-drive-renewed-glp-155600303.html", s: "Yahoo Finance", d: "2026-11-11" }
+      ],
+      q: "비만치료제 GLP-1 알약",
+      risk: "임상 실패와 보험 급여 축소 뉴스에 민감합니다. 승인 일정표를 달력에 두고 보세요."
+    },
+    {
+      id: "stablecoin",
+      label: "스테이블코인",
+      title: "스테이블코인 · 토큰화 예금",
+      en: "stablecoin & tokenized money",
+      heat: 7,
+      badge: "신규",
+      why: "은행 예금이 토큰으로 바뀌면 결제·예치·수탁 수수료의 주인이 바뀝니다. 규제가 명확해질수록 돈이 먼저 들어옵니다.",
+      money: [
+        "<b>법이 정해지면 대형 자금</b> — 은행·카드사가 들어오면 발행 잔고와 예치금이 한 단계 커집니다.",
+        "<b>발행사는 준비금 이자로 번다</b> — 금리가 높을수록 발행사 이익이 커지는 금리 민감 매출 구조입니다.",
+        "<b>거래량에 비례하는 수수료</b> — 결제망·수탁·온체인 인프라는 거래가 늘면 그대로 매출이 됩니다."
+      ],
+      tickers: [["COIN", "코인베이스"], ["CRCL", "서클"], ["V", "비자"]],
+      news: [
+        { t: "BOJ Official Stresses Stablecoin Reserve and Redemption Frameworks", u: "https://www.kucoin.com/news/flash/boj-official-stresses-stablecoin-reserve-and-redemption-frameworks", s: "KuCoin News", d: "2026-11-27" },
+        { t: "Asian stablecoin market grows as Eastern Europe shrinks", u: "https://coingeek.com/asian-stablecoin-market-grows-as-eastern-europe-shrinks/", s: "CoinGeek", d: "2026-11-22" }
+      ],
+      q: "스테이블코인 토큰화",
+      risk: "준비금·환매 리스크가 뉴스로 터지면 테마 전체가 흔들립니다. 발행사별 준비금 구성을 확인하세요."
+    },
+    {
+      id: "nuclear",
+      label: "SMR 원전",
+      title: "SMR · 원전",
+      en: "SMR & nuclear",
+      heat: 8,
+      badge: "진행중",
+      why: "AI 데이터센터가 24시간 전력을 원하면서 원전·SMR이 ‘무탄소 + 안정 공급’ 카드로 다시 부상했습니다.",
+      money: [
+        "<b>전력계약이 현금흐름을 확정</b> — 전력구매계약(PPA)이 붙으면 20~30년 매출이 미리 잠깁니다.",
+        "<b>기자재 발주가 길게 이어진다</b> — 압력용기·터빈 등은 원전 1기당 수년치 매출입니다.",
+        "<b>빅테크가 신용을 보태준다</b> — 빅테크가 직접 계약·지분으로 들어오면 자금조달 리스크가 줄어 재평가됩니다."
+      ],
+      tickers: [["SMR", "뉴스케일"], ["OKLO", "오클로"], ["CEG", "컨스텔레이션"], ["034020", "두산에너빌리티"]],
+      news: [
+        { t: "NuScale Power Is Closing In on a Deal That Could Transform the Small Modular Reactor Industry", u: "https://www.fool.com/investing/2026/09/15/nuscale-power-is-closing-in-on-a-deal-that-could-t/", s: "Motley Fool", d: "2026-09-15" },
+        { t: "Nuclear startup wins local approval for up to 120 small reactors beside data centers", u: "https://www.msn.com/en-us/news/other/nuclear-startup-wins-local-approval-for-up-to-120-small-reactors-beside-data-centers/ar-AA2hoAut", s: "MSN", d: "2026-11-13" }
+      ],
+      q: "SMR 원전 데이터센터",
+      risk: "인허가·건설 지연이 잦은 산업입니다. 수주 공시와 건설 일정이 주가의 핵심 변수입니다."
+    },
+    {
+      id: "space",
+      label: "우주 AI",
+      title: "우주 · 위성 AI 인프라",
+      en: "orbital AI",
+      heat: 8,
+      badge: "신규",
+      why: "지상의 전력·부지가 막히자 데이터센터를 위성으로 올리겠다는 계획이 인허가를 통과했습니다. 병목이 하늘로 옮겨간 것입니다.",
+      money: [
+        "<b>발사체가 병목</b> — 발사 물량이 모자라면 발사 서비스 가격과 수주잔고가 먼저 오릅니다.",
+        "<b>위성 1기마다 부품</b> — 태양전지·안테나·광통신 부품 수요가 위성 대수에 비례해 늘어납니다.",
+        "<b>예산이 바닥을 받친다</b> — 정부·국방 예산이 깔려 있어 수주가 길게 이어집니다."
+      ],
+      tickers: [["RKLB", "로켓랩"], ["ASTS", "AST스페이스모바일"], ["LMT", "록히드마틴"]],
+      news: [
+        { t: "SpaceX Just Got the Green Light to Launch 1 Million AI Satellites. Is It Time to Buy the Stock?", u: "https://www.fool.com/investing/2026/12/01/spacex-just-got-the-green-light-to-launch-1-million-ai-satellites-is-it-time-to-buy-the-stock/", s: "Motley Fool", d: "2026-12-01" },
+        { t: "Rocket Lab Rises 5%, AST SpaceMobile Advances 4% as Space Stocks Extend a Weeklong Rally; SpaceX Dips", u: "https://247wallst.com/investing/2026/12/03/rocket-lab-and-ast-spacemobile-advance-4-as-space-stocks-extend-a-weeklong-rally-spacex-dips/", s: "24/7 Wall St.", d: "2026-12-03" }
+      ],
+      q: "우주 위성 발사",
+      risk: "발사 실패 한 번에 주가가 크게 흔들립니다. 발사 일정과 자금 조달(증자) 리스크를 함께 보세요."
+    },
+    {
+      id: "chips",
+      label: "칩 수출규제",
+      title: "AI 칩 수출규제",
+      en: "chip export controls",
+      heat: 6,
+      badge: "관찰",
+      why: "막을수록 가격은 오르고 대체 공급망이 뜹니다. 규제 헤드라인이 곧 주가 이벤트가 되는 테마입니다.",
+      money: [
+        "<b>고가 제품 비중 상승</b> — 중국향이 막히면 동맹국향 최신 칩으로 옮겨가며 마진이 방어됩니다.",
+        "<b>단속이 만드는 특수</b> — 우회 수출 단속은 장비·패키징·검사 기업에 반사이익을 줍니다.",
+        "<b>한국은 메모리·장비</b> — 규제 방향에 따라 HBM·장비 기업의 실적 변동이 커집니다."
+      ],
+      tickers: [["NVDA", "엔비디아"], ["AMD", "AMD"], ["AVGO", "브로드컴"], ["042700", "한미반도체"]],
+      news: [
+        { t: "Nvidia CEO Jensen Huang faces bipartisan grilling over China chip smuggling allegations", u: "https://news.northeastern.edu/2026/12/03/nvidia-chip-smuggling-hearing/", s: "Northeastern Univ.", d: "2026-12-03" },
+        { t: "Nvidia hearing puts AI chip export controls in the spotlight", u: "https://www.wgal.com/article/nvidia-hearing-puts-ai-chip-export-controls-in-the-spotlight/74605191", s: "WGAL", d: "2026-12-03" }
+      ],
+      q: "엔비디아 수출규제",
+      risk: "정책 뉴스는 하루 만에 뒤집힙니다. 헤드라인만 보고 따라가는 매매는 손실이 커질 수 있습니다."
+    }
+  ]
+};
+/* ── 화면 그리기 (핫이슈와 같은 워드클라우드 방식) ───────────────────────── */
+(function () {
+  var THEMES = (NX_DATA && NX_DATA.themes) || [];
+  var COLORS = ["#ffd76a", "#7ec8ff", "#d8c0ff", "#7dcea0", "#ff9b8a", "#ffffff", "#f5c16c", "#9ad1ff"];
+  var STOCK_URL = "https://hansjang.com/Premium/hansjang/stock/index.html?symbol=";
+  var READER_URL = "https://hansjang.com/Premium/news/article.html";
+  var GOOGLE_NEWS = "https://news.google.com/search?q=";
+  var STORE_KEY = "hans_newissue_translate";
+  var autoTranslate = true;
+  var selected = THEMES.length ? THEMES[0].id : "";
+
+  function el(id) { return document.getElementById(id); }
+
+  function esc(text) {
+    return String(text === null || text === undefined ? "" : text).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function themeById(id) {
+    return THEMES.filter(function (theme) { return theme.id === id; })[0];
+  }
+
+  // 자동번역 스위치 — 한 번 정하면 이 브라우저가 기억합니다.
+  function bindSwitch() {
+    var box = el("nx-tr");
+    var wrap = el("nx-tr-wrap");
+    var saved = null;
+    try { saved = window.localStorage.getItem(STORE_KEY); } catch (e) { saved = null; }
+    if (saved === "0") { autoTranslate = false; }
+    if (!box) { return; }
+    box.checked = autoTranslate;
+    if (wrap) { wrap.className = "nx-tr" + (autoTranslate ? " on" : ""); }
+    box.addEventListener("change", function () {
+      autoTranslate = !!box.checked;
+      if (wrap) { wrap.className = "nx-tr" + (autoTranslate ? " on" : ""); }
+      try { window.localStorage.setItem(STORE_KEY, autoTranslate ? "1" : "0"); } catch (e) { }
+      drawPanel();
+    });
+  }
+
+  // 자동번역이 켜져 있으면 기사 주소를 한스장 번역 리더로 바꿔 줍니다.
+  function newsHref(item) {
+    if (!autoTranslate) { return item.u; }
+    return READER_URL + "?u=" + encodeURIComponent(item.u) + "&t=" + encodeURIComponent(item.t || "");
+  }
+
+  function overlaps(a, b) {
+    return !(a.x + a.w + 10 < b.x || b.x + b.w + 10 < a.x || a.y + a.h + 8 < b.y || b.y + b.h + 8 < a.y);
+  }
+
+  function drawCloud() {
+    var box = el("nx-cloud");
+    if (!box) { return; }
+    box.innerHTML = "";
+    box.style.height = "";
+    var width = box.clientWidth;
+    var height = box.clientHeight;
+    if (!width || !height) { return; }
+    var maxHeat = 1;
+    THEMES.forEach(function (theme) { maxHeat = Math.max(maxHeat, theme.heat || 1); });
+    var maxFont = Math.max(36, Math.min(76, width / 13.5));
+    var placed = [];
+    THEMES.forEach(function (theme, index) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "nx-word" + (theme.id === selected ? " on" : "");
+      btn.textContent = theme.label;
+      btn.style.color = COLORS[index % COLORS.length];
+      btn.style.fontSize = Math.round(22 + Math.sqrt((theme.heat || 1) / maxHeat) * (maxFont - 22)) + "px";
+      btn.addEventListener("click", function () { choose(theme.id); });
+      box.appendChild(btn);
+      var rect = btn.getBoundingClientRect();
+      var w = rect.width;
+      var h = rect.height;
+      var guard = 0;
+      while (w > width - 20 && guard < 20) {
+        var next = parseFloat(btn.style.fontSize) - 3;
+        if (next < 17) { break; }
+        btn.style.fontSize = next + "px";
+        rect = btn.getBoundingClientRect();
+        w = rect.width;
+        h = rect.height;
+        guard += 1;
+      }
+      var spot = null;
+      // 1) 가운데에서 바깥으로 도는 나선 탐색 — 핫이슈와 같은 배치
+      for (var step = 0; step < 900 && !spot; step += 1) {
+        var angle = step * 0.42;
+        var radius = step * 1.0;
+        var x = width / 2 + Math.cos(angle) * radius - w / 2;
+        var y = height / 2 + Math.sin(angle) * radius * 0.8 - h / 2;
+        if (x < 2 || y < 2 || x + w > width - 2 || y + h > height - 2) { continue; }
+        var candidate = { x: x, y: y, w: w, h: h };
+        var blocked = placed.some(function (old) { return overlaps(candidate, old); });
+        if (!blocked) { spot = candidate; }
+      }
+      // 2) 좁은 화면에서 나선으로 자리를 못 찾으면 빈 곳을 무작위로 찾습니다.
+      if (!spot) {
+        for (var tryCount = 0; tryCount < 3000 && !spot; tryCount += 1) {
+          var rx = 2 + Math.random() * Math.max(0, width - w - 4);
+          var ry = 2 + Math.random() * Math.max(0, height - h - 4);
+          var trySpot = { x: rx, y: ry, w: w, h: h };
+          if (!placed.some(function (old) { return overlaps(trySpot, old); })) { spot = trySpot; }
+        }
+      }
+      if (!spot) { btn.remove(); return; }
+      btn.style.left = spot.x + "px";
+      btn.style.top = spot.y + "px";
+      placed.push(spot);
+    });
+    if (!placed.length) { return; }
+    var minX = placed[0].x;
+    var minY = placed[0].y;
+    var maxX = placed[0].x + placed[0].w;
+    var maxY = placed[0].y + placed[0].h;
+    placed.forEach(function (spot) {
+      minX = Math.min(minX, spot.x);
+      minY = Math.min(minY, spot.y);
+      maxX = Math.max(maxX, spot.x + spot.w);
+      maxY = Math.max(maxY, spot.y + spot.h);
+    });
+    var contentHeight = Math.min(height, (maxY - minY) + 16);
+    var dx = (width - (maxX - minX)) / 2 - minX;
+    var dy = (contentHeight - (maxY - minY)) / 2 - minY;
+    Array.prototype.forEach.call(box.children, function (child) {
+      child.style.left = (parseFloat(child.style.left) + dx) + "px";
+      child.style.top = (parseFloat(child.style.top) + dy) + "px";
+    });
+    box.style.height = contentHeight + "px";
+  }
+
+  function drawRank() {
+    var list = el("nx-rank");
+    if (!list) { return; }
+    list.innerHTML = "";
+    THEMES.forEach(function (theme) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = theme.id === selected ? "on" : "";
+      btn.innerHTML = esc(theme.label) + "<i>" + esc(theme.heat) + "</i>";
+      btn.addEventListener("click", function () { choose(theme.id); });
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }
+
+  function drawPanel() {
+    var panel = el("nx-panel");
+    if (!panel) { return; }
+    var theme = themeById(selected) || THEMES[0];
+    if (!theme) {
+      panel.innerHTML = '<p class="nx-empty">테마 자료를 불러오지 못했습니다.</p>';
+      return;
+    }
+    var badgeClass = theme.heat >= 9 ? "nx-badge hot" : (theme.badge === "신규" ? "nx-badge new" : "nx-badge");
+    var html = "";
+    html += '<div class="nx-head">' +
+      "<h3>" + esc(theme.title) + "</h3>" +
+      '<span class="nx-en">' + esc(theme.en || "") + "</span>" +
+      '<span class="' + badgeClass + '">' + esc(theme.badge || "") + "</span>" +
+      "</div>";
+    html += '<p class="nx-why">' + esc(theme.why || "") + "</p>";
+
+    if (theme.money && theme.money.length) {
+      html += '<div class="nx-block"><h4>왜 돈이 되나</h4><ul class="nx-money">';
+      theme.money.forEach(function (line) { html += "<li>" + line + "</li>"; });
+      html += "</ul></div>";
+    }
+
+    if (theme.tickers && theme.tickers.length) {
+      html += '<div class="nx-block"><h4>같이 움직인 종목 <span>누르면 종목 정보·차트</span></h4><ul class="nx-tickers">';
+      theme.tickers.forEach(function (row) {
+        var sym = row[0];
+        var name = row[1] || row[0];
+        html += '<li><a href="' + esc(STOCK_URL + encodeURIComponent(sym)) + '" target="_blank" rel="noopener"' +
+          ' title="' + esc(name + " (" + sym + ") 종목 정보") + '">' + esc(name) + " <b>" + esc(sym) + "</b></a></li>";
+      });
+      html += "</ul></div>";
+    }
+
+    var news = theme.news || [];
+    if (news.length) {
+      html += '<div class="nx-block"><h4>근거 기사 <span>' +
+        (autoTranslate ? "누르면 한국어로 자동 번역" : "지금은 원문으로 열립니다") +
+        "</span></h4><ul class=\"nx-news\">";
+      news.forEach(function (item) {
+        html += "<li>" +
+          '<a class="nx-t" href="' + esc(newsHref(item)) + '" target="_blank" rel="noopener"' +
+          ' title="' + esc((item.t || "") + " — 누르면 한국어 본문으로 열립니다") + '">' + esc(item.t) + "</a>" +
+          (autoTranslate ? '<span class="nx-tag">한글 번역</span>' : "") +
+          '<span class="nx-src">' + esc(item.s || "") + (item.d ? " · " + esc(item.d) : "") + "</span>" +
+          '<a class="nx-orig" href="' + esc(item.u) + '" target="_blank" rel="noopener noreferrer">원문</a>' +
+          "</li>";
+      });
+      html += "</ul>";
+      html += '<a class="nx-more" href="' + esc(GOOGLE_NEWS + encodeURIComponent(theme.q || theme.label) + "&hl=ko&gl=KR&ceid=KR:ko") +
+        '" target="_blank" rel="noopener noreferrer">오늘 기사 더 보기 ↗</a>';
+      html += "</div>";
+    }
+
+    if (theme.risk) {
+      html += '<p class="nx-risk"><b>주의</b> · ' + esc(theme.risk) + "</p>";
+    }
+    panel.innerHTML = html;
+  }
+
+  function choose(id) {
+    selected = id;
+    drawCloud();
+    drawRank();
+    drawPanel();
+  }
+
+  function drawStamp() {
+    var count = 0;
+    THEMES.forEach(function (theme) { count += (theme.news || []).length; });
+    var stamp = el("nx-stamp");
+    if (stamp) {
+      stamp.textContent = "테마 " + THEMES.length + "개 · 근거 기사 " + count + "건" +
+        (NX_DATA && NX_DATA.updated ? " · " + NX_DATA.updated + " 갱신" : "");
+    }
+  }
+
+  function start() {
+    if (!THEMES.length) {
+      var panel = el("nx-panel");
+      if (panel) { panel.innerHTML = '<p class="nx-empty">테마 자료를 불러오지 못했습니다.</p>'; }
+      return;
+    }
+    bindSwitch();
+    drawStamp();
+    choose(selected);
+    var timer;
+    window.addEventListener("resize", function () {
+      clearTimeout(timer);
+      timer = setTimeout(drawCloud, 200);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+</script>
 <style id="move-css">
   /* 무브 채권 공포지수 — 미국 국채 옵션 변동성(MOVE Index) */
   .move-board { max-width: 1100px; margin: 22px auto 16px; }
