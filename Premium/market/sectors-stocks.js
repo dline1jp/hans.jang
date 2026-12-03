@@ -1,95 +1,95 @@
 window.HANS_SECTORS_STOCKS = {
- "updated": "2026-12-03 02:28 KST",
- "session": "12/02",
+ "updated": "2026-12-04 06:33 KST",
+ "session": "12/03",
  "source": "Yahoo Finance · 섹터는 SPDR 섹터 ETF 기준",
  "sectors": [
   {
-   "name": "헬스케어",
-   "en": "Healthcare",
-   "ticker": "XLV",
-   "price": 183.82,
-   "day": 1.68,
-   "ytd": 18.75
-  },
-  {
-   "name": "유틸리티",
-   "en": "Utilities",
-   "ticker": "XLU",
-   "price": 44.51,
-   "day": 1.41,
-   "ytd": 4.27
-  },
-  {
-   "name": "에너지",
-   "en": "Energy",
-   "ticker": "XLE",
-   "price": 63.92,
-   "day": 1.32,
-   "ytd": 42.97
-  },
-  {
-   "name": "필수소비재",
-   "en": "Consumer Defensive",
-   "ticker": "XLP",
-   "price": 91.62,
-   "day": 1.22,
-   "ytd": 17.95
-  },
-  {
-   "name": "금융",
-   "en": "Financial Services",
-   "ticker": "XLF",
-   "price": 57.34,
-   "day": 0.88,
-   "ytd": 4.69
-  },
-  {
-   "name": "산업재",
-   "en": "Industrials",
-   "ticker": "XLI",
-   "price": 170.93,
-   "day": 0.54,
-   "ytd": 10.19
-  },
-  {
-   "name": "부동산",
-   "en": "Real Estate",
-   "ticker": "XLRE",
-   "price": 43.78,
-   "day": 0.52,
-   "ytd": 8.51
-  },
-  {
-   "name": "경기소비재",
-   "en": "Consumer Cyclical",
-   "ticker": "XLY",
-   "price": 121.27,
-   "day": -0.12,
-   "ytd": 1.56
+   "name": "기술",
+   "en": "Technology",
+   "ticker": "XLK",
+   "price": 167.09,
+   "day": 1.84,
+   "ytd": 16.06
   },
   {
    "name": "소재",
    "en": "Basic Materials",
    "ticker": "XLB",
-   "price": 51.52,
-   "day": -0.35,
-   "ytd": 13.61
+   "price": 52.2,
+   "day": 1.24,
+   "ytd": 15.1
+  },
+  {
+   "name": "산업재",
+   "en": "Industrials",
+   "ticker": "XLI",
+   "price": 172.3,
+   "day": 0.83,
+   "ytd": 11.08
+  },
+  {
+   "name": "유틸리티",
+   "en": "Utilities",
+   "ticker": "XLU",
+   "price": 44.65,
+   "day": 0.34,
+   "ytd": 4.59
+  },
+  {
+   "name": "부동산",
+   "en": "Real Estate",
+   "ticker": "XLRE",
+   "price": 43.89,
+   "day": 0.23,
+   "ytd": 8.77
+  },
+  {
+   "name": "필수소비재",
+   "en": "Consumer Defensive",
+   "ticker": "XLP",
+   "price": 91.7,
+   "day": 0.03,
+   "ytd": 18.05
+  },
+  {
+   "name": "경기소비재",
+   "en": "Consumer Cyclical",
+   "ticker": "XLY",
+   "price": 120.77,
+   "day": -0.49,
+   "ytd": 1.14
+  },
+  {
+   "name": "헬스케어",
+   "en": "Healthcare",
+   "ticker": "XLV",
+   "price": 182.52,
+   "day": -0.72,
+   "ytd": 17.91
+  },
+  {
+   "name": "금융",
+   "en": "Financial Services",
+   "ticker": "XLF",
+   "price": 56.6,
+   "day": -1.07,
+   "ytd": 3.34
+  },
+  {
+   "name": "에너지",
+   "en": "Energy",
+   "ticker": "XLE",
+   "price": 62.83,
+   "day": -1.27,
+   "ytd": 40.53
   },
   {
    "name": "커뮤니케이션",
    "en": "Communication Services",
    "ticker": "XLC",
-   "price": 110.47,
-   "day": -0.38,
-   "ytd": -6.16
-  },
-  {
-   "name": "기술",
-   "en": "Technology",
-   "ticker": "XLK",
-   "price": 164.34,
-   "day": -0.73,
-   "ytd": 14.15
+   "price": 108.63,
+   "day": -1.75,
+   "ytd": -7.72
   }
  ],
  "stocks": {
@@ -97,57 +97,57 @@ window.HANS_SECTORS_STOCKS = {
    "label": "많이 거래",
    "rows": [
     {
-     "symbol": "NVDA",
-     "name": "NVIDIA",
-     "price": 151.76,
-     "chg": -2.98,
-     "volume": 112532495,
-     "cap": 3664548462592,
-     "pe": 15.9
-    },
-    {
-     "symbol": "ANT",
-     "name": "Anthropic, PBC Class A Common Stock",
-     "price": 109.03,
-     "chg": -1.56,
-     "volume": 79937075,
-     "cap": 1457365057536,
+     "symbol": "RKT",
+     "name": "Rocket Companies",
+     "price": 14.9,
+     "chg": -4.36,
+     "volume": 266224549,
+     "cap": 42284654592,
      "pe": null
     },
     {
-     "symbol": "AES",
-     "name": "The AES",
-     "price": 15.04,
-     "chg": 0.07,
-     "volume": 74496917,
-     "cap": 10732012544,
-     "pe": 6.0
+     "symbol": "NVDA",
+     "name": "NVIDIA",
+     "price": 150.57,
+     "chg": -0.76,
+     "volume": 260536421,
+     "cap": 3635813810176,
+     "pe": 16.2
+    },
+    {
+     "symbol": "ANT",
+     "name": "Anthropic, PBC",
+     "price": 121.04,
+     "chg": 8.28,
+     "volume": 175412938,
+     "cap": 1617898504192,
+     "pe": null
     },
     {
      "symbol": "SNDK",
      "name": "Sandisk",
-     "price": 89.38,
-     "chg": -4.78,
-     "volume": 68577572,
-     "cap": 101742583808,
-     "pe": 5.5
-    },
-    {
-     "symbol": "RKT",
-     "name": "Rocket Companies",
-     "price": 15.61,
-     "chg": 3.55,
-     "volume": 54828486,
-     "cap": 44285374464,
-     "pe": null
+     "price": 101.12,
+     "chg": 12.27,
+     "volume": 142909454,
+     "cap": 115106406400,
+     "pe": 6.4
     },
     {
      "symbol": "INTC",
      "name": "Intel",
-     "price": 60.49,
-     "chg": -3.28,
-     "volume": 48634479,
-     "cap": 321504346112,
+     "price": 63.06,
+     "chg": 4.23,
+     "volume": 99854748,
+     "cap": 335163883520,
+     "pe": null
+    },
+    {
+     "symbol": "MSTR",
+     "name": "Strategy",
+     "price": 70.96,
+     "chg": -15.49,
+     "volume": 93405507,
+     "cap": 30208593920,
      "pe": null
     }
    ]
@@ -156,58 +156,58 @@ window.HANS_SECTORS_STOCKS = {
    "label": "상승",
    "rows": [
     {
-     "symbol": "MAAS",
-     "name": "Maase",
-     "price": 12.15,
-     "chg": 20.06,
-     "volume": 27923,
-     "cap": 5372977664,
+     "symbol": "NTSK",
+     "name": "Netskope",
+     "price": 37.03,
+     "chg": 30.76,
+     "volume": 28210734,
+     "cap": 15130003456,
      "pe": null
     },
     {
-     "symbol": "NWL",
-     "name": "Newell Brands",
-     "price": 7.03,
-     "chg": 19.88,
-     "volume": 14437967,
-     "cap": 2992649984,
+     "symbol": "QNT",
+     "name": "Quantinuum",
+     "price": 56.15,
+     "chg": 27.64,
+     "volume": 12128776,
+     "cap": 15042260992,
      "pe": null
     },
     {
-     "symbol": "ARGX",
-     "name": "argenx",
-     "price": 1145.96,
-     "chg": 16.13,
-     "volume": 729178,
-     "cap": 72065236992,
-     "pe": 40.1
+     "symbol": "IONQ",
+     "name": "IonQ",
+     "price": 34.64,
+     "chg": 20.32,
+     "volume": 81415088,
+     "cap": 16034228224,
+     "pe": 20.0
     },
     {
-     "symbol": "SMMT",
-     "name": "Summit Therapeutics",
-     "price": 26.82,
-     "chg": 14.2,
-     "volume": 14623324,
-     "cap": 21445668864,
-     "pe": null
+     "symbol": "BIIB",
+     "name": "Biogen",
+     "price": 308.25,
+     "chg": 18.71,
+     "volume": 5833097,
+     "cap": 45565583360,
+     "pe": 133.4
     },
     {
-     "symbol": "USAR",
-     "name": "USA Rare Earth",
-     "price": 8.17,
-     "chg": 12.08,
-     "volume": 18646146,
-     "cap": 3066363904,
-     "pe": null
+     "symbol": "FFIV",
+     "name": "F5",
+     "price": 391.9,
+     "chg": 18.14,
+     "volume": 2847253,
+     "cap": 22313252864,
+     "pe": 31.3
     },
     {
-     "symbol": "CHA",
-     "name": "Chagee Holdings",
-     "price": 13.07,
-     "chg": 11.22,
-     "volume": 1211532,
-     "cap": 2493276672,
-     "pe": 12.2
+     "symbol": "LSCC",
+     "name": "Lattice Semiconductor",
+     "price": 143.97,
+     "chg": 18.09,
+     "volume": 11125146,
+     "cap": 20476233728,
+     "pe": 464.4
     }
    ]
   },
@@ -215,57 +215,57 @@ window.HANS_SECTORS_STOCKS = {
    "label": "하락",
    "rows": [
     {
-     "symbol": "MDB",
-     "name": "MongoDB",
-     "price": 278.81,
-     "chg": -17.02,
-     "volume": 4197972,
-     "cap": 22459914240,
-     "pe": 376.8
+     "symbol": "VSXY",
+     "name": "Victorias Secret &",
+     "price": 69.26,
+     "chg": -28.32,
+     "volume": 12970992,
+     "cap": 5524457472,
+     "pe": 15.5
     },
     {
-     "symbol": "M",
-     "name": "Macy's",
-     "price": 21.06,
-     "chg": -15.01,
-     "volume": 17345707,
-     "cap": 5500379648,
-     "pe": 7.7
+     "symbol": "DXCM",
+     "name": "DexCom",
+     "price": 71.54,
+     "chg": -15.92,
+     "volume": 17377458,
+     "cap": 26680907776,
+     "pe": 28.2
     },
     {
-     "symbol": "ALAB",
-     "name": "Astera Labs",
-     "price": 200.78,
-     "chg": -11.29,
-     "volume": 4746647,
-     "cap": 35092746240,
-     "pe": 79.4
-    },
-    {
-     "symbol": "ARE",
-     "name": "Alexandria Real Estate Equities",
-     "price": 39.89,
-     "chg": -9.24,
-     "volume": 1903680,
-     "cap": 6947441664,
+     "symbol": "MSTR",
+     "name": "Strategy",
+     "price": 70.96,
+     "chg": -15.49,
+     "volume": 93405507,
+     "cap": 30208593920,
      "pe": null
     },
     {
-     "symbol": "SWKS",
-     "name": "Skyworks Solutions",
-     "price": 77.3,
-     "chg": -8.36,
-     "volume": 1193728,
-     "cap": 18153539584,
-     "pe": 67.8
+     "symbol": "BLSH",
+     "name": "Bullish",
+     "price": 17.38,
+     "chg": -12.66,
+     "volume": 3360638,
+     "cap": 2635648256,
+     "pe": null
     },
     {
-     "symbol": "DNTH",
-     "name": "Dianthus Therapeutics",
-     "price": 90.83,
-     "chg": -7.63,
-     "volume": 1999605,
-     "cap": 5114883584,
+     "symbol": "HRL",
+     "name": "Hormel Foods",
+     "price": 19.51,
+     "chg": -11.6,
+     "volume": 22416102,
+     "cap": 10737343488,
+     "pe": 31.5
+    },
+    {
+     "symbol": "COIN",
+     "name": "Coinbase Global",
+     "price": 97.38,
+     "chg": -9.92,
+     "volume": 24543856,
+     "cap": 25782661120,
      "pe": null
     }
    ]
@@ -273,94 +273,94 @@ window.HANS_SECTORS_STOCKS = {
  },
  "topLosers": [
   {
-   "symbol": "MDB",
-   "name": "MongoDB",
-   "price": 278.81,
-   "chg": -17.02,
-   "volume": 4197972,
-   "cap": 22459914240,
-   "pe": 376.8
+   "symbol": "VSXY",
+   "name": "Victorias Secret &",
+   "price": 69.26,
+   "chg": -28.32,
+   "volume": 12970992,
+   "cap": 5524457472,
+   "pe": 15.5
   },
   {
-   "symbol": "M",
-   "name": "Macy's",
-   "price": 21.06,
-   "chg": -15.01,
-   "volume": 17345707,
-   "cap": 5500379648,
-   "pe": 7.7
+   "symbol": "DXCM",
+   "name": "DexCom",
+   "price": 71.54,
+   "chg": -15.92,
+   "volume": 17377458,
+   "cap": 26680907776,
+   "pe": 28.2
   },
   {
-   "symbol": "ALAB",
-   "name": "Astera Labs",
-   "price": 200.78,
-   "chg": -11.29,
-   "volume": 4746647,
-   "cap": 35092746240,
-   "pe": 79.4
-  },
-  {
-   "symbol": "ARE",
-   "name": "Alexandria Real Estate Equities",
-   "price": 39.89,
-   "chg": -9.24,
-   "volume": 1903680,
-   "cap": 6947441664,
+   "symbol": "MSTR",
+   "name": "Strategy",
+   "price": 70.96,
+   "chg": -15.49,
+   "volume": 93405507,
+   "cap": 30208593920,
    "pe": null
   },
   {
-   "symbol": "SWKS",
-   "name": "Skyworks Solutions",
-   "price": 77.3,
-   "chg": -8.36,
-   "volume": 1193728,
-   "cap": 18153539584,
-   "pe": 67.8
-  },
-  {
-   "symbol": "DNTH",
-   "name": "Dianthus Therapeutics",
-   "price": 90.83,
-   "chg": -7.63,
-   "volume": 1999605,
-   "cap": 5114883584,
+   "symbol": "BLSH",
+   "name": "Bullish",
+   "price": 17.38,
+   "chg": -12.66,
+   "volume": 3360638,
+   "cap": 2635648256,
    "pe": null
   },
   {
-   "symbol": "GRFS",
-   "name": "Grifols",
-   "price": 7.16,
-   "chg": -7.02,
-   "volume": 1006868,
-   "cap": 4870056960,
-   "pe": 8.4
+   "symbol": "HRL",
+   "name": "Hormel Foods",
+   "price": 19.51,
+   "chg": -11.6,
+   "volume": 22416102,
+   "cap": 10737343488,
+   "pe": 31.5
   },
   {
-   "symbol": "XPEV",
-   "name": "XPeng",
-   "price": 8.22,
-   "chg": -6.7,
-   "volume": 6393097,
-   "cap": 7874568704,
+   "symbol": "COIN",
+   "name": "Coinbase Global",
+   "price": 97.38,
+   "chg": -9.92,
+   "volume": 24543856,
+   "cap": 25782661120,
    "pe": null
   },
   {
-   "symbol": "BSP",
-   "name": "Bending Spoons S.p.A",
-   "price": 42.16,
-   "chg": -6.75,
-   "volume": 1545573,
-   "cap": 27688122368,
-   "pe": 93.7
+   "symbol": "CRCL",
+   "name": "Circle Internet Group",
+   "price": 45.61,
+   "chg": -9.49,
+   "volume": 23685627,
+   "cap": 11701387264,
+   "pe": 26.4
   },
   {
-   "symbol": "NTAP",
-   "name": "NetApp",
-   "price": 168.09,
-   "chg": -6.48,
-   "volume": 1797051,
-   "cap": 33015091200,
-   "pe": 22.3
+   "symbol": "MARA",
+   "name": "MARA Holdings",
+   "price": 5.82,
+   "chg": -8.92,
+   "volume": 48949281,
+   "cap": 2254705408,
+   "pe": null
+  },
+  {
+   "symbol": "TTAN",
+   "name": "ServiceTitan",
+   "price": 71.32,
+   "chg": -8.88,
+   "volume": 2906260,
+   "cap": 6880091136,
+   "pe": null
+  },
+  {
+   "symbol": "CGON",
+   "name": "CG Oncology",
+   "price": 85.69,
+   "chg": -8.55,
+   "volume": 3777709,
+   "cap": 7653737984,
+   "pe": null
   }
  ]
 };
