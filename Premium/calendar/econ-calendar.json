@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 02:26 KST",
+ "updated": "2026-12-04 06:31 KST",
  "source": "TradingView 경제 캘린더 · 미국 ★★★",
  "weeks": [
   {
@@ -49,7 +49,7 @@
      "title": "ISM Services PMI",
      "name": "ISM 서비스업 PMI",
      "period": "2026.11",
-     "actual": "",
+     "actual": "55.8",
      "forecast": "54.5",
      "previous": "54.5",
      "stars": 3,
