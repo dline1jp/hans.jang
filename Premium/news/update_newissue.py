@@ -16,18 +16,26 @@
   같은 매체만 남기므로, 이 파일이 만든 링크는 전부 번역이 됩니다.
 
 출력
-  - newissue-data.json : {updated, generated, source, themes:{<테마id>:[{t,s,d,u}]}}
+  - newissue-data.json : {updated, generated, source, themes:{<테마id>:[{t,s,d,u,k}]}}
+    t = 영문 원제목, k = 한국어 제목, s = 매체, d = 날짜, u = 원문 주소
     (index.html 의 섹션 스크립트가 이 파일을 읽어 기사 목록만 바꿔 끼웁니다.
      테마 설명·종목·주의 문구는 index.html 에 그대로 둡니다.)
+
+제목 번역
+  영문 제목은 본문 번역과 같은 구글 무료 번역 주소(clients5 / translate.googleapis)로
+  한글로 바꿔 k 에 넣습니다. 직전 파일에 같은 주소의 번역이 있으면 그대로 재사용하고,
+  번역이 실패한 제목만 영문(t)으로 남겨 화면에서 영문 제목이 보이게 합니다.
 
 한 테마에서 새 기사를 못 찾으면 직전 파일의 기사를 그대로 유지합니다.
 """
 import json
 import re
 import sys
+import time
 from datetime import datetime, timedelta
 from pathlib import Path
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, urlencode, urlparse
+from urllib.request import Request, urlopen
 
 from update_news import KST, NOW, log, parse_dt, rss_items
 
@@ -35,6 +43,22 @@ HERE = Path(__file__).resolve().parent
 OUT_JSON = HERE / "newissue-data.json"
 
 YAHOO_RSS = "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%s&region=US&lang=en-US"
+
+# api/article.js 의 본문 번역과 같은 주소·같은 방식(GET + q 여러 개)을 씁니다.
+TRANSLATE_HOSTS = [
+    "https://clients5.google.com/translate_a/t",
+    "https://translate.googleapis.com/translate_a/t",
+]
+
+TRANSLATE_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json,text/plain,*/*",
+}
+
+HANGUL = re.compile(r"[\uAC00-\uD7A3]")
 
 # api/article.js 의 ALLOWED_HOSTS 와 같은 매체만 남깁니다. (여기 없는 매체는 번역 불가)
 SAFE_HOSTS = [
@@ -77,6 +101,8 @@ SOURCE_NAMES = {
 LIMIT = 3          # 테마별로 보여 줄 기사 수
 MAX_AGE_DAYS = 7   # 이보다 오래된 기사는 새 기사로 치지 않습니다.
 MIN_TITLE = 25     # 너무 짧은 제목(속보 조각)은 건너뜁니다.
+TITLE_BATCH = 8    # 한 번에 번역할 제목 수 (구글 번역 주소 길이를 넘지 않게)
+
 
 # 테마 id → 대표 미국 종목 (야후 RSS 는 종목별로 헤드라인을 줍니다)
 THEME_SYMBOLS = {
@@ -144,6 +170,7 @@ def row_of(item):
         "u": item["url"],
         "s": source_name(item["url"]) or "원문",
         "d": dt.astimezone(KST).strftime("%Y-%m-%d") if dt else "",
+        "k": "",  # 한국어 제목 (localize 에서 채웁니다)
     }
 
 
@@ -217,9 +244,79 @@ def top_up(rows, old_rows):
                 "u": url,
                 "s": str(old.get("s") or source_name(url) or "원문"),
                 "d": str(old.get("d") or ""),
+                "k": str(old.get("k") or ""),  # 이미 번역해 둔 제목은 그대로
             }
         )
     return rows
+
+
+def translate_group(texts):
+    """영문 제목 묶음을 한글로 번역합니다. 한 곳이 막히면 다른 주소로 다시 시도합니다."""
+    params = [("client", "dict-chrome-ex"), ("sl", "en"), ("tl", "ko")]
+    params += [("q", text) for text in texts]
+    query = urlencode(params)
+    for base in TRANSLATE_HOSTS:
+        try:
+            request = Request(base + "?" + query, headers=TRANSLATE_HEADERS)
+            with urlopen(request, timeout=25) as response:
+                data = json.loads(response.read().decode("utf-8"))
+        except Exception as exc:  # noqa: BLE001 - 번역 실패는 영문 유지로 처리
+            log("  ! 제목 번역 실패 (%s): %s" % (urlparse(base).hostname, exc))
+            time.sleep(0.8)
+            continue
+        if not isinstance(data, list) or len(data) != len(texts):
+            continue
+        out = []
+        for row in data:
+            if isinstance(row, str):
+                out.append(row.strip())
+            elif isinstance(row, list) and row and isinstance(row[0], str):
+                out.append(row[0].strip())
+            else:
+                out.append("")
+        return out
+    return None
+
+
+def localize(themes, previous):
+    """제목을 한국어(k)로 채웁니다. 번역이 안 되는 제목은 비워 두어 영문이 그대로 보이게 합니다."""
+    cached = {}
+    for old_rows in previous.values():
+        for old in old_rows or []:
+            if not isinstance(old, dict):
+                continue
+            url = clean_url(str(old.get("u") or ""))
+            if url and old.get("k"):
+                cached[url] = str(old["k"])
+
+    already = reused = 0
+    todo = []
+    for rows in themes.values():
+        for row in rows:
+            if HANGUL.search(row["t"]):
+                row["k"] = row["t"]          # 원래 한글 제목
+                already += 1
+            elif cached.get(row["u"]):
+                row["k"] = cached[row["u"]]  # 어제 번역해 둔 같은 기사
+                reused += 1
+            else:
+                todo.append(row)
+
+    done = 0
+    for start in range(0, len(todo), TITLE_BATCH):
+        group = todo[start:start + TITLE_BATCH]
+        texts = translate_group([row["t"] for row in group])
+        if texts:
+            for row, text in zip(group, texts):
+                if text and HANGUL.search(text):
+                    row["k"] = text
+                    done += 1
+        time.sleep(0.3)  # 연달아 부르면 막히므로 조금씩 쉬어 갑니다
+    log(
+        "  제목 한글화: 새로 번역 %d건 · 이전 번역 재사용 %d건 · 한글 제목 %d건 · 영문 유지 %d건"
+        % (done, reused, already, len(todo) - done)
+    )
+    return done + reused + already
 
 
 def main():
@@ -239,6 +336,8 @@ def main():
     if not fresh_total and not any(themes.values()):
         log("새 기사도 이전 기사도 없습니다. 파일을 그대로 둡니다.")
         return 1
+
+    localize(themes, previous)
 
     payload = {
         "updated": NOW.date().isoformat(),

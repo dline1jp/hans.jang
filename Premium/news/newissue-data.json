@@ -1,86 +1,98 @@
 {
   "updated": "2026-12-04",
-  "generated": "2026-12-04 21:29 KST",
+  "generated": "2026-12-04 23:34 KST",
   "source": "Yahoo Finance RSS",
   "themes": {
     "ai-hack": [
       {
-        "t": "Cybersecurity stocks are cashing in on a Y2K-style scramble to fix Washington's quantum problem: Chart of the Day",
-        "u": "https://finance.yahoo.com/markets/article/cybersecurity-stocks-are-cashing-in-on-a-y2k-style-scramble-to-fix-washingtons-quantum-problem-chart-of-the-day-110000188.html",
-        "s": "Yahoo Finance",
-        "d": "2026-12-04"
-      },
-      {
-        "t": "Jim Cramer: “We’ve Got One Real Cybersecurity Company. It’s Called Anthropic.” That’s a Warning for CrowdStrike",
-        "u": "https://www.tikr.com/blog/jim-cramer-weve-got-one-real-cybersecurity-company-its-called-anthropic-thats-a-warning-for-crowdstrike?ref=yahoofinance&tlnk=yf-261204-9p2cpq64",
-        "s": "TIKR",
-        "d": "2026-12-04"
-      },
-      {
-        "t": "I Identified 7 Cybersecurity Stocks in September. The NSA Just Changed the Investment Thesis",
-        "u": "https://247wallst.com/investing/2026/12/03/i-identified-7-cybersecurity-stocks-in-september-the-nsa-just-changed-the-investment-thesis/",
+        "t": "Forget Palo Alto Networks: Why Fortinet Could Be the Smarter Cybersecurity Buy",
+        "u": "https://247wallst.com/investing/2026/12/04/forget-palo-alto-networks-why-fortinet-could-be-the-smarter-cybersecurity-buy/",
         "s": "24/7 Wall St.",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "Palo Alto Networks는 잊어버리세요: Fortinet이 더 스마트한 사이버 보안이 될 수 있는 이유"
+      },
+      {
+        "t": "Zscaler Stocks Jump 11.56% as Security Rally Lifts Its CrowdStrike Deal Value",
+        "u": "https://finance.yahoo.com/markets/stocks/articles/zscaler-stocks-jump-11-56-121216012.html",
+        "s": "Yahoo Finance",
+        "d": "2026-12-04",
+        "k": "보안 랠리가 CrowdStrike 거래 가치를 높이면서 Zscaler 주식은 11.56% 상승했습니다."
+      },
+      {
+        "t": "Post-Quantum Security: 4 Cybersecurity Stocks Positioned for 2027",
+        "u": "https://finance.yahoo.com/technology/ai/articles/post-quantum-security-4-cybersecurity-115500117.html",
+        "s": "Yahoo Finance",
+        "d": "2026-12-04",
+        "k": "포스트퀀텀 보안: 2027년에 선정된 사이버 보안 주식 4개"
       }
     ],
     "quantum": [
       {
-        "t": "IBM Shares Rip As Tech Giants Back Post-Quantum Security Acceleration: Analyst Calls It A ‘Real Moment For IBM’",
-        "u": "https://stocktwits.com/news-articles/markets/equity/ibm-shares-rip-as-tech-giants-back-post-quantum-security-acceleration-analyst-calls-it-a-real-moment-for-ibm/cN541CbR9AC",
-        "s": "Stocktwits",
-        "d": "2026-12-04"
+        "t": "Sell D-Wave Quantum Near $11.50 Before This Spending Gap Catches Up",
+        "u": "https://247wallst.com/investing/2026/12/04/sell-d-wave-quantum-near-11-50-before-this-spending-gap-catches-up/",
+        "s": "24/7 Wall St.",
+        "d": "2026-12-04",
+        "k": "이 지출 격차가 메워지기 전에 $11.50 근처에서 D-Wave Quantum을 판매하세요"
       },
       {
-        "t": "IonQ (IONQ) Powered A Quantum Encryption Patent Filing",
-        "u": "https://finance.yahoo.com/technology/ai/articles/ionq-ionq-powered-quantum-encryption-001518229.html",
+        "t": "Is D-Wave Quantum (QBTS) Expensive On Sarborg Deal Optimism?",
+        "u": "https://finance.yahoo.com/markets/stocks/articles/d-wave-quantum-qbts-expensive-121241063.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "D-Wave Quantum(QBTS)은 Sarborg 거래 낙관론에 비쌉니까?"
       },
       {
-        "t": "Stock Market Today, Dec. 3: Rigetti Computing Jumps as AI Security Warnings Boost Quantum Encryption Interest",
-        "u": "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-rigetti-computing-jumps-as-ai-security-warnings-boost-quantum-encryption-interest/",
-        "s": "Motley Fool",
-        "d": "2026-12-04"
+        "t": "IonQ Stocks Jump 12.28% as Federal Encryption Warning Lifts Quantum Names",
+        "u": "https://finance.yahoo.com/markets/stocks/articles/ionq-stocks-jump-12-28-121235465.html",
+        "s": "Yahoo Finance",
+        "d": "2026-12-04",
+        "k": "연방 암호화 경고로 퀀텀 이름이 해제되면서 IonQ 주식은 12.28% 상승했습니다."
       }
     ],
     "power": [
       {
-        "t": "Why Is Constellation Energy (CEG) Back In Focus For AI Power Demand?",
-        "u": "https://finance.yahoo.com/energy/articles/why-constellation-energy-ceg-back-150943481.html",
+        "t": "Powerfleet to Attend December 2026 Investor Conferences",
+        "u": "https://finance.yahoo.com/technology/ai/articles/powerfleet-attend-december-2026-investor-133000324.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "Powerfleet, 2026년 12월 투자자 컨퍼런스에 참석"
       },
       {
-        "t": "HVAC Relay Global Strategic Business Report Forecasts Growth from $4.6 Billion (2024) to $6.6 Billion by 2030, Profiling ABB, Eaton, Schneider Electric, Siemens, TE Connectivity & 39 Other Key Players",
-        "u": "https://finance.yahoo.com/energy/articles/hvac-relay-global-strategic-business-150800838.html",
+        "t": "Can AI Demand Strengthen Caterpillar's Power & Energy Growth?",
+        "u": "https://finance.yahoo.com/energy/articles/ai-demand-strengthen-caterpillars-power-131800562.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "AI 수요가 Caterpillar의 전력 및 에너지 성장을 강화할 수 있습니까?"
       },
       {
-        "t": "AI Data Centers Drive Power Demand: 3 Stocks to Watch in 2027",
-        "u": "https://finance.yahoo.com/technology/ai/articles/ai-data-centers-drive-power-140700271.html",
+        "t": "Can Sterling's Electrical Business Add to Its Growth Momentum in 2027?",
+        "u": "https://finance.yahoo.com/markets/stocks/articles/sterlings-electrical-business-add-growth-115700169.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-03"
+        "d": "2026-12-04",
+        "k": "Sterling의 전기 사업이 2027년 성장 모멘텀을 더할 수 있을까요?"
       }
     ],
     "memory": [
       {
-        "t": "Micron Stock Gets Stunning Upgrade at Goldman Sachs",
-        "u": "https://finance.yahoo.com/markets/stocks/articles/micron-stock-gets-stunning-upgrade-120216717.html",
-        "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "t": "Should You Buy Micron Stock Before It Reports Earnings on Dec. 17?",
+        "u": "https://www.fool.com/investing/2026/12/04/should-you-buy-micron-stock-before-it-reports-earnings-on-dec-17/",
+        "s": "Motley Fool",
+        "d": "2026-12-04",
+        "k": "12월 17일 실적 발표 전에 마이크론 주식을 매수해야 할까요?"
       },
       {
-        "t": "NXP Vs Micron: Which Stock Is The Better Buy?",
-        "u": "https://www.trefis.com/stock/nxpi/articles/631311/nxp-vs-micron-which-stock-is-the-better-buy-2/2026-12-04",
-        "s": "Trefis",
-        "d": "2026-12-04"
+        "t": "Micron Stock Falls. A New Memory Rival Is Listing on the U.S. Market.",
+        "u": "https://finance.yahoo.com/m/57c57e56-b045-3926-8b35-e2b385ca0db0/micron-stock-falls.-a-new.html",
+        "s": "Yahoo Finance",
+        "d": "2026-12-04",
+        "k": "마이크론 주식 하락. 새로운 메모리 경쟁자 美시장 상륙."
       },
       {
-        "t": "Nvidia, AMD and Micron stocks tumble as a new AI fear grips Wall Street",
-        "u": "https://finance.yahoo.com/technology/ai/articles/nvidia-amd-micron-stocks-tumble-112516509.html",
+        "t": "Here is What to Know Beyond Why Micron Technology, Inc. (MU) is a Trending Stock",
+        "u": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-micron-technology-130005479.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "Micron Technology, Inc.(MU)가 추세 주식인 이유 외에 알아야 할 사항은 다음과 같습니다."
       }
     ],
     "cooling": [
@@ -88,119 +100,137 @@
         "t": "Vertiv, Schneider Electric, nVent, CoolIT Systems and Boyd Lead the Data Center Liquid Cooling Market as It Heads to USD 25.80 Billion by 2035",
         "u": "https://finance.yahoo.com/technology/articles/vertiv-schneider-electric-nvent-coolit-160000847.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-03"
+        "d": "2026-12-03",
+        "k": "Vertiv, Schneider Electric, nVent, CoolIT Systems 및 Boyd는 2035년까지 258억 달러 규모의 데이터 센터 액체 냉각 시장을 선도할 것입니다."
+      },
+      {
+        "t": "Buy 5 AI-Driven Growth Stocks for December Despite Volatile AI Trade",
+        "u": "https://finance.yahoo.com/technology/ai/articles/buy-5-ai-driven-growth-115500605.html",
+        "s": "Yahoo Finance",
+        "d": "2026-12-04",
+        "k": "AI 거래의 변동성에도 불구하고 12월 AI 기반 성장주 5종 매수"
       },
       {
         "t": "Can Modexus Deliver on Its Ambitious Fiscal 2029 Targets?",
         "u": "https://finance.yahoo.com/markets/stocks/articles/modexus-deliver-ambitious-fiscal-2029-111000586.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-04"
-      },
-      {
-        "t": "3 US Industrial Stocks Built for the AI Infrastructure Shift",
-        "u": "https://finance.yahoo.com/technology/ai/articles/3-us-industrial-stocks-built-043502532.html",
-        "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "Modexus는 야심찬 2029년 회계 목표를 달성할 수 있습니까?"
       }
     ],
     "humanoid": [
       {
-        "t": "Musk Promises Robotaxi “Highway Operations Coming Soon” as Tesla Passes 10 Million Autonomous Miles",
-        "u": "https://www.tikr.com/blog/musk-promises-robotaxi-highway-operations-coming-soon-as-tesla-passes-10-million-autonomous-miles?ref=yahoofinance&tlnk=yf-261204-xxjqw3h9",
-        "s": "TIKR",
-        "d": "2026-12-04"
+        "t": "Tesla's Elon Musk on grimy robotaxis, naps behind the wheel, and what kids should study",
+        "u": "https://finance.yahoo.com/technology/article/teslas-elon-musk-on-grimy-robotaxis-naps-behind-the-wheel-and-what-kids-should-study-133942636.html",
+        "s": "Yahoo Finance",
+        "d": "2026-12-04",
+        "k": "지저분한 로봇택시를 타는 Tesla의 Elon Musk, 운전석에서 낮잠을 자는 모습, 아이들이 공부해야 할 것"
       },
       {
         "t": "Can Serve Robotics' Chicago Expansion Broaden Its Delivery Reach?",
         "u": "https://finance.yahoo.com/technology/ai/articles/serve-robotics-chicago-expansion-broaden-125100190.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-02"
+        "d": "2026-12-02",
+        "k": "Serve Robotics의 시카고 확장으로 배달 범위가 확대될 수 있습니까?"
       },
       {
-        "t": "3 money managers told Bloomberg where they'd put $10K — and none picked the biggest AI stocks",
-        "u": "https://finance.yahoo.com/markets/stocks/articles/3-money-managers-told-bloomberg-121500933.html",
+        "t": "Kraken launches U.S.-regulated single-stock perpetual futures on Kraken Pro",
+        "u": "https://finance.yahoo.com/markets/options/articles/kraken-launches-u-regulated-single-142445937.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "Kraken은 Kraken Pro에서 미국이 규제하는 단일 주식 영구 선물을 출시합니다."
       }
     ],
     "robotaxi": [
       {
-        "t": "Uber & Motional Launch Las Vegas Autonomous Rides: A New Milestone",
-        "u": "https://finance.yahoo.com/technology/ai/articles/uber-motional-launch-las-vegas-150700898.html",
-        "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "t": "Tesla Receives Boost Ahead Of EU Vote After French Transport Minister Backs FSD – ‘These Technologies Can Help Make Our Roads Safer’",
+        "u": "https://stocktwits.com/news-articles/markets/equity/tesla-receives-boost-ahead-of-eu-vote-after-french-transport-minister-backs-fsd/cN54zBzR9sc",
+        "s": "Stocktwits",
+        "d": "2026-12-04",
+        "k": "Tesla는 프랑스 교통부 장관이 FSD를 지지한 후 EU 투표보다 앞서 힘을 얻었습니다. '이러한 기술은 우리 도로를 더욱 안전하게 만드는 데 도움이 될 수 있습니다'"
       },
       {
-        "t": "Shots Fired: Jim Chanos Says Tesla’s FSD Is “Still at Level 2” After 12 Years",
-        "u": "https://www.tikr.com/blog/jim-chanos-tesla-fsd-level-2-robotaxi-valuation?ref=yahoofinance&tlnk=yf-261203-48375g4j",
-        "s": "TIKR",
-        "d": "2026-12-03"
+        "t": "Tesla Readies China FSD Launch While Elon Musk Addresses Hardware 3 Gap",
+        "u": "https://finance.yahoo.com/m/26f08cf3-9f7c-3b9d-a23c-6f87cbd6d3e0/tesla-readies-china-fsd.html",
+        "s": "Yahoo Finance",
+        "d": "2026-12-04",
+        "k": "Tesla는 중국 FSD 출시를 준비하고 Elon Musk는 하드웨어 3 격차를 해결합니다."
       },
       {
-        "t": "How Investors May Respond To Lucid (LCID) Driverless Robotaxi Testing",
-        "u": "https://finance.yahoo.com/markets/stocks/articles/investors-may-respond-lucid-lcid-221259006.html",
-        "s": "Yahoo Finance",
-        "d": "2026-12-03"
+        "t": "Alphabet Stock Is 29% Off Its High as Waymo Eyes a $140 Billion Valuation",
+        "u": "https://247wallst.com/investing/2026/12/04/alphabet-stock-is-29-off-its-high-as-waymo-eyes-a-140-billion-valuation/",
+        "s": "24/7 Wall St.",
+        "d": "2026-12-04",
+        "k": "Waymo가 1,400억 달러 가치 평가를 목표로 알파벳 주식은 최고치에서 29% 할인되었습니다"
       }
     ],
     "agents": [
       {
-        "t": "How Much More Could You Lose In Salesforce Stock?",
-        "u": "https://www.trefis.com/stock/crm/articles/631309/how-much-more-could-you-lose-in-salesforce-stock/2026-12-04",
-        "s": "Trefis",
-        "d": "2026-12-04"
+        "t": "Snowflake CEO: “The Agentic Enterprise Is Here.” Its Consumption Model Wins Where Salesforce’s Seats Don’t",
+        "u": "https://www.tikr.com/blog/snowflake-ceo-the-agentic-enterprise-is-here-its-consumption-model-wins-where-salesforces-seats-dont?ref=yahoofinance&tlnk=yf-261204-4f94qh4w",
+        "s": "TIKR",
+        "d": "2026-12-04",
+        "k": "Snowflake CEO: “Agentic Enterprise가 여기에 있습니다.” Salesforce의 좌석이 성공하지 못하는 곳에서 소비 모델이 승리합니다."
       },
       {
-        "t": "Why Salesforce Stock Looks Cheap After The Drop",
-        "u": "https://www.trefis.com/stock/crm/articles/631294/why-salesforce-stock-looks-cheap-after-the-drop/2026-12-04",
-        "s": "Trefis",
-        "d": "2026-12-04"
+        "t": "Salesforce’s CFO Sees “Not Any Deceleration of Momentum.” Its Backlog Growth Just Slowed From 14% to 10%",
+        "u": "https://www.tikr.com/blog/salesforces-cfo-sees-not-any-deceleration-of-momentum-its-backlog-growth-just-slowed-from-14-to-10?ref=yahoofinance&tlnk=yf-261204-f7pqp5wh",
+        "s": "TIKR",
+        "d": "2026-12-04",
+        "k": "Salesforce의 CFO는 \"기세 저하 없음\"을 확인했습니다. 백로그 성장이 14%에서 10%로 둔화되었습니다."
       },
       {
-        "t": "Jensen Huang’s Grilling By Congress, AI Encryption Warning And Salesforce Results Kept Investors Busy",
-        "u": "https://stocktwits.com/news-articles/markets/equity/jensen-huang-s-grilling-by-congress-ai-encryption-warning-and-salesforce-results-kept-investors-busy/cN54r5LR9rn",
-        "s": "Stocktwits",
-        "d": "2026-12-04"
+        "t": "Salesforce vs. Nvidia—Why Traders Keep Whiplash-Rotating Between Software and AI Silicon",
+        "u": "https://247wallst.com/investing/2026/12/04/salesforce-vs-nvidia-why-traders-keep-whiplash-rotating-between-software-and-ai-silicon/",
+        "s": "24/7 Wall St.",
+        "d": "2026-12-04",
+        "k": "Salesforce 대 Nvidia - 거래자들이 소프트웨어와 AI 실리콘 사이를 계속해서 순환하는 이유"
       }
     ],
     "glp1": [
       {
+        "t": "Only “Around 1%” of People With Obesity Have Been Treated. That’s Eli Lilly’s Runway",
+        "u": "https://www.tikr.com/blog/only-around-1-of-people-with-obesity-have-been-treated-thats-eli-lillys-runway?ref=yahoofinance&tlnk=yf-261204-8xwwm33c",
+        "s": "TIKR",
+        "d": "2026-12-04",
+        "k": "비만 환자 중 \"약 1%\"만이 치료를 받았습니다. 저기가 엘리 릴리의 런웨이야"
+      },
+      {
         "t": "Novo Nordisk (NVO) After The Downgrade Is The Obesity Story Still Mispriced",
         "u": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-nvo-downgrade-obesity-220946056.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "Novo Nordisk(NVO) 다운그레이드 이후 비만 이야기는 여전히 가격이 잘못되었습니다"
       },
       {
         "t": "Novo Nordisk Stock Is 72% Below Its Record. Does the New Ozempic Pill Make It a Buy?",
         "u": "https://247wallst.com/investing/2026/12/03/novo-nordisk-stock-is-72-below-its-record-does-the-new-ozempic-pill-make-it-a-buy/",
         "s": "24/7 Wall St.",
-        "d": "2026-12-04"
-      },
-      {
-        "t": "Novo Wins FDA Nod for Higher-Dose Ozempic Pill for Type 2 Diabetes",
-        "u": "https://finance.yahoo.com/healthcare/articles/novo-wins-fda-nod-higher-150100046.html",
-        "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "Novo Nordisk 주가는 기록 대비 72% 낮습니다. 새로운 Ozempic 알약이 구매에 도움이 됩니까?"
       }
     ],
     "stablecoin": [
       {
-        "t": "Robinhood Stocks Fall 4.51% After Paring an Early 11% Crypto-Driven Drop",
-        "u": "https://finance.yahoo.com/markets/stocks/articles/robinhood-stocks-fall-4-51-120645167.html",
-        "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "t": "Robinhood Falls 3%, Coinbase Sinks 10% as Bitcoin’s Slide Hits Crypto Trading",
+        "u": "https://www.tikr.com/blog/robinhood-falls-3-coinbase-sinks-10-as-bitcoins-slide-hits-crypto-trading?ref=yahoofinance&tlnk=yf-261204-42v2qmp7",
+        "s": "TIKR",
+        "d": "2026-12-04",
+        "k": "Bitcoin의 슬라이드가 암호화폐 거래를 강타함에 따라 Robinhood는 3% 하락하고 Coinbase는 10% 하락합니다."
       },
       {
-        "t": "Bitcoin Nears $50K, Hits Over 2-Year Low As Quantum Fears, Metaplanet Sale Plan Trigger $3B In Liquidations",
-        "u": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-price-50k-quantum-fears-metaplanet-btc-sale-liquidations/cN54H2xR9rM",
-        "s": "Stocktwits",
-        "d": "2026-12-04"
+        "t": "MSTR's Bitcoin Treasury Expands: Is the Growth Potential Rising?",
+        "u": "https://finance.yahoo.com/markets/crypto/articles/mstrs-bitcoin-treasury-expands-growth-131600634.html",
+        "s": "Yahoo Finance",
+        "d": "2026-12-04",
+        "k": "MSTR의 비트코인 ​​재무부 확장: 성장 잠재력이 높아지고 있습니까?"
       },
       {
-        "t": "Robinhood Faces Renewed Crypto Pressure: What's Next for HOOD?",
-        "u": "https://finance.yahoo.com/markets/crypto/articles/robinhood-faces-renewed-crypto-pressure-111100345.html",
+        "t": "Strategy (MSTR) Is Facing Fresh Pressure From Bitcoin Risks",
+        "u": "https://finance.yahoo.com/markets/crypto/articles/strategy-mstr-facing-fresh-pressure-131411327.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "Strategy (MSTR)는 비트코인 ​​위험으로 인해 새로운 압력에 직면해 있습니다."
       }
     ],
     "nuclear": [
@@ -208,59 +238,68 @@
         "t": "Missouri S&T and NuScale Power to Collaborate in the Pursuit of Advancing Nuclear Research and Workforce Training",
         "u": "https://finance.yahoo.com/energy/articles/missouri-t-nuscale-power-collaborate-115000370.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "미주리 S&T와 NuScale Power, 원자력 연구 발전 및 인력 교육 추구를 위해 협력"
       },
       {
         "t": "Nano Nuclear Energy Inc. (NNE) Upgraded to Buy: Here's What You Should Know",
         "u": "https://finance.yahoo.com/markets/stocks/articles/nano-nuclear-energy-inc-nne-160003299.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "Nano Nuclear Energy Inc.(NNE) 구매로 업그레이드: 알아야 할 사항은 다음과 같습니다."
       },
       {
         "t": "The U. of I. and NANO Nuclear Complete Technical Audit Meetings with U.S. Nuclear Regulatory Commission to Advance KRONOS MMR™ Construction Permit Application Review",
         "u": "https://finance.yahoo.com/energy/articles/u-nano-nuclear-complete-technical-133000881.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-03"
+        "d": "2026-12-03",
+        "k": "I. of I.와 NANO Nuclear는 KRONOS MMR™ 건설 허가 신청 검토를 발전시키기 위해 미국 원자력 규제 위원회와 기술 감사 회의를 완료했습니다."
       }
     ],
     "space": [
       {
+        "t": "Rocket Lab Stock Is Down 66%. Is It Cheap Enough to Buy Yet?",
+        "u": "https://www.fool.com/investing/2026/12/04/rocket-lab-stock-is-down-66-is-it-cheap-enough-to-buy-yet/",
+        "s": "Motley Fool",
+        "d": "2026-12-04",
+        "k": "로켓 연구소 주식은 66% 하락했습니다. 아직 구매할 수 있을 만큼 충분히 저렴합니까?"
+      },
+      {
         "t": "SpaceX’s Week Brings An Nvidia Orbital Computer And Tesla Merger Talks — But RKLB, FLY And ASTS Leave It In The Dust",
         "u": "https://stocktwits.com/news-articles/markets/equity/spacex-week-nvidia-orbital-computer-tesla-merger-talks-rklb-fly-asts-leave-it-in-dust/cN54ZeMR9re",
         "s": "Stocktwits",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "SpaceX의 이번 주에는 Nvidia 궤도 컴퓨터와 Tesla 합병 회담이 열리지만 RKLB, FLY 및 ASTS는 이를 무시합니다."
       },
       {
         "t": "Amazon’s 120 Blue Origin Launches Aim at SpaceX’s Profit Engine. Leo Trails Starlink 400-Plus to 11,000-Plus",
         "u": "https://www.tikr.com/blog/amazons-120-blue-origin-launches-aim-at-spacexs-profit-engine-leo-trails-starlink-400-plus-to-11000-plus?ref=yahoofinance&tlnk=yf-261204-4jv33wqq",
         "s": "TIKR",
-        "d": "2026-12-04"
-      },
-      {
-        "t": "Rocket Lab Stock Is Down Over 60% From Its Peak, but Customers Are Paying More to Wait in Line",
-        "u": "https://www.fool.com/investing/2026/12/03/rocket-lab-stock-is-down-over-60-from-its-peak-but-customers-are-paying-more-to-wait-in-line/",
-        "s": "Motley Fool",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "Amazon의 120 Blue Origin이 SpaceX의 수익 엔진을 목표로 출시되었습니다. Leo Trails Starlink 400-Plus에서 11,000-Plus로"
       }
     ],
     "chips": [
       {
-        "t": "Dow Jones Futures Rise But Techs Tumble As OpenAI News Hit Anthropic, Nvidia, Other AI Stocks",
-        "u": "https://finance.yahoo.com/m/5f57383d-d872-3c97-b1dd-a5bcf9a1aa43/dow-jones-futures-rise-but.html",
+        "t": "Nvidia Reportedly Delays 10-Q Filing After Huang's Congressional Grilling",
+        "u": "https://finance.yahoo.com/m/d78de4df-5009-3ae1-98b5-ea1adfa47fbd/nvidia-reportedly-delays-10-q.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "Nvidia는 Huang의 의회 굽기 이후 10-Q 제출을 연기한 것으로 알려졌습니다"
       },
       {
-        "t": "Nvidia Stock Falls After Jensen Huang Gets Grilled by Senate Committee Members",
-        "u": "https://finance.yahoo.com/technology/ai/articles/nvidia-stock-falls-jensen-huang-120706225.html",
+        "t": "How much regulatory risk does Nvidia face after Huang’s Senate testimony?",
+        "u": "https://finance.yahoo.com/technology/ai/articles/much-regulatory-risk-does-nvidia-141905190.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "d": "2026-12-04",
+        "k": "황의 상원 증언 이후 Nvidia는 얼마나 많은 규제 위험에 직면합니까?"
       },
       {
-        "t": "Goldman loves Nvidia. But don't expect the stock to beat its peers anytime soon",
-        "u": "https://finance.yahoo.com/markets/article/goldman-loves-nvidia-but-dont-expect-the-stock-to-beat-its-peers-anytime-soon-114949292.html",
-        "s": "Yahoo Finance",
-        "d": "2026-12-04"
+        "t": "Michael Wilson Added Broadcom to Morgan Stanley’s Buy List Monday. Today It’s Down 5% as OpenAI’s Revenue Report Hits AI Chips",
+        "u": "https://247wallst.com/investing/2026/12/04/michael-wilson-added-broadcom-to-morgan-stanleys-buy-list-monday-today-its-down-5-as-openais-revenue-report-hits-ai-chips/",
+        "s": "24/7 Wall St.",
+        "d": "2026-12-04",
+        "k": "Michael Wilson은 월요일 Morgan Stanley의 구매 목록에 Broadcom을 추가했습니다. OpenAI의 수익 보고서가 AI 칩에 도달하면서 오늘은 5% 하락했습니다."
       }
     ]
   }
