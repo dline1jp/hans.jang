@@ -201,15 +201,29 @@
   }
 
   // 본문을 하나도 못 가져왔을 때: 한글 제목과 요약만 보여 주고 원문으로 안내합니다.
-  function fallback(url, title, summary) {
+  function fallback(url, title, summary, status) {
     setTitle(title || url, "");
     badgeBox.textContent = summary ? "요약 번역" : "원문 기사";
     if (summary) {
       summaryBox.textContent = summary;
       summaryBox.hidden = false;
     }
-    showStatus("본문 번역을 불러오지 못했습니다. 아래 원문 기사에서 확인해 주세요.", false);
+    showStatus(fallbackReason(status), false);
     sourceLink.href = url || "#";
+  }
+
+  // 왜 본문을 못 가져왔는지에 맞는 안내 문구. (서버가 돌려준 상태 코드로 구분합니다)
+  function fallbackReason(status) {
+    if (status === 403) {
+      return "프리미엄 비밀번호를 확인하지 못했습니다. 한스장 프리미엄에 다시 들어간 뒤(비밀번호 입력) 이 기사를 열어 주세요.";
+    }
+    if (status === 400) {
+      return "이 매체는 자동번역 대상이 아닙니다(번역은 주요 해외 매체만 됩니다). 아래 원문 기사에서 확인해 주세요.";
+    }
+    if (status === 404 || status === 502 || status === 504) {
+      return "원문 사이트가 본문 읽기를 막았습니다(유료벽·로봇 차단). 아래 원문 기사에서 확인해 주세요.";
+    }
+    return "본문 번역을 불러오지 못했습니다. 아래 원문 기사에서 확인해 주세요.";
   }
 
   // 미리 번역해 둔 자료에 없으면, 지금 이 자리에서 서버에 번역을 부탁합니다. (한 번만)
@@ -222,11 +236,15 @@
       (pass ? "&pass=" + encodeURIComponent(pass) : "");
     fetch(apiUrl, { cache: "no-store" })
       .then(function (response) {
-        if (!response.ok) { throw new Error("HTTP " + response.status); }
+        if (!response.ok) {
+          var error = new Error("HTTP " + response.status);
+          error.status = response.status;
+          throw error;
+        }
         return response.json();
       })
       .then(function (data) { renderLive(data || {}, url); })
-      .catch(function () { fallback(url, passedTitle, passedSummary); });
+      .catch(function (error) { fallback(url, passedTitle, passedSummary, error && error.status); });
   }
 
   var url = param("u");

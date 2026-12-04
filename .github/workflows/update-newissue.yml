@@ -1,0 +1,32 @@
+name: Update new-issue news links
+on:
+  workflow_dispatch:
+  schedule:
+    # 매일 06:10 (한국시간) = 21:10 UTC 전날.
+    # '돈 될 수 있는 새이슈 · 새기술' 테마별 근거 기사를 그날 기사로 바꿉니다.
+    # (번역 리더가 읽을 수 있는 매체만 골라 담습니다 — update_newissue.py 의 SAFE_HOSTS)
+    - cron: "10 21 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: update-newissue
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python Premium/news/update_newissue.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Premium/news/newissue-data.json
+          git diff --cached --quiet || git commit -m "Update daily new-issue news links"
+          # 같은 시각에 도는 다른 갱신 작업이 먼저 푸시했을 수 있으므로 리베이스 후 푸시합니다.
+          git pull --rebase --autostash origin main
+          git push
