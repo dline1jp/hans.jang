@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-04",
-  "generated": "2026-12-04 23:34 KST",
+  "generated": "2026-12-04 23:36 KST",
   "source": "Yahoo Finance RSS",
   "themes": {
     "ai-hack": [
@@ -120,11 +120,11 @@
     ],
     "humanoid": [
       {
-        "t": "Tesla's Elon Musk on grimy robotaxis, naps behind the wheel, and what kids should study",
-        "u": "https://finance.yahoo.com/technology/article/teslas-elon-musk-on-grimy-robotaxis-naps-behind-the-wheel-and-what-kids-should-study-133942636.html",
+        "t": "Tesla's Elon Musk on grimy robotaxis, naps behind the wheel, and the future of bitcoin",
+        "u": "https://finance.yahoo.com/technology/article/teslas-elon-musk-on-grimy-robotaxis-naps-behind-the-wheel-and-the-future-of-bitcoin-143622278.html",
         "s": "Yahoo Finance",
         "d": "2026-12-04",
-        "k": "지저분한 로봇택시를 타는 Tesla의 Elon Musk, 운전석에서 낮잠을 자는 모습, 아이들이 공부해야 할 것"
+        "k": "지저분한 로봇택시를 탄 Tesla의 Elon Musk, 운전석에서 낮잠을 자는 모습, 그리고 비트코인의 미래"
       },
       {
         "t": "Can Serve Robotics' Chicago Expansion Broaden Its Delivery Reach?",
@@ -134,11 +134,11 @@
         "k": "Serve Robotics의 시카고 확장으로 배달 범위가 확대될 수 있습니까?"
       },
       {
-        "t": "Kraken launches U.S.-regulated single-stock perpetual futures on Kraken Pro",
-        "u": "https://finance.yahoo.com/markets/options/articles/kraken-launches-u-regulated-single-142445937.html",
-        "s": "Yahoo Finance",
+        "t": "Elon Musk Just Said This Product Could Make Up 80% of Tesla’s Revenue",
+        "u": "https://www.fool.com/investing/2026/12/04/elon-musk-just-said-this-product-could-make-up-80-of-tesla-s-revenue/",
+        "s": "Motley Fool",
         "d": "2026-12-04",
-        "k": "Kraken은 Kraken Pro에서 미국이 규제하는 단일 주식 영구 선물을 출시합니다."
+        "k": "Elon Musk는 이 제품이 Tesla 매출의 80%를 차지할 수 있다고 말했습니다."
       }
     ],
     "robotaxi": [
@@ -288,18 +288,18 @@
         "k": "Nvidia는 Huang의 의회 굽기 이후 10-Q 제출을 연기한 것으로 알려졌습니다"
       },
       {
+        "t": "S&P 500 Today: NVIDIA Getting Hit By OpenAI Miss, Washington Scrutiny",
+        "u": "https://247wallst.com/investing/2026/12/04/sp-500-today-nvidia-getting-hit-by-openai-miss-washington-scrutiny/",
+        "s": "24/7 Wall St.",
+        "d": "2026-12-04",
+        "k": "현재 S&P 500: NVIDIA가 워싱턴 조사에서 OpenAI 미스로 타격을 받음"
+      },
+      {
         "t": "How much regulatory risk does Nvidia face after Huang’s Senate testimony?",
         "u": "https://finance.yahoo.com/technology/ai/articles/much-regulatory-risk-does-nvidia-141905190.html",
         "s": "Yahoo Finance",
         "d": "2026-12-04",
         "k": "황의 상원 증언 이후 Nvidia는 얼마나 많은 규제 위험에 직면합니까?"
-      },
-      {
-        "t": "Michael Wilson Added Broadcom to Morgan Stanley’s Buy List Monday. Today It’s Down 5% as OpenAI’s Revenue Report Hits AI Chips",
-        "u": "https://247wallst.com/investing/2026/12/04/michael-wilson-added-broadcom-to-morgan-stanleys-buy-list-monday-today-its-down-5-as-openais-revenue-report-hits-ai-chips/",
-        "s": "24/7 Wall St.",
-        "d": "2026-12-04",
-        "k": "Michael Wilson은 월요일 Morgan Stanley의 구매 목록에 Broadcom을 추가했습니다. OpenAI의 수익 보고서가 AI 칩에 도달하면서 오늘은 5% 하락했습니다."
       }
     ]
   }
