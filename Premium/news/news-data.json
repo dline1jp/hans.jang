@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T03:11+09:00",
- "updatedLabel": "2026-12-04 03:11",
+ "updated": "2026-12-04T18:43+09:00",
+ "updatedLabel": "2026-12-04 18:43",
  "groups": [
   {
    "id": "yahoo",
@@ -11,84 +11,83 @@
      "name": "뉴스 (본문 한글 번역)",
      "items": [
       {
-       "title": "나는 2027년 약세장에 대해 걱정하지 않습니다. 그 이유는 다음과 같습니다.",
-       "url": "https://www.fool.com/investing/2026/12/03/im-not-worried-about-a-bear-market-in-2027-heres-why/?.tsrc=rss",
-       "time": "03:05",
+       "title": "다우존스 선물 하락, OpenAI 뉴스에 기술주 하락; Anthropic, Palo Alto가 신규 구매 주도",
+       "url": "https://finance.yahoo.com/m/5f57383d-d872-3c97-b1dd-a5bcf9a1aa43/dow-jones-futures-fall%2C-techs.html?.tsrc=rss",
+       "time": "18:24",
        "meta": "야후파이낸스",
-       "original": "I'm Not Worried About a Bear Market in 2027. Here's Why.",
+       "original": "Dow Jones Futures Fall, Techs Tumble On OpenAI News; Anthropic, Palo Alto Lead New Buys",
        "body": true
       },
       {
-       "title": "오늘 C3.ai 주식이 하락한 이유",
-       "url": "https://www.fool.com/investing/2026/12/03/why-c3-ai-stock-is-down-today/?.tsrc=rss",
-       "time": "03:00",
+       "title": "OpenAI는 내부 목표를 추적하는 것으로 알려졌습니다. 비트코인 폭락 - 시장을 움직이는 요인",
+       "url": "https://finance.yahoo.com/markets/articles/openai-reportedly-trails-internal-targets-092014650.html?.tsrc=rss",
+       "time": "18:20",
        "meta": "야후파이낸스",
-       "original": "Why C3.ai Stock Is Down Today",
+       "original": "OpenAI reportedly trails internal targets; Bitcoin slumps - what’s moving markets",
        "body": true
       },
       {
-       "title": "업데이트: 황이 상원에서 증언하는 동안 기술이 부문별 후퇴를 상쇄하는 데 도움이 되면서 미국 주식 지수는 혼합 거래됩니다.",
-       "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-trade-mixed-175559180.html?.tsrc=rss",
-       "time": "02:55",
+       "title": "OpenAI 성장 둔화로 기술주 급락",
+       "url": "https://uk.finance.yahoo.com/news/tech-stocks-plunge-openai-growth-091622949.html?.tsrc=rss",
+       "time": "18:16",
        "meta": "야후파이낸스",
-       "original": "Update: US Equity Indexes Trade Mixed as Technology Helps Offset Sectoral Retreat While Huang Testifies to Senate",
+       "original": "Tech stocks plunge as OpenAI’s growth falters",
        "body": true
       },
       {
-       "title": "관세는 미국의 수익 성장을 '더 평평하게' 환불합니다. 하지만 얼마일까요?",
-       "url": "https://finance.yahoo.com/m/5f9335ab-1905-3a72-8a73-f02a87ec6fa8/tariff-refunds-%27flatter%27-u.s..html?.tsrc=rss",
-       "time": "02:55",
+       "title": "오늘의 주식 시장: OpenAI 보고서가 AI에 대한 두려움을 되살리면서 Dow, S&P 500, Nasdaq 하락, 일자리 보고서 발표",
+       "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-jobs-090432413.html?.tsrc=rss",
+       "time": "18:04",
        "meta": "야후파이낸스",
-       "original": "Tariff Refunds 'Flatter' U.S. Earnings Growth. But Just How Much?",
+       "original": "Stock market today: Dow, S&P 500, Nasdaq fall as OpenAI report revives AI fears, with jobs report on deck",
        "body": true
       },
       {
-       "title": "강력한 광고 수익 가속화로 메타 플랫폼(META)을 위한 AI 수익화 전략 재확인",
-       "url": "https://finance.yahoo.com/technology/articles/strong-ad-revenue-acceleration-reaffirms-174854576.html?.tsrc=rss",
-       "time": "02:48",
+       "title": "Schwab의 배당금 ETF는 2026년에 약 30% 상승했습니다. 역사는 다른 최고의 해를 뒤따른 것을 말해줍니다.",
+       "url": "https://www.fool.com/investing/2026/12/04/schwab-s-dividend-etf-is-up-about-30-in-2026-history-says-what-followed-its-other-best-years/?.tsrc=rss",
+       "time": "17:58",
        "meta": "야후파이낸스",
-       "original": "Strong Ad Revenue Acceleration Reaffirms AI Monetization Strategy for Meta Platforms (META)",
+       "original": "Schwab's Dividend ETF Is Up About 30% in 2026. History Says What Followed Its Other Best Years.",
        "body": true
       },
       {
-       "title": "오늘, 12월 3일 주식 시장: 사이버 보안 주식이 급등하고 Nvidia CEO가 의회를 앞두고 월스트리트의 AI 거래가 전환되고 있습니다.",
-       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-wall-street-s-ai-trade-takes-a-turn-as-cybersecurity-stocks-surge-and-nvidia-ceo-faces-congress/?.tsrc=rss",
-       "time": "02:42",
+       "title": "나스닥 선물은 OpenAI 자금 조달 문제로 인해 2.6% 하락했습니다. 비농업 급여가 기다리고 있습니다",
+       "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-flat-amid-023100991.html?.tsrc=rss",
+       "time": "15:47",
        "meta": "야후파이낸스",
-       "original": "Stock Market Today, Dec. 3: Wall Street's AI Trade Takes a Turn as Cybersecurity Stocks Surge and Nvidia CEO Faces Congress",
+       "original": "Nasdaq futures slide 2.6% on OpenAI funding questions; nonfarm payrolls awaited",
        "body": true
       },
       {
-       "title": "오늘 마이크론 주식이 상승한 이유",
-       "url": "https://www.fool.com/investing/2026/12/03/why-micron-stock-is-up-today/?.tsrc=rss",
-       "time": "02:40",
+       "title": "미국 주식이 지그재그로 움직이자 아시아 주식은 하락하고 비트코인은 2년 만에 최저치로 떨어졌습니다.",
+       "url": "https://finance.yahoo.com/markets/articles/asian-shares-fall-us-stocks-053600516.html?.tsrc=rss",
+       "time": "14:36",
        "meta": "야후파이낸스",
-       "original": "Why Micron Stock Is Up Today",
+       "original": "Asian shares fall after US stocks zigzag, while bitcoin tumbles to a 2-year low",
        "body": true
       },
       {
-       "title": "Compass(COMP): 14%의 수익 성장과 비용 시너지 효과로 추가 상승 가능성을 얻을 수 있습니까?",
-       "url": "https://finance.yahoo.com/markets/stocks/articles/compass-comp-14-revenue-growth-173019535.html?.tsrc=rss",
-       "time": "02:30",
+       "title": "이 1가지 예측은 Micron이 2027년 최고의 성과를 내는 S&P 500 주식인 이유일 수 있습니다.",
+       "url": "https://www.fool.com/investing/2026/12/04/this-1-projection-could-be-why-micron-is-the-best-performing-s-and-p-500-stock-of-2027/?.tsrc=rss",
+       "time": "14:20",
        "meta": "야후파이낸스",
-       "original": "Compass (COMP): Can 14% Revenue Growth and Cost Synergies Unlock Further Upside?",
+       "original": "This 1 Projection Could Be Why Micron Is the Best-Performing S&P 500 Stock of 2027",
        "body": true
       },
       {
-       "title": "비트코인이 다시 하락한 이유",
-       "url": "https://www.fool.com/investing/2026/12/03/why-bitcoin-just-dropped-again/?.tsrc=rss",
-       "time": "02:20",
+       "title": "OpenAI 매출 부족으로 AI 지출에 대한 우려가 다시 불붙으면서 아시아 주식 하락",
+       "url": "https://finance.yahoo.com/technology/ai/articles/asian-stocks-slide-openai-revenue-044647159.html?.tsrc=rss",
+       "time": "13:46",
        "meta": "야후파이낸스",
-       "original": "Why Bitcoin Just Dropped Again",
+       "original": "Asian stocks slide as OpenAI revenue shortfall rekindles AI spending fears",
        "body": true
       },
       {
-       "title": "오늘의 주식 시장: Dow, Nasdaq 분기; 비트코인 슬라이드; 황이 상원에 직면하다(생방송)",
-       "url": "https://finance.yahoo.com/m/a8b17762-be21-3a91-8e30-eb7651528f27/stock-market-today%3A-dow%2C.html?.tsrc=rss",
-       "time": "02:14",
+       "title": "SpaceX는 월스트리트의 가장 거친 거래 이야기의 중심에 있습니다.",
+       "url": "https://www.thestreet.com/investing/stocks/spacex-is-at-the-center-of-wall-streets-wildest-deal-talk?.tsrc=rss",
+       "time": "13:33",
        "meta": "야후파이낸스",
-       "original": "Stock Market Today: Dow, Nasdaq Diverge; Bitcoin Slides; Huang Faces Senate (Live Coverage)",
-       "body": true
+       "original": "SpaceX is at the center of Wall Street's wildest deal talk"
       }
      ]
     }
@@ -103,63 +102,63 @@
      "name": "오늘 주요 미국 뉴스",
      "items": [
       {
-       "title": "뉴욕증시, 엔비디아 청문회·가상화폐 불안에 하락출발",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447973",
-       "time": "00:01",
+       "title": "오픈AI 실적 우려에 亞 증시 급락…나스닥 선물 '뚝'(상보)",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448108",
+       "time": "14:39",
        "meta": "연합인포맥스"
       },
       {
-       "title": "젠슨 황 \"메가스피드의 中 우회 공급 없었다 믿어…기밀 제공 안해\"(종합2보)",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447981",
-       "time": "01:50",
+       "title": "머스크 \"택시 사업은 고된 일\"…테슬라 '사이버캡' 판매 속도 조절 시사",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448063",
+       "time": "10:56",
        "meta": "연합인포맥스"
       },
       {
-       "title": "젠슨 황 \"메가스피드의 中 우회 공급 없었다 믿어…기밀 제공 안해\"(종합)",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447978",
-       "time": "00:57",
+       "title": "S&P500 선물, 11월 고용 앞둔 경계감에 약보합…美국채금리↑",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448062",
+       "time": "10:51",
        "meta": "연합인포맥스"
       },
       {
-       "title": "젠슨 황 \"메가스피드의 中 우회 공급 없었다고 믿어…기밀 제공 안 해\"",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447975",
-       "time": "00:33",
+       "title": "UBS \"엔비디아 사태, 미·중 디커플링의 한계 시험할 것\"",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448052",
+       "time": "10:22",
        "meta": "연합인포맥스"
       },
       {
-       "title": "비트코인 5만1천달러대로 추락…AI발 '암호화 붕괴' 공포에 2년來 최저",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447969",
-       "time": "12/03 23:37",
+       "title": "앤트로픽, 나스닥100 지수에 편입…이달 21일 반영",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448048",
+       "time": "10:08",
        "meta": "연합인포맥스"
       },
       {
-       "title": "씨티 \"S&P 500 내년 목표 8,300…연준 내년 하반기 완화\"",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447944",
-       "time": "12/03 17:09",
+       "title": "[뉴욕 마켓 브리핑](4일)",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448027",
+       "time": "09:16",
        "meta": "연합인포맥스"
       },
       {
-       "title": "엔비디아 최첨단 반도체 가격, 中 암시장서 폭등",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447880",
-       "time": "12/03 13:16",
+       "title": "앤트로픽, 사상 최고치에 시총 1.6조달러…8%↑",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448008",
+       "time": "08:24",
        "meta": "연합인포맥스"
       },
       {
-       "title": "[美증시 23시간] 잠들지 않는 월가…글로벌 자금 흡수 가속하나",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447862",
-       "time": "12/03 12:00",
+       "title": "허쉬, 단백질 바 기업 '빌트 브랜즈' 32억 달러에 인수…주가는 하락",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447998",
+       "time": "07:29",
        "meta": "연합인포맥스"
       },
       {
-       "title": "[美증시 23시간] 거래시간 늘면 변동성 줄까…월가는 유동성 우려",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447863",
-       "time": "12/03 12:00",
+       "title": "[뉴욕증시-1보] 엔비디아만 비켜간 반도체 훈풍…필리 4% 급등",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447991",
+       "time": "06:10",
        "meta": "연합인포맥스"
       },
       {
-       "title": "골드만삭스, AI가 미국인 일자리 뺏는 첫 징후 포착",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447848",
-       "time": "12/03 11:16",
+       "title": "청문회로 변죽 울린 엔비디아 주가…무슨 말에 투자자 반응했나",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447988",
+       "time": "04:48",
        "meta": "연합인포맥스"
       }
      ]
@@ -175,63 +174,63 @@
      "name": "오늘 주요 뉴스",
      "items": [
       {
-       "title": "[속보] 젠슨 황 “칩 밀수 관련해서 미 당국으로부터 조사받은 기억은 없다”",
-       "url": "https://www.blockmedia.co.kr/archives/1174186",
-       "time": "03:05",
+       "title": "[퇴근길시황] ‘오픈AI 쇼크’ 코스피 5% 급락⋯비트코인 5만달러 위태·ETF 8.7억달러 이탈",
+       "url": "https://www.blockmedia.co.kr/archives/1174616",
+       "time": "18:00",
        "meta": "블록미디어"
       },
       {
-       "title": "[속보] 젠슨 황 “우리의 사이버보안을 강화하게 나에게 즉보할 보안책임자를 임명했다. 회사를 새롭게 만들 것”",
-       "url": "https://www.blockmedia.co.kr/archives/1174173",
-       "time": "02:50",
+       "title": "비트코인 급락에 투심 얼어붙었다…공포·탐욕 지수 ‘6’ 2월 이후 최저",
+       "url": "https://www.blockmedia.co.kr/archives/1174553",
+       "time": "17:15",
        "meta": "블록미디어"
       },
       {
-       "title": "[속보] 젠슨 황 “백악관이 엔비디아를 SEC 조사로부터 보호해주겠다는 약속 없었다”",
-       "url": "https://www.blockmedia.co.kr/archives/1174161",
-       "time": "02:37",
+       "title": "AI 암호체계 위협 속 비트코인 전문 운용사, 양자내성 금고 실증 성공",
+       "url": "https://www.blockmedia.co.kr/archives/1174496",
+       "time": "16:15",
        "meta": "블록미디어"
       },
       {
-       "title": "[속보] 젠슨 황 “엘리스 황이 접근 가능한 기기는 회사내 사용하지 않고 있어”",
-       "url": "https://www.blockmedia.co.kr/archives/1174158",
-       "time": "02:24",
+       "title": "’50K 버티기’ 비트코인, 3년9개월 만에 ‘평균 매입가’ 무너졌다…바닥 신호일까",
+       "url": "https://www.blockmedia.co.kr/archives/1174515",
+       "time": "16:00",
        "meta": "블록미디어"
       },
       {
-       "title": "[속보] 팀 스콧 상원 은행위원회 위원장 “엔비디아 이사회 소환장 발부 반대하지 않아”",
-       "url": "https://www.blockmedia.co.kr/archives/1174156",
-       "time": "02:22",
+       "title": "[마감시황] 코스피, 오픈AI 매출 둔화 우려에 5% 급락…5200선으로 후퇴",
+       "url": "https://www.blockmedia.co.kr/archives/1174528",
+       "time": "15:40",
        "meta": "블록미디어"
       },
       {
-       "title": "[속보] 젠슨 황 “중국 공산당이 국가안보 위협을 초래한다고 생각해”",
-       "url": "https://www.blockmedia.co.kr/archives/1174141",
-       "time": "02:02",
+       "title": "‘시행령 만능주의’에 갇힌 디지털자산법…규제 해소커녕 새 족쇄 될까",
+       "url": "https://www.blockmedia.co.kr/archives/1174476",
+       "time": "15:13",
        "meta": "블록미디어"
       },
       {
-       "title": "[속보] 젠슨 황 “반도체회사가 최종사용자를 인지하는 것은 거의 불가능”",
-       "url": "https://www.blockmedia.co.kr/archives/1174129",
-       "time": "01:59",
+       "title": "“비트코인 채굴보다 AI가 돈 된다면?”…마크 큐반·댄 헬드, 채굴 산업 놓고 설전",
+       "url": "https://www.blockmedia.co.kr/archives/1174475",
+       "time": "15:13",
        "meta": "블록미디어"
       },
       {
-       "title": "[속보] 젠슨 황 “메가스피드는 엔비디아 고객의 고객”",
-       "url": "https://www.blockmedia.co.kr/archives/1174127",
-       "time": "01:56",
+       "title": "인도, 기준금리 0.5%p ‘깜짝 인상’…물가 압력에 글로벌 긴축 확산",
+       "url": "https://www.blockmedia.co.kr/archives/1174502",
+       "time": "15:01",
        "meta": "블록미디어"
       },
       {
-       "title": "[속보] 젠슨 황 “국가 안보를 위해 회사와 정부 사이에 파트너가 돼야 한다. 엔비디아가 지정학적으로 어느 위치에 있는지 알게돼”",
-       "url": "https://www.blockmedia.co.kr/archives/1174125",
-       "time": "01:55",
+       "title": "[PQC 논란③] 양자공격에 은행은 계좌를 동결할 수 있다…비트코인은 어떻게 살아남을까",
+       "url": "https://www.blockmedia.co.kr/archives/1174440",
+       "time": "14:23",
        "meta": "블록미디어"
       },
       {
-       "title": "[속보] 젠슨 황 “트럼프 대통령과의 저녁식사를 위해 그에게 1백만달러를 지불하지 않았다. CEO 복귀를 위한 뒷거래도 없었다”",
-       "url": "https://www.blockmedia.co.kr/archives/1174120",
-       "time": "01:43",
+       "title": "[속보] 코스피 4.8% 급락에 매도 사이드카 발동",
+       "url": "https://www.blockmedia.co.kr/archives/1174490",
+       "time": "14:19",
        "meta": "블록미디어"
       }
      ]
@@ -247,63 +246,63 @@
      "name": "오늘 주요 뉴스",
      "items": [
       {
-       "title": "Stanley Black & Decker, 골드만삭스 콘퍼런스서 성장과 수익성 확대 전략 제시",
-       "url": "https://kr.investing.com/news/transcripts/article-93CH-2198666",
-       "time": "12/03 18:01",
+       "title": "Erasca 최고법무책임자, 주식 247만 달러어치 매각",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2199405",
+       "time": "09:31",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "GitLab, UBS 기술 콘퍼런스서 통제 가능한 AI 플랫폼 전략 강조",
-       "url": "https://kr.investing.com/news/transcripts/article-93CH-2198665",
-       "time": "12/03 18:01",
+       "title": "Erasca 이사 Julie Hambleton, 보통주 약 158만 달러어치 매도",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2199404",
+       "time": "09:31",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "Climb Bio, Piper Sandler 콘퍼런스서 임상 진전과 2027년 주요 일정 제시",
-       "url": "https://kr.investing.com/news/transcripts/article-93CH-2198658",
-       "time": "12/03 17:46",
+       "title": "Samsara 주가, 호실적에도 하락하는 이유는?",
+       "url": "https://kr.investing.com/news/stock-market-news/article-93CH-2199403",
+       "time": "09:31",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "Authentic Brands, True Religion 인수 독점 협상…기업가치 10억 달러 미만",
-       "url": "https://kr.investing.com/news/stock-market-news/article-2198659",
-       "time": "12/03 17:46",
+       "title": "Guidewire Software 주가, 오늘 장전 거래서 10.7% 급락한 이유",
+       "url": "https://kr.investing.com/news/stock-market-news/article-93CH-2199402",
+       "time": "09:30",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "Claritev, Piper Sandler 헬스케어 콘퍼런스서 성장 가속 전망",
-       "url": "https://kr.investing.com/news/transcripts/article-93CH-2198657",
-       "time": "12/03 17:46",
+       "title": "Argan 주가, 장전 거래서 6.2% 급등…실적 호조에 배당 확대까지",
+       "url": "https://kr.investing.com/news/stock-market-news/article-93CH-2199401",
+       "time": "09:25",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "이노비바, Piper Sandler 헬스케어 콘퍼런스서 로열티 넘어선 성장 전략 제시",
-       "url": "https://kr.investing.com/news/transcripts/article-93CH-2198656",
-       "time": "12/03 17:45",
+       "title": "PagerDuty 주가, 개장 전 거래서 10.6% 급등한 이유",
+       "url": "https://kr.investing.com/news/stock-market-news/article-93CH-2199400",
+       "time": "09:23",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "Sunday Lake Gold, 귀금속·Critical Minerals 콘퍼런스서 Fenelon 집중 조명",
-       "url": "https://kr.investing.com/news/transcripts/article-93CH-2198654",
-       "time": "12/03 17:39",
+       "title": "SentinelOne 주가, 오늘 급등한 이유는?",
+       "url": "https://kr.investing.com/news/stock-market-news/article-93CH-2199399",
+       "time": "09:20",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "Quanterix, Piper Sandler 헬스케어 콘퍼런스서 턴어라운드 진전",
-       "url": "https://kr.investing.com/news/transcripts/article-93CH-2198653",
-       "time": "12/03 17:38",
+       "title": "IDT 주가, 실적 호조에 시간외 거래서 상승한 이유는?",
+       "url": "https://kr.investing.com/news/stock-market-news/article-93CH-2199398",
+       "time": "09:18",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "호브내니언 엔터프라이즈 Q4 실적 에상치보다 저조, 수익 예상치를 넘어",
-       "url": "https://kr.investing.com/news/earnings/article-2198652",
-       "time": "12/03 17:37",
+       "title": "비스타리 자금 조달 추진 속 주요 보험사들, 납품업체 신용보험 축소 - 보도",
+       "url": "https://kr.investing.com/news/stock-market-news/article-93CH-2199397",
+       "time": "09:17",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "Cardiff Oncology, Piper Sandler 콘퍼런스서 임상 3상 추진 계획 강조",
-       "url": "https://kr.investing.com/news/transcripts/article-93CH-2198649",
-       "time": "12/03 17:35",
+       "title": "Erasca CFO David M. Chacko, 자사주 약 $1,270만 매도",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2199396",
+       "time": "09:17",
        "meta": "인베스팅닷컴"
       }
      ]
@@ -319,63 +318,63 @@
      "name": "오늘 주요 뉴스",
      "items": [
       {
-       "title": "벌써 총선 준비?…한마음된 여야 '예산 나눠먹기'",
-       "url": "https://www.hankyung.com/article/2026120382451",
-       "time": "12/03 17:39",
+       "title": "\"소원을 말해봐\"…네이버·쿠팡 위협하는 'AI 비서' 떴다",
+       "url": "https://www.hankyung.com/article/2026120406361",
+       "time": "17:47",
        "meta": "한국경제"
       },
       {
-       "title": "바이오기업 간 첫 적대적 M&A…지투지, 메타바이오 공개매수",
-       "url": "https://www.hankyung.com/article/2026120382741",
-       "time": "12/03 17:48",
+       "title": "\"모회사는 자회사 사용자 아니다\"…노동위, 사용자 확장에 제동",
+       "url": "https://www.hankyung.com/article/2026120406351",
+       "time": "17:57",
        "meta": "한국경제"
       },
       {
-       "title": "美, 젠슨 황 사태 화들짝…AI칩 새는 틈 막아 '中 고사작전'",
-       "url": "https://www.hankyung.com/article/2026120382231",
-       "time": "12/03 17:56",
+       "title": "단독 3.8조에 팔리는 테일러메이드…F&F가 사나",
+       "url": "https://www.hankyung.com/article/2026120405741",
+       "time": "17:39",
        "meta": "한국경제"
       },
       {
-       "title": "靑 \"中의 비핵화 침묵, 北 입장에 동의라고 보지 않는다\"",
-       "url": "https://www.hankyung.com/article/2026120382131",
-       "time": "12/03 17:34",
+       "title": "1억弗에서 1조弗까지 62년…삼전닉스 '수출 금자탑' 세웠다",
+       "url": "https://www.hankyung.com/article/2026120406071",
+       "time": "17:42",
        "meta": "한국경제"
       },
       {
-       "title": "\"내년 6월까지 절세 매물 쏟아져…집값 조정 길어질 수도\"",
-       "url": "https://www.hankyung.com/article/2026120383271",
-       "time": "12/03 17:53",
+       "title": "속보 전국 법원장들 \"재판 독립 침해하는 탄핵에 단호히 반대\"",
+       "url": "https://www.hankyung.com/article/2026120407127",
+       "time": "18:32",
        "meta": "한국경제"
       },
       {
-       "title": "비트코인, 하루새 10%대 급락…\"암호체계 보안 위협\"",
-       "url": "https://www.hankyung.com/article/2026120385261",
-       "time": "12/03 23:02",
+       "title": "양자컴 없이도 뚫릴라…'만능 키'된 AI에 자산시장 초비상",
+       "url": "https://www.hankyung.com/article/2026120406011",
+       "time": "17:53",
        "meta": "한국경제"
       },
       {
-       "title": "현대차 30년 만에 국내 신공장…\"울산을 전기차 심장으로\"",
-       "url": "https://www.hankyung.com/article/2026120382721",
-       "time": "12/03 17:45",
+       "title": "103조 철도 혁명 … 3기 신도시 입주 전에 철길 뚫는다",
+       "url": "https://www.hankyung.com/article/2026120405411",
+       "time": "17:56",
        "meta": "한국경제"
       },
       {
-       "title": "다산경영상 최고의 CEO '변화의 설계자' 최태원",
-       "url": "https://www.hankyung.com/article/2026120382711",
-       "time": "12/03 17:44",
+       "title": "오픈AI 악재에 휘청…코스피·코스닥 매도 사이드카",
+       "url": "https://www.hankyung.com/article/2026120405841",
+       "time": "17:43",
        "meta": "한국경제"
       },
       {
-       "title": "젠슨 황, 美 상원 공개청문회 출석...의원들 집중 추궁",
-       "url": "https://www.hankyung.com/article/202612048566i",
-       "time": "01:59",
+       "title": "법원장 회의 4시간 24분만에 종료…곧 공동입장 낼 듯",
+       "url": "https://www.hankyung.com/article/2026120407017",
+       "time": "18:27",
        "meta": "한국경제"
       },
       {
-       "title": "\"메모리 공급난 2028년까지 간다\"…사스포칼립소 비껴간 스노우플레이크[박신영의 개장전 요것만]",
-       "url": "https://www.hankyung.com/article/202612048544i",
-       "time": "00:44",
+       "title": "산업은행 \"퇴직연금·뱅킹 시스템 해킹 정황…유출 가능성 조사\"",
+       "url": "https://www.hankyung.com/article/2026120406487",
+       "time": "17:44",
        "meta": "한국경제"
       }
      ]
@@ -391,40 +390,40 @@
      "name": "많이 본 뉴스",
      "items": [
       {
-       "title": "\"수익 나면 '이것'부터 뺀다\"…올해만 63억 번 베테랑의 생존법",
-       "url": "https://n.news.naver.com/article/018/0006419973",
-       "time": "12/03 23:40",
-       "meta": "이데일리"
-      },
-      {
-       "title": "\"태원이 형 본전 왔네\" 개미들 들썩…삼전닉스에 또 '희소식' [종목+]",
-       "url": "https://n.news.naver.com/article/015/0005361779",
-       "time": "12/03 22:01",
+       "title": "'암호 공포'에 오픈AI 쇼크까지…코스피·코스닥 동시 매도 사이드카",
+       "url": "https://n.news.naver.com/article/015/0005362093",
+       "time": "16:57",
        "meta": "한국경제"
       },
       {
-       "title": "“마침내 그들이 왔다” 9월 만에 처음…‘삼전닉스’ 주가 신바람 나는 이유 [투자360]",
-       "url": "https://n.news.naver.com/article/016/0002732343",
-       "time": "12/03 21:41",
-       "meta": "헤럴드경제"
+       "title": "'오픈AI 쇼크' 韓증시 덮쳤다…코스피 5% 급락하며 5300선 반납(종합)",
+       "url": "https://n.news.naver.com/article/003/0014364553",
+       "time": "16:11",
+       "meta": "뉴시스"
       },
       {
-       "title": "하이닉스로 14억 날리고도…63억 벌어들인 주식 고수 비법",
-       "url": "https://n.news.naver.com/article/015/0005361775",
-       "time": "12/03 21:15",
-       "meta": "한국경제"
+       "title": "“제가 오전에 꿈을 꿨던건가요”…코스피, 오픈AI발 충격에 5.01% 하락",
+       "url": "https://n.news.naver.com/article/009/0005773473",
+       "time": "16:06",
+       "meta": "매일경제"
       },
       {
-       "title": "“반대매매 막으려 금요일에 9600 손절…캐피탈 어떻게 갚냐”",
-       "url": "https://n.news.naver.com/article/021/0002837502",
-       "time": "12/03 20:54",
+       "title": "3% 상승하다 5% 급락한 롤러코스피…양 시장 매도 사이드카 [코주부]",
+       "url": "https://n.news.naver.com/article/011/0004689524",
+       "time": "15:59",
+       "meta": "서울경제"
+      },
+      {
+       "title": "아빠에게 주식 302억 어치 증여받은 딸부부",
+       "url": "https://n.news.naver.com/article/021/0002837768",
+       "time": "15:54",
        "meta": "문화일보"
       },
       {
-       "title": "비트코인, 빅테크 성명에 11%대 급락…5만2천달러대로 '뚝'",
-       "url": "https://n.news.naver.com/article/001/0016479946",
-       "time": "12/03 20:45",
-       "meta": "연합뉴스"
+       "title": "[속보]'오픈AI 쇼크' 코스피·코스닥 동반 폭락…외국인도 다시 '팔자'",
+       "url": "https://n.news.naver.com/article/018/0006420389",
+       "time": "15:34",
+       "meta": "이데일리"
       }
      ]
     },
@@ -432,27 +431,27 @@
      "name": "해외 뉴스",
      "items": [
       {
-       "title": "북해산 원유·WTI, 하락세",
-       "url": "https://stock.naver.com/news/worldnews/2837010?officeId=fnGuide",
-       "time": "02:57",
+       "title": "TPR -2026/27 그룹 전망",
+       "url": "https://stock.naver.com/news/worldnews/2837786?officeId=fnGuide",
+       "time": "18:30",
        "meta": "로이터"
       },
       {
-       "title": "[속보 1] 타스 통신 보도에 따르면, 우크라이나의 공격으로 러시아 벨고로드 주에서 2명이 사망했다",
-       "url": "https://stock.naver.com/news/worldnews/2837009?officeId=fnGuide",
-       "time": "02:56",
+       "title": "워버그의 투자를 받은 핀테크 기업 모모(MoMo), 베트남 상장 검토 중이라는 보도 - 블룸버그 뉴스",
+       "url": "https://stock.naver.com/news/worldnews/2837785?officeId=fnGuide",
+       "time": "18:29",
        "meta": "로이터"
       },
       {
-       "title": "[속보] Esi, 자본금을 최대 200만 유로까지 증자하기 위해 가속화된 북빌딩 절차 개시",
-       "url": "https://stock.naver.com/news/worldnews/2837008?officeId=fnGuide",
-       "time": "02:54",
+       "title": "[속보] 대만 표면 실장 기술(Surface Mounting Technology), 11월 매출 전년 동기 대비 24.59% 증가",
+       "url": "https://stock.naver.com/news/worldnews/2837784?officeId=fnGuide",
+       "time": "18:28",
        "meta": "로이터"
       },
       {
-       "title": "젠슨 황, “트럼프 대통령이 내가 엔비디아 CEO가 아니었을 때 두 번 전화를 걸어왔다”고 밝혀",
-       "url": "https://stock.naver.com/news/worldnews/2837007?officeId=fnGuide",
-       "time": "02:49",
+       "title": "LNG 공급 호조에 힘입어 유럽 가스 가격 하락",
+       "url": "https://stock.naver.com/news/worldnews/2837782?officeId=fnGuide",
+       "time": "18:26",
        "meta": "로이터"
       }
      ]
