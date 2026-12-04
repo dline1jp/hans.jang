@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-04",
-  "generated": "2026-12-04 21:22 KST",
+  "generated": "2026-12-04 21:29 KST",
   "source": "Yahoo Finance RSS",
   "themes": {
     "ai-hack": [
@@ -91,15 +91,15 @@
         "d": "2026-12-03"
       },
       {
-        "t": "3 US Industrial Stocks Built for the AI Infrastructure Shift",
-        "u": "https://finance.yahoo.com/technology/ai/articles/3-us-industrial-stocks-built-043502532.html",
+        "t": "Can Modexus Deliver on Its Ambitious Fiscal 2029 Targets?",
+        "u": "https://finance.yahoo.com/markets/stocks/articles/modexus-deliver-ambitious-fiscal-2029-111000586.html",
         "s": "Yahoo Finance",
         "d": "2026-12-04"
       },
       {
-        "t": "nVent Electric: 3 Key Takeaways for Long-Term Investors",
-        "u": "https://www.fool.com/earnings/takeaways/2026/12/03/nvent-electric-3-key-takeaways-for-long-term-investors/",
-        "s": "Motley Fool",
+        "t": "3 US Industrial Stocks Built for the AI Infrastructure Shift",
+        "u": "https://finance.yahoo.com/technology/ai/articles/3-us-industrial-stocks-built-043502532.html",
+        "s": "Yahoo Finance",
         "d": "2026-12-04"
       }
     ],
@@ -185,6 +185,12 @@
     ],
     "stablecoin": [
       {
+        "t": "Robinhood Stocks Fall 4.51% After Paring an Early 11% Crypto-Driven Drop",
+        "u": "https://finance.yahoo.com/markets/stocks/articles/robinhood-stocks-fall-4-51-120645167.html",
+        "s": "Yahoo Finance",
+        "d": "2026-12-04"
+      },
+      {
         "t": "Bitcoin Nears $50K, Hits Over 2-Year Low As Quantum Fears, Metaplanet Sale Plan Trigger $3B In Liquidations",
         "u": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-price-50k-quantum-fears-metaplanet-btc-sale-liquidations/cN54H2xR9rM",
         "s": "Stocktwits",
@@ -194,12 +200,6 @@
         "t": "Robinhood Faces Renewed Crypto Pressure: What's Next for HOOD?",
         "u": "https://finance.yahoo.com/markets/crypto/articles/robinhood-faces-renewed-crypto-pressure-111100345.html",
         "s": "Yahoo Finance",
-        "d": "2026-12-04"
-      },
-      {
-        "t": "Why Bitcoin Is Down Today as the Price Falls to $50,000 and Quantum Computing Fears Turn to Satoshi Nakamoto’s Coins",
-        "u": "https://247wallst.com/investing/2026/12/04/why-bitcoin-is-down-today-as-the-price-falls-to-50000-and-quantum-computing-fears-turn-to-satoshi-nakamotos-coins/",
-        "s": "24/7 Wall St.",
         "d": "2026-12-04"
       }
     ],
@@ -251,15 +251,15 @@
         "d": "2026-12-04"
       },
       {
-        "t": "Goldman loves Nvidia. But don't expect the stock to beat its peers anytime soon",
-        "u": "https://finance.yahoo.com/markets/article/goldman-loves-nvidia-but-dont-expect-the-stock-to-beat-its-peers-anytime-soon-114949292.html",
+        "t": "Nvidia Stock Falls After Jensen Huang Gets Grilled by Senate Committee Members",
+        "u": "https://finance.yahoo.com/technology/ai/articles/nvidia-stock-falls-jensen-huang-120706225.html",
         "s": "Yahoo Finance",
         "d": "2026-12-04"
       },
       {
-        "t": "Nvidia Shares Fall More Than 3% as OpenAI Revenue Concerns Renew Scrutiny of AI Investment Returns",
-        "u": "https://investorshub.advfn.com/market-news/article/41286/nvidia-shares-fall-more-than-3-as-openai-revenue-concerns-renew-scrutiny-of-ai-investment-returns",
-        "s": "InvestorsHub",
+        "t": "Goldman loves Nvidia. But don't expect the stock to beat its peers anytime soon",
+        "u": "https://finance.yahoo.com/markets/article/goldman-loves-nvidia-but-dont-expect-the-stock-to-beat-its-peers-anytime-soon-114949292.html",
+        "s": "Yahoo Finance",
         "d": "2026-12-04"
       }
     ]
