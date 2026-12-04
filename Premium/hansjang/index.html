@@ -1225,9 +1225,10 @@ var NX_DATA = {
   }
 
   // 자동번역이 켜져 있으면 기사 주소를 한스장 번역 리더로 바꿔 줍니다.
+  // 리더 제목(t)은 이미 번역해 둔 한국어 제목(k)을 먼저 보내, 열자마자 한글로 보이게 합니다.
   function newsHref(item) {
     if (!autoTranslate) { return item.u; }
-    return READER_URL + "?u=" + encodeURIComponent(item.u) + "&t=" + encodeURIComponent(item.t || "");
+    return READER_URL + "?u=" + encodeURIComponent(item.u) + "&t=" + encodeURIComponent(item.k || item.t || "");
   }
 
   function overlaps(a, b) {
