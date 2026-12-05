@@ -711,7 +711,10 @@
   var host = document.getElementById("econ-cal");
   if (!host) return;
   var foot = document.getElementById("econ-cal-foot");
-  var data = window.HANS_ECON_CALENDAR;
+  // 1) 매일 갱신되는 스냅샷(/Premium/calendar/econ-calendar.js)을 먼저 그리고,
+  // 2) 서버(/api/econ)에서 발표 결과까지 채운 최신 값을 받아 다시 그립니다.
+  var LIVE_URL = "/api/econ";
+  var signature = "";
 
   function esc(text) {
     return String(text === null || text === undefined ? "" : text).replace(/[&<>"']/g, function (ch) {
@@ -719,16 +722,10 @@
     });
   }
 
-  if (!data || !data.weeks) {
-    host.innerHTML = '<p class="econ-empty">경제일정을 불러오지 못했습니다.</p>';
-    return;
-  }
-
   // 발표가 끝난 일정은 흐리게, 실제값은 붉게 보여 줍니다.
-  var now = new Date();
-  var pad = function (num) { return ("0" + num).slice(-2); };
-  var todayKey = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
-  var nowKey = todayKey + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+  function pad(num) {
+    return ("0" + num).slice(-2);
+  }
 
   function valuesOf(event) {
     var parts = [];
@@ -748,7 +745,7 @@
       ' title="' + esc((event.title || "") + " · 상세 차트") + '">' + label + "</a>" + period;
   }
 
-  function rowOf(event) {
+  function rowOf(event, nowKey, todayKey) {
     var classes = "econ-row";
     if (event.dt < nowKey) classes += " is-past";
     if (event.dayKey === todayKey) classes += " is-today";
@@ -762,21 +759,74 @@
     "</li>";
   }
 
-  host.innerHTML = data.weeks.map(function (week) {
-    var rows = (week.events && week.events.length)
-      ? week.events.map(rowOf).join("")
-      : '<li class="econ-empty">중요 일정이 없습니다.</li>';
-    return '<div class="econ-week">' +
-      "<h3>" + esc(week.title) + "<span>" + esc(week.range) + "</span></h3>" +
-      '<ul class="econ-list">' + rows + "</ul>" +
-    "</div>";
-  }).join("");
+  function render(data) {
+    if (!data || !data.weeks) return false;
+    var now = new Date();
+    var todayKey = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+    var nowKey = todayKey + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+    host.innerHTML = data.weeks.map(function (week) {
+      var rows = (week.events && week.events.length)
+        ? week.events.map(function (event) { return rowOf(event, nowKey, todayKey); }).join("")
+        : '<li class="econ-empty">중요 일정이 없습니다.</li>';
+      return '<div class="econ-week">' +
+        "<h3>" + esc(week.title) + "<span>" + esc(week.range) + "</span></h3>" +
+        '<ul class="econ-list">' + rows + "</ul>" +
+      "</div>";
+    }).join("");
 
-  if (foot) {
-    var updatedShort = data.updated ? String(data.updated).replace(/^\d{4}-/, "").replace(/\s*KST$/, "") : "";
-    foot.textContent = (data.source ? data.source + " · " : "") +
-      (updatedShort ? updatedShort + " 갱신" : "매일 자동 갱신");
+    if (foot) {
+      var updatedShort = data.updated ? String(data.updated).replace(/^\d{4}-/, "").replace(/\s*KST$/, "") : "";
+      foot.textContent = (data.source ? data.source + " · " : "") +
+        (updatedShort ? updatedShort + " 갱신" : "매일 자동 갱신") +
+        (data.live ? " · 1분마다 자동 갱신" : "");
+    }
+    return true;
   }
+
+  // 값이 하나도 바뀌지 않았으면 다시 그리지 않습니다. (깜빡임 방지)
+  function stamp(data) {
+    var parts = [];
+    (data.weeks || []).forEach(function (week) {
+      (week.events || []).forEach(function (event) {
+        parts.push([event.id, event.dt, event.actual, event.forecast, event.previous, event.period].join(":"));
+      });
+    });
+    return parts.join("|");
+  }
+
+  var snapshot = window.HANS_ECON_CALENDAR;
+  if (render(snapshot)) {
+    signature = stamp(snapshot);
+  } else {
+    host.innerHTML = '<p class="econ-empty">경제일정을 불러오지 못했습니다.</p>';
+  }
+
+  // 발표는 한국시간 밤 10시 30분(미국 개장 전)에 몰려 있습니다. 1분마다 서버에
+  // 다시 물어보면 결과가 나온 직후 표에 바로 들어옵니다. (탭이 가려져 있으면 건너뜀)
+  function refresh() {
+    if (!window.fetch) return;
+    if (document.visibilityState && document.visibilityState === "hidden") return;
+    fetch(LIVE_URL + "?t=" + new Date().getTime(), { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(function (payload) {
+        if (!payload || !payload.weeks) return;
+        var next = stamp(payload);
+        if (next === signature) return;
+        if (render(payload)) signature = next;
+      })
+      .catch(function () {
+        // 실패하면 지금 보이는 값(스냅샷)을 그대로 둡니다.
+      });
+  }
+
+  refresh();
+  window.setInterval(refresh, 60000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.visibilityState || document.visibilityState === "visible") refresh();
+  });
 })();
 </script>
 <style id="nx-css">
