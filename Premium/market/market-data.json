@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 19:33 KST",
+ "updated": "2026-12-06 04:13 KST",
  "source": "Yahoo Finance · 국채 금리는 CNBC(Tradeweb) 실시간 (investing.com 시장 개요와 같은 종목)",
  "groups": [
   {
@@ -273,15 +273,15 @@
    "code": "BTCUSD",
    "group": "asia",
    "digits": 2,
-   "price": 42079.5,
+   "price": 43293.85,
    "open": 45419.41,
    "high": 45419.41,
-   "low": 42649.11,
+   "low": 41185.41,
    "previousClose": 45358.29,
-   "change": -3278.79,
-   "changePct": -7.229,
-   "volume": 98297241600,
-   "time": "12/05 19:33",
+   "change": -2064.44,
+   "changePct": -4.551,
+   "volume": 113029791744,
+   "time": "12/06 04:13",
    "icon": "btc"
   },
   {
@@ -289,15 +289,15 @@
    "code": "ETHUSD",
    "group": "asia",
    "digits": 2,
-   "price": 1368.69,
+   "price": 1324.5,
    "open": 1413.1,
    "high": 1422.07,
-   "low": 1360.82,
+   "low": 1262.9,
    "previousClose": 1412.35,
-   "change": -43.66,
-   "changePct": -3.091,
-   "volume": 34616766464,
-   "time": "12/05 19:33",
+   "change": -87.85,
+   "changePct": -6.22,
+   "volume": 45502472192,
+   "time": "12/06 04:13",
    "icon": "eth"
   }
  ]
