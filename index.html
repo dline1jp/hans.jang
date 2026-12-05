@@ -341,7 +341,15 @@ body.menu-open { overflow: hidden; }
 
 </nav>
      
- <h1><img src="3.png" alt="한스장랩"></h1>
+<section class="cycle-now" aria-label="현재 경기 상태">
+  <h2><a href="Premium/cycle/index.html">현재 경기 상태</a></h2>
+  <div class="cycle-now-grid" id="cycle-now">
+    <a class="cycle-card" href="Premium/cycle/index.html#cycle-g20"><span class="name">G20</span><span class="state" data-area="G20">불러오는 중</span></a>
+    <a class="cycle-card" href="Premium/cycle/index.html#cycle-us"><span class="name">미국</span><span class="state" data-area="United States">불러오는 중</span></a>
+    <a class="cycle-card" href="Premium/cycle/index.html#cycle-korea"><span class="name">한국</span><span class="state" data-area="Korea">불러오는 중</span></a>
+    <a class="cycle-card" href="Premium/cycle/index.html#cycle-china"><span class="name">중국</span><span class="state" data-area="China">불러오는 중</span></a>
+  </div>
+</section>
 
 <section class="news-board" aria-labelledby="news-title">
   <h2 id="news-title">주요 뉴스</h2>
@@ -939,15 +947,6 @@ renderNewsBoard({
 })();
 </script>
 
-<section class="cycle-now" aria-label="현재 경기 상태">
-  <h2><a href="Premium/cycle/index.html" target="_blank">현재 경기 상태</a></h2>
-  <div class="cycle-now-grid" id="cycle-now">
-    <a class="cycle-card" href="Premium/cycle/index.html" target="_blank"><span class="name">G20</span><span class="state" data-area="G20">불러오는 중</span></a>
-    <a class="cycle-card" href="Premium/cycle/index.html" target="_blank"><span class="name">미국</span><span class="state" data-area="United States">불러오는 중</span></a>
-    <a class="cycle-card" href="Premium/cycle/index.html" target="_blank"><span class="name">한국</span><span class="state" data-area="Korea">불러오는 중</span></a>
-    <a class="cycle-card" href="Premium/cycle/index.html" target="_blank"><span class="name">중국</span><span class="state" data-area="China">불러오는 중</span></a>
-  </div>
-</section>
 <div class="subtitle-ko"> 경기순환사이클 전문가 한스픽 지수지표모음</div>
 <div class="grid">
         
@@ -1163,6 +1162,7 @@ style="width:100%; height:200px; object-fit:contain;"> <div class="card-title"> 
   });
 })();
 </script>
+<h1><img src="3.png" alt="한스장랩"></h1>
 <p class="site-foot">© 2026 한스장랩 All rights reserved.</p>
 <script>
 (function () {

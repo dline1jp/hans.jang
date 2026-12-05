@@ -105,6 +105,18 @@
     };
     var RECENT_YEARS = 4;
     var AREA_ORDER = ["G20", "United States", "Korea", "China", "G7", "Major four European countries", "Major five Asia economies", "Australia", "Brazil", "Canada", "France", "Germany", "India", "Indonesia", "Italy", "Japan", "Mexico", "South Africa", "Spain", "Trkiye", "United Kingdom", "NAFTA"];
+    /* 홈의 ‘현재 경기 상태’ 카드에서 들어오는 주소(#cycle-g20 등)와
+       ‘2. G20’ · ‘3. 미국’ · ‘4. 한국’ · ‘5. 중국’ 섹션을 이어 준다. */
+    var AREA_ANCHOR = {
+      G20: "cycle-g20",
+      "United States": "cycle-us",
+      Korea: "cycle-korea",
+      China: "cycle-china"
+    };
+    function areaAnchor(area) {
+      if (AREA_ANCHOR[area]) return AREA_ANCHOR[area];
+      return "cycle-" + String(area).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    }
     var OECD_AREA_CODES = { Australia: "AUS", Brazil: "BRA", Canada: "CAN", China: "CHN", France: "FRA", Germany: "DEU", India: "IND", Indonesia: "IDN", Italy: "ITA", Japan: "JPN", Korea: "KOR", Mexico: "MEX", "South Africa": "ZAF", Spain: "ESP", Trkiye: "TUR", "United Kingdom": "GBR", "United States": "USA", "Major four European countries": "G4E", G7: "G7", G20: "G20", "Major five Asia economies": "A5M", NAFTA: "NAFTA" };
     var OECD_START_PERIOD = "2022-09";
     function svgEl(name, attrs) {
@@ -666,6 +678,7 @@ svg.appendChild(plant);
       AREA_ORDER.forEach(function (area, index) {
         var section = document.createElement("section");
         section.className = "clock";
+        section.id = areaAnchor(area);
         var top = document.createElement("div");
         top.className = "clock-top";
         var title = document.createElement("h2");
@@ -757,6 +770,33 @@ svg.appendChild(plant);
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindUpdate);
     else bindUpdate();
+
+    /* 홈의 ‘현재 경기 상태’ 카드가 #cycle-g20 · #cycle-us · #cycle-korea · #cycle-china 로
+       들어오면 그 국가의 ‘2. G20 / 3. 미국 / 4. 한국 / 5. 중국’ 섹션으로 바로 내려간다.
+       섹션은 자바스크립트가 그리므로 미리 만들어 두고, 그린 뒤에도 한 번 더 맞춘다. */
+    function areaHashTarget() {
+      var raw = (location.hash || "").replace(/^#/, "");
+      if (!raw) return null;
+      var id = raw;
+      try { id = decodeURIComponent(raw); } catch (e) {}
+      return document.getElementById(id);
+    }
+    function scrollToArea() {
+      var target = areaHashTarget();
+      if (!target) return;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - 12;
+      window.scrollTo(0, top < 0 ? 0 : top);
+    }
+    function initAreaAnchors() {
+      buildAreaSections();
+      if (!location.hash) return;
+      scrollToArea();
+      setTimeout(scrollToArea, 150);
+      setTimeout(scrollToArea, 700);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAreaAnchors);
+    else initAreaAnchors();
+    window.addEventListener("hashchange", function () { setTimeout(scrollToArea, 0); });
   </script>
   <p><a class="home" href="../../index.html" target="_blank">← 홈</a></p>
 </body>

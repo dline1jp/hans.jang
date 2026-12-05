@@ -23,7 +23,7 @@ function safeNext(raw) {
     if (u.origin !== location.origin) return "";
     if (u.pathname.indexOf("/Premium/") !== 0) return "";
     if (u.pathname === "/Premium/" || u.pathname === "/Premium/index.html") return "";
-    return u.pathname + u.search;
+    return u.pathname + u.search + u.hash;
   } catch (e) {
     return "";
   }
@@ -56,7 +56,7 @@ function unlockPremium() {
     document.documentElement.style.visibility = "hidden";
     loadPass().then(function (pass) {
       if (localStorage.getItem("hans-premium") !== pass) {
-        location.replace("/Premium/?next=" + encodeURIComponent(path + location.search));
+        location.replace("/Premium/?next=" + encodeURIComponent(path + location.search + location.hash));
         return;
       }
       document.documentElement.style.visibility = "";
