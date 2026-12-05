@@ -1551,6 +1551,11 @@ var NX_DATA = {
   .rot-ret { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #1b2430; color: #9ad1ff; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .rot-ret.up { background: #33161a; color: #ff9b8a; }
   .rot-ret.down { background: #12263a; color: #7fb2ff; }
+  /* 빨강(지금 돈이 몰리는 곳)·파랑(다음 순환 후보)은 3개월 수익률로 매일 자동 판정 */
+  .rot-flag { display: inline-block; padding: 1px 7px; border-radius: 999px; background: #7a2f39; color: #ffe7e3; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+  .rot-flag.next { background: #24425c; color: #dcefff; }
+  .rot-note { margin: 8px 0 0; font-size: 12px; line-height: 1.65; color: #a9c7dd; word-break: keep-all; }
+  .rot-note b { color: #ffd76a; }
   .rot-live { margin: 0 0 9px; font-size: 12px; line-height: 1.55; color: #b9b9b9; word-break: keep-all; }
   .rot-live b { color: #ffd76a; }
   .rot-live i { font-style: normal; color: #8f8f8f; }
@@ -1578,6 +1583,8 @@ var NX_DATA = {
     .rot-list { grid-template-columns: minmax(0, 1fr); }
     .rot-check, .rot-rule { padding: 10px 11px 12px; }
     .rot-news a.rt { font-size: 12px; }
+    .rot-flag { font-size: 10px; }
+    .rot-note { font-size: 11.5px; }
   }
   /* 새이슈·새기술 섹션에서 순환주 지도로 넘어가는 링크 */
   .nx-jump { margin: 12px 0 2px; text-align: center; }
@@ -1586,7 +1593,7 @@ var NX_DATA = {
 </style>
 <section class="rot" aria-labelledby="rot-title">
   <h2 id="rot-title">새이슈 · 새기술 종목 상승 후 다음 상승 가능 순환주</h2>
-  <p class="rot-sub">위 테마의 주도주가 먼저 오르면 돈은 <b>같은 뉴스의 뒤쪽 산업</b>으로 옮겨 갑니다. ① 공급이 모자란 병목 → ② 원자재 → ③ 설비·시공 → ④ 뒤늦게 실적이 찍히는 후발주 순서입니다. 종목을 누르면 한스장 종목 정보·차트로 넘어가고, <b>단계별 3개월 수익률과 근거 기사는 매일 새벽에 자동으로</b> 새로 고칩니다.</p>
+  <p class="rot-sub">위 테마의 주도주가 먼저 오르면 돈은 <b>같은 뉴스의 뒤쪽 산업</b>으로 옮겨 갑니다. ① 공급이 모자란 병목 → ② 원자재 → ③ 설비·시공 → ④ 뒤늦게 실적이 찍히는 후발주 순서입니다. 종목을 누르면 한스장 종목 정보·차트로 넘어가고, <b>단계별 3개월 수익률과 근거 기사, 빨강 표시(지금 돈이 몰리는 곳)는 매일 새벽에 자동으로</b> 다시 계산합니다.</p>
   <div class="rot-rule">
     <h3>돈이 옮겨 가는 순서 — 왜 하필 이 순서인가</h3>
     <ul>
@@ -1595,6 +1602,7 @@ var NX_DATA = {
       <li><b>원자재는 가장 늦게 웃는다</b> — 광산·제련 증설은 2~3년이 걸립니다. 그래서 수요가 눈으로 확인된 뒤에야 구리·우라늄·가스 가격이 반응합니다.</li>
       <li><b>소외 업종은 금리·경기가 돌아설 때</b> — 테마 랠리로 금리가 오르면 은행·보험·에너지가, 경기가 꺾여 금리가 내리면 바이오·소비재·엔터가 뒤따라 움직입니다.</li>
     </ul>
+    <p class="rot-note"><b>빨강·파랑은 편집 판단이 아니라 매일 새벽 자동 계산입니다.</b> 빨강 = 그 사슬에서 3개월 수익률이 가장 높은 단계(돈이 이미 온 곳), 파랑 = 사슬 순서상 바로 다음 단계(다음 순환 후보 — 마지막 단계가 빨강이면 ①로 돌아옵니다). 수익률은 그 단계에 들어 있는 종목들의 3개월 평균입니다.</p>
   </div>
   <div class="rot-list" id="rot-list"><p class="rot-empty">순환 지도를 그리는 중입니다.</p></div>
   <div class="rot-check">
@@ -1602,13 +1610,17 @@ var NX_DATA = {
     <div class="rot-signals" id="rot-signals"></div>
   </div>
   <p class="rot-risk"><b>주의</b> · 이 지도는 “주도 테마가 오른 뒤 돈이 어디로 갈 수 있는지”를 정리한 시나리오입니다. 순서와 시점은 수주·실적·금리에 따라 얼마든지 달라지고, 후발 순환주는 실적 확인 없이 먼저 오르는 경우가 많아 되돌림도 큽니다. 매수·매도 추천이 아닙니다.</p>
-  <p class="rot-foot">테마별 순환 지도 <span id="rot-count">5</span>개 · 기준 <span id="rot-updated">2026-12-05</span> · 수익률은 단계별 종목 평균(3개월) · 매일 새벽 자동 갱신 · 순서·종목은 기사와 공시로 다시 확인하세요.</p>
+  <p class="rot-foot">테마별 순환 지도 <span id="rot-count">5</span>개 · 기준 <span id="rot-updated">2026-12-05</span> · 수익률은 단계별 종목 평균(3개월) · 빨강 = 3개월 수익률 1위 단계(자동) · 매일 새벽 자동 갱신 · 순서·종목은 기사와 공시로 다시 확인하세요.</p>
 </section>
 <script>
 /* ── 새이슈·새기술 상승 후 다음 순환주 : 테마별 순환 지도 자료 ───────────────
    지도를 추가하려면 아래 chains 목록에 한 덩어리만 복사해서 넣으면 됩니다.
-   steps[0] 에 now:true 를 주면 '지금 돈이 몰리는 곳'(빨강)으로, 두 번째 단계는
-   '바로 다음 후보'(파랑)로 표시됩니다. tickers 는 [티커 또는 종목코드, 이름]. */
+   '지금 돈이 몰리는 곳'(빨강)은 손으로 정하지 않습니다 — 그 사슬에서 3개월
+   수익률이 가장 높은 단계를 매일 새벽에 자동으로 골라 칠하고, 사슬 순서상
+   바로 다음 단계를 '다음 순환 후보'(파랑)로 표시합니다. 그래서 steps 순서만
+   지켜 주면 됩니다(마지막 단계가 빨강이면 ①로 돌아옴).
+   badge · badgeKind 와 steps[].now 는 rotation-data.json 을 못 읽을 때만 쓰는
+   예비 표시입니다. tickers 는 [티커 또는 종목코드, 이름]. */
 var ROT_DATA = {
   updated: "2026-12-05",
   chains: [
@@ -1620,7 +1632,7 @@ var ROT_DATA = {
       badgeKind: "run",
       why: "데이터센터 증설은 결국 전기에서 막힙니다. 변압기·전선을 먼저 깔고, 그다음 발전(원전·가스)을 늘린 뒤, 마지막에 전기요금을 받는 유틸리티가 좋아집니다.",
       steps: [
-        { sector: "전력기기 · 변압기", when: "지금 돈이 몰리는 곳", now: true,
+        { sector: "전력기기 · 변압기", when: "가장 먼저 오르는 곳",
           desc: "데이터센터가 직접 주문하는 1차 병목. 납기 2~3년이라 가격 협상력이 공급자에게 넘어가 판가 인상이 그대로 이익이 됩니다.",
           tickers: [["267260", "HD현대일렉트릭"], ["010120", "LS ELECTRIC"], ["062040", "산일전기"], ["033100", "제룡전기"], ["298040", "효성중공업"], ["GEV", "GE버노바"], ["ETN", "이튼"], ["POWL", "파월인더스트리"]],
           signal: "수주잔고·납기(리드타임) 공시, 변압기 판가 뉴스" },
@@ -1646,7 +1658,7 @@ var ROT_DATA = {
       badgeKind: "run",
       why: "메모리가 먼저 오르면 그걸 만들 장비가 다음에 오고, 가동률이 올라가면 소재·기판이 따라옵니다. 마지막에는 검사·후공정과 완제품까지 온기가 퍼집니다.",
       steps: [
-        { sector: "HBM · 메모리", when: "지금 돈이 몰리는 곳", now: true,
+        { sector: "HBM · 메모리", when: "가장 먼저 오르는 곳",
           desc: "AI GPU 옆에 붙는 HBM은 3사 과점에 생산능력이 묶여 있어, 판가 인상이 그대로 이익으로 남습니다.",
           tickers: [["000660", "SK하이닉스"], ["005930", "삼성전자"], ["MU", "마이크론"]],
           signal: "HBM 장기계약·판가, 메모리 고정거래가격" },
@@ -1672,7 +1684,7 @@ var ROT_DATA = {
       badgeKind: "wait",
       why: "공격·암호 위협 뉴스로 1차 보안주가 먼저 급등합니다. 실제 예산은 정부·대기업 조달로 집행되므로 암호모듈·인증 → SI·조달 → 통신·클라우드 순서로 매출이 내려옵니다.",
       steps: [
-        { sector: "보안 SW · AI 보안", when: "지금 돈이 몰리는 곳", now: true,
+        { sector: "보안 SW · AI 보안", when: "가장 먼저 오르는 곳",
           desc: "공포가 곧 예산입니다. 침해 사고가 실제 피해로 확인될 때마다 기업 보안 예산은 늦게라도 급히 늘어납니다.",
           tickers: [["CRWD", "크라우드스트라이크"], ["PANW", "팔로알토네트웍스"], ["ZS", "지스케일러"], ["FTNT", "포티넷"], ["PLTR", "팔란티어"], ["053800", "안랩"]],
           signal: "침해 사고 보도, 보안 예산·계약 공시" },
@@ -1698,7 +1710,7 @@ var ROT_DATA = {
       badgeKind: "run",
       why: "휴머노이드 뉴스가 나오면 완성품·플랫폼주가 먼저 뜁니다. 그런데 실제 양산에서 병목은 감속기·액추에이터·센서이고, 마지막에는 창고 자동화 발주로 이어집니다.",
       steps: [
-        { sector: "로봇 완성품 · 플랫폼", when: "지금 돈이 몰리는 곳", now: true,
+        { sector: "로봇 완성품 · 플랫폼", when: "가장 먼저 오르는 곳",
           desc: "뉴스 탄력이 가장 큰 구간입니다. 아직 매출이 작아 발표 한 건에 지수보다 몇 배로 움직입니다.",
           tickers: [["TSLA", "테슬라"], ["277810", "레인보우로보틱스"], ["454910", "두산로보틱스"], ["108490", "로보티즈"], ["TER", "테라다인"]],
           signal: "양산 계획·로봇 공개, 수주 발표" },
@@ -1724,7 +1736,7 @@ var ROT_DATA = {
       badgeKind: "run",
       why: "테마 랠리가 길어지면 자금이 지수 안에서 옮겨 다닙니다. 수주잔고가 쌓인 수출 제조로 갔다가, 호황이 확인되면 원자재·운송으로, 마지막엔 금리 방향에 따라 은행 또는 소비재로 갑니다.",
       steps: [
-        { sector: "AI 반도체 · 테마주", when: "지금 돈이 몰리는 곳", now: true,
+        { sector: "AI 반도체 · 테마주", when: "가장 먼저 오르는 곳",
           desc: "지수 상승을 끌고 가는 1차 주도주입니다. 이 구간이 꺾이면 다음 후보로 자금이 이동합니다.",
           tickers: [["NVDA", "엔비디아"], ["000660", "SK하이닉스"], ["005930", "삼성전자"], ["PLTR", "팔란티어"]],
           signal: "지수 대비 상대강도, 외국인·기관 수급" },
@@ -1805,8 +1817,12 @@ var ROT_DATA = {
     return html + "</ul>";
   }
 
-  function stepHtml(step, index, perf) {
-    var cls = "rot-step" + (step.now ? " now" : (index === 1 ? " next" : ""));
+  // 빨강 = 그 사슬에서 3개월 수익률이 가장 높은 단계(자동), 파랑 = 사슬 순서상 바로 다음 단계.
+  // rotation-data.json 을 못 읽으면 예전처럼 첫 단계를 빨강, 둘째 단계를 파랑으로 둡니다.
+  function stepHtml(step, index, perf, mark) {
+    var isNow = mark ? index === mark.now : index === 0;
+    var isNext = mark ? index === mark.next : index === 1;
+    var cls = "rot-step" + (isNow ? " now" : (isNext ? " next" : ""));
     var html = '<li class="' + cls + '">';
     html += '<span class="rot-n">' + (index + 1) + "</span>";
     html += '<p class="rot-sh"><strong>' + esc(step.sector || "") + "</strong>" +
@@ -1816,6 +1832,8 @@ var ROT_DATA = {
       html += '<span class="rot-ret ' + (perf.r3 >= 0 ? "up" : "down") + '" title="이 단계 종목의 3개월 평균 수익률' +
         (perf.n ? " (표본 " + perf.n + "종목)" : "") + '">3개월 ' + pct(perf.r3) + "</span>";
     }
+    if (isNow) { html += '<span class="rot-flag">지금 돈이 몰리는 곳</span>'; }
+    else if (isNext) { html += '<span class="rot-flag next">다음 순환 후보</span>'; }
     html += "</p>";
     if (step.desc) { html += '<p class="rot-desc">' + esc(step.desc) + "</p>"; }
     html += tickerList(step.tickers);
@@ -1823,22 +1841,44 @@ var ROT_DATA = {
     return html + "</li>";
   }
 
-  // 사슬 안에서 최근 3개월에 가장 많이 오른(또는 가장 덜 빠진) 단계 — 자동 갱신
-  function perfLine(chain, live) {
+  // 사슬마다 '지금 돈이 몰리는 곳'을 3개월 수익률로 자동 판정합니다(편집 판단 아님).
+  // 가장 높은 단계가 빨강, 사슬 순서상 바로 다음 단계가 파랑 — 마지막 단계면 ①로 돌아옵니다.
+  function markOf(chain, live) {
     var steps = (live && live.steps) || [];
+    var total = (chain.steps || []).length;
     var best = -1;
     var bestValue = -Infinity;
     steps.forEach(function (row, index) {
-      if (row && typeof row.r3 === "number" && row.r3 > bestValue) {
+      if (row && typeof row.r3 === "number" && isFinite(row.r3) && row.r3 > bestValue) {
         bestValue = row.r3;
         best = index;
       }
     });
-    if (best < 0) { return ""; }
-    var step = (chain.steps || [])[best] || {};
-    var label = bestValue > 0 ? "최근 3개월 가장 많이 오른 단계" : "최근 3개월 가장 덜 빠진 단계";
-    return '<p class="rot-live">' + esc(label) + " · <b>" + esc(circle(best)) + " " + esc(step.sector || "") +
-      "</b> " + pct(bestValue) + " <i>· 단계 종목 평균</i></p>";
+    if (best < 0 || !total) { return null; }
+    return { now: best, next: (best + 1) % total, value: bestValue };
+  }
+
+  // 카드 제목 옆 배지 — 자동 판정이 있으면 그것을, 없으면 ROT_DATA 에 적힌 값을 씁니다.
+  function badgeOf(chain, mark) {
+    if (!mark) { return { text: chain.badge || "", kind: chain.badgeKind || "" }; }
+    var text = "지금 " + circle(mark.now) + "단계";
+    if (mark.next !== mark.now) { text += " · 다음 " + circle(mark.next) + "단계"; }
+    return { text: text, kind: mark.value > 0 ? "run" : "wait" };
+  }
+
+  // 왜 그 단계가 빨강·파랑인지 — 3개월 수익률과 함께 한 줄로 설명합니다.
+  function liveLine(chain, mark) {
+    if (!mark) { return ""; }
+    var steps = chain.steps || [];
+    var now = steps[mark.now] || {};
+    var next = steps[mark.next] || {};
+    var label = mark.value > 0 ? "지금 돈이 몰리는 곳" : "지금 가장 버티는 곳";
+    var html = '<p class="rot-live">3개월 수익률 자동 판정 · ' + esc(label) +
+      " <b>" + esc(circle(mark.now)) + " " + esc(now.sector || "") + "</b> " + pct(mark.value);
+    if (mark.next !== mark.now) {
+      html += " → 다음 후보 <b>" + esc(circle(mark.next)) + " " + esc(next.sector || "") + "</b>";
+    }
+    return html + " <i>· 단계 종목 3개월 평균</i></p>";
   }
 
   // 매일 새벽에 갱신되는 그 사슬의 근거 기사
@@ -1860,17 +1900,19 @@ var ROT_DATA = {
   }
 
   function chainHtml(chain, live) {
-    var badgeClass = "rot-badge" + (chain.badgeKind === "run" ? " run" : (chain.badgeKind === "wait" ? " wait" : ""));
+    var mark = markOf(chain, live);
+    var badge = badgeOf(chain, mark);
+    var badgeClass = "rot-badge" + (badge.kind === "run" ? " run" : (badge.kind === "wait" ? " wait" : ""));
     var html = '<article class="rot-card">';
     html += "<h3>" + esc(chain.title || "") +
       (chain.en ? '<span class="rot-en">' + esc(chain.en) + "</span>" : "") +
-      (chain.badge ? '<span class="' + badgeClass + '">' + esc(chain.badge) + "</span>" : "") + "</h3>";
+      (badge.text ? '<span class="' + badgeClass + '">' + esc(badge.text) + "</span>" : "") + "</h3>";
     if (chain.why) { html += '<p class="rot-why">' + esc(chain.why) + "</p>"; }
-    html += perfLine(chain, live);
+    html += liveLine(chain, mark);
     html += '<ol class="rot-steps">';
     (chain.steps || []).forEach(function (step, index) {
       var perf = live && live.steps ? live.steps[index] : null;
-      html += stepHtml(step, index, perf);
+      html += stepHtml(step, index, perf, mark);
     });
     html += "</ol>";
     if (live && live.news) { html += newsBlock(live.news); }

@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-05",
-  "generated": "2026-12-05 13:36 KST",
+  "generated": "2026-12-05 14:59 KST",
   "source": "Yahoo Finance RSS + 일봉 차트(3개월)",
   "chains": {
     "power": {
@@ -46,18 +46,18 @@
     "hbm": {
       "news": [
         {
-          "t": "Alibaba (BABA) Shifts From Nvidia Chips And Signs Vehicle AI Deal",
-          "u": "https://finance.yahoo.com/technology/ai/articles/alibaba-baba-shifts-nvidia-chips-021517894.html",
-          "s": "Yahoo Finance",
+          "t": "Jensen Huang Reveals Nvidia’s New Chip-Tracking Technology Is Monitoring 100K GPUs Amid China Smuggling Concerns",
+          "u": "https://stocktwits.com/news-articles/markets/equity/jensen-huang-reveals-nvidia-chip-tracking-tech-china-smuggling-concerns/cN5JANKR9sp",
+          "s": "Stocktwits",
           "d": "2026-12-05",
-          "k": "Alibaba(BABA), Nvidia 칩에서 전환하고 차량 AI 계약 체결"
+          "k": "Jensen Huang은 Nvidia의 새로운 칩 추적 기술이 중국 밀수 우려 속에서 100,000개의 GPU를 모니터링하고 있음을 밝힙니다."
         },
         {
-          "t": "Micron vs. Taiwan Semiconductor: The Capex Supercycle Is Big Enough for Both. Here’s the Better Buy.",
-          "u": "https://www.fool.com/investing/2026/12/04/micron-vs-taiwan-semiconductor-the-capex-supercycle-is-big-enough-for-both-here-s-the-better-buy/",
-          "s": "Motley Fool",
+          "t": "3 AI Chip Stocks Investors May Watch After Nvidia Control Weakness Disclosure",
+          "u": "https://finance.yahoo.com/technology/ai/articles/3-ai-chip-stocks-investors-041321943.html",
+          "s": "Yahoo Finance",
           "d": "2026-12-05",
-          "k": "마이크론 대 대만 반도체: Capex 슈퍼사이클은 두 가지 모두에 충분합니다. 여기 Better Buy가 있습니다."
+          "k": "엔비디아 통제 약점 공개 후 투자자들이 주목할 수 있는 3가지 AI 칩 주식"
         }
       ],
       "steps": [

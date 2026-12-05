@@ -310,6 +310,29 @@ def chain_news(chains, previous):
 
 
 # ─────────────────────────────────────────────────────────────────── 실행
+def pick_now(step_rows):
+    """단계 평균 3개월 수익률이 가장 높은 단계 — 페이지의 빨강 표시와 같은 규칙."""
+    best, best_value = -1, None
+    for index, row in enumerate(step_rows):
+        value = row.get("r3") if isinstance(row, dict) else None
+        if isinstance(value, (int, float)) and (best_value is None or value > best_value):
+            best, best_value = index, value
+    return best, best_value
+
+
+def log_picks(chains, perf):
+    """페이지가 칠할 빨강('지금 돈이 몰리는 곳')·파랑('다음 순환 후보')을 로그로 남깁니다."""
+    for chain in chains:
+        rows = perf.get(chain["id"]) or []
+        best, value = pick_now(rows)
+        if best < 0:
+            log("  %-9s 수익률 표본이 없어 자동 표시를 건너뜁니다" % chain["id"])
+            continue
+        nxt = (best + 1) % len(rows)
+        log("  %-9s 지금 %d단계(3개월 %+.1f%%) → 다음 %d단계"
+            % (chain["id"], best + 1, value * 100, nxt + 1))
+
+
 def main():
     chains = read_chains()
     log("사슬 %d개 · 단계 %d개"
@@ -321,6 +344,7 @@ def main():
         log("새 기사도 이전 기사도 없습니다. 수익률만 갱신합니다.")
 
     perf = step_perf(chains)
+    log_picks(chains, perf)
 
     payload = {
         "updated": NOW.date().isoformat(),
