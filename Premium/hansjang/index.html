@@ -1547,6 +1547,24 @@ var NX_DATA = {
   .rot-risk { margin: 12px 0 0; padding: 9px 11px; border-left: 3px solid #5c4030; border-radius: 8px; background: #1c100c; color: #c9b3a5; font-size: 12.5px; line-height: 1.6; word-break: keep-all; }
   .rot-risk b { color: #ffb38a; }
   .rot-foot { margin: 10px 0 0; font-size: 11.5px; line-height: 1.6; color: #8f8f8f; text-align: center; word-break: keep-all; }
+  /* 매일 새벽 자동 갱신(rotation-data.json): 단계별 3개월 수익률 · 그날의 근거 기사 */
+  .rot-ret { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #1b2430; color: #9ad1ff; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rot-ret.up { background: #33161a; color: #ff9b8a; }
+  .rot-ret.down { background: #12263a; color: #7fb2ff; }
+  .rot-live { margin: 0 0 9px; font-size: 12px; line-height: 1.55; color: #b9b9b9; word-break: keep-all; }
+  .rot-live b { color: #ffd76a; }
+  .rot-live i { font-style: normal; color: #8f8f8f; }
+  .rot-news { margin: 10px 0 0; padding-top: 7px; border-top: 1px dashed #3a3a3a; }
+  .rot-news h4 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 3px; font-size: 12.5px; font-weight: 700; color: #8ec8ff; }
+  .rot-news h4 span { font-size: 10.5px; font-weight: 700; color: #8f8f8f; }
+  .rot-news ul { margin: 0; padding: 0; list-style: none; }
+  .rot-news li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; padding: 5px 0; border-top: 1px dashed #2c2c2c; }
+  .rot-news li:first-child { border-top: 0; padding-top: 0; }
+  .rot-news a.rt { font-size: 12.5px; line-height: 1.5; color: #8ec8ff; text-decoration: none; word-break: keep-all; }
+  .rot-news a.rt:hover, .rot-news a.rt:focus-visible { color: #ffd76a; text-decoration: underline; }
+  .rot-news .rt-src { font-size: 11px; font-weight: 700; color: #8f8f8f; }
+  .rot-news a.rt-orig { font-size: 11px; color: #7d7d7d; text-decoration: underline; }
+  .rot-news a.rt-orig:hover { color: #bbb; }
   .rot-empty { margin: 0; padding: 16px 0; font-size: 13px; color: #999; text-align: center; }
   @media (max-width: 800px) {
     .rot { margin: 20px auto 4px; padding: 0 8px 8px; }
@@ -1559,6 +1577,7 @@ var NX_DATA = {
     .rot-tk a { font-size: 11.5px; }
     .rot-list { grid-template-columns: minmax(0, 1fr); }
     .rot-check, .rot-rule { padding: 10px 11px 12px; }
+    .rot-news a.rt { font-size: 12px; }
   }
   /* 새이슈·새기술 섹션에서 순환주 지도로 넘어가는 링크 */
   .nx-jump { margin: 12px 0 2px; text-align: center; }
@@ -1567,7 +1586,7 @@ var NX_DATA = {
 </style>
 <section class="rot" aria-labelledby="rot-title">
   <h2 id="rot-title">새이슈 · 새기술 종목 상승 후 다음 상승 가능 순환주</h2>
-  <p class="rot-sub">위 테마의 주도주가 먼저 오르면 돈은 <b>같은 뉴스의 뒤쪽 산업</b>으로 옮겨 갑니다. ① 공급이 모자란 병목 → ② 원자재 → ③ 설비·시공 → ④ 뒤늦게 실적이 찍히는 후발주 순서입니다. 종목을 누르면 한스장 종목 정보·차트로 넘어갑니다.</p>
+  <p class="rot-sub">위 테마의 주도주가 먼저 오르면 돈은 <b>같은 뉴스의 뒤쪽 산업</b>으로 옮겨 갑니다. ① 공급이 모자란 병목 → ② 원자재 → ③ 설비·시공 → ④ 뒤늦게 실적이 찍히는 후발주 순서입니다. 종목을 누르면 한스장 종목 정보·차트로 넘어가고, <b>단계별 3개월 수익률과 근거 기사는 매일 새벽에 자동으로</b> 새로 고칩니다.</p>
   <div class="rot-rule">
     <h3>돈이 옮겨 가는 순서 — 왜 하필 이 순서인가</h3>
     <ul>
@@ -1583,7 +1602,7 @@ var NX_DATA = {
     <div class="rot-signals" id="rot-signals"></div>
   </div>
   <p class="rot-risk"><b>주의</b> · 이 지도는 “주도 테마가 오른 뒤 돈이 어디로 갈 수 있는지”를 정리한 시나리오입니다. 순서와 시점은 수주·실적·금리에 따라 얼마든지 달라지고, 후발 순환주는 실적 확인 없이 먼저 오르는 경우가 많아 되돌림도 큽니다. 매수·매도 추천이 아닙니다.</p>
-  <p class="rot-foot">테마별 순환 지도 5개 · 기준 2026-12-05 · 순서·종목은 기사와 공시로 다시 확인하세요.</p>
+  <p class="rot-foot">테마별 순환 지도 <span id="rot-count">5</span>개 · 기준 <span id="rot-updated">2026-12-05</span> · 수익률은 단계별 종목 평균(3개월) · 매일 새벽 자동 갱신 · 순서·종목은 기사와 공시로 다시 확인하세요.</p>
 </section>
 <script>
 /* ── 새이슈·새기술 상승 후 다음 순환주 : 테마별 순환 지도 자료 ───────────────
@@ -1741,7 +1760,11 @@ var ROT_DATA = {
 /* ── 새이슈·새기술 상승 후 다음 순환주 : 화면 그리기 ───────────────────────── */
 (function () {
   var STOCK_URL = "https://hansjang.com/Premium/hansjang/stock/index.html?symbol=";
+  var READER_URL = "https://hansjang.com/Premium/news/article.html";
+  // 매일 새벽(한국시간)에 update_rotation.py 가 다시 만드는 파일 — 단계별 3개월 수익률 + 근거 기사
+  var LIVE_URL = "https://hansjang.com/Premium/news/rotation-data.json";
   var DATA = window.ROT_DATA || null;
+  var LIVE = null;
 
   function el(id) { return document.getElementById(id); }
 
@@ -1749,6 +1772,24 @@ var ROT_DATA = {
     return String(text === null || text === undefined ? "" : text).replace(/[&<>"']/g, function (ch) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
+  }
+
+  // 0.1234 → "+12.3%"
+  function pct(value) {
+    var number = Number(value);
+    if (!isFinite(number)) { return ""; }
+    return (number > 0 ? "+" : "") + (number * 100).toFixed(1) + "%";
+  }
+
+  // 0 → ①, 1 → ② …
+  function circle(index) {
+    return String.fromCharCode(0x2460 + index);
+  }
+
+  // 기사 링크는 한스장 번역 리더로 보냅니다(열자마자 한국어 제목).
+  function readerHref(item) {
+    return READER_URL + "?u=" + encodeURIComponent(item.u) +
+      "&t=" + encodeURIComponent(item.k || item.t || "");
   }
 
   // 종목 칩 한 줄 — 누르면 한스장 종목 정보 페이지(차트·지표·애널 평가)로 갑니다.
@@ -1764,38 +1805,88 @@ var ROT_DATA = {
     return html + "</ul>";
   }
 
-  function stepHtml(step, index) {
+  function stepHtml(step, index, perf) {
     var cls = "rot-step" + (step.now ? " now" : (index === 1 ? " next" : ""));
     var html = '<li class="' + cls + '">';
     html += '<span class="rot-n">' + (index + 1) + "</span>";
     html += '<p class="rot-sh"><strong>' + esc(step.sector || "") + "</strong>" +
-      (step.when ? '<span class="rot-when">' + esc(step.when) + "</span>" : "") + "</p>";
+      (step.when ? '<span class="rot-when">' + esc(step.when) + "</span>" : "");
+    // 매일 갱신되는 3개월 수익률 (그 단계 종목 평균)
+    if (perf && typeof perf.r3 === "number") {
+      html += '<span class="rot-ret ' + (perf.r3 >= 0 ? "up" : "down") + '" title="이 단계 종목의 3개월 평균 수익률' +
+        (perf.n ? " (표본 " + perf.n + "종목)" : "") + '">3개월 ' + pct(perf.r3) + "</span>";
+    }
+    html += "</p>";
     if (step.desc) { html += '<p class="rot-desc">' + esc(step.desc) + "</p>"; }
     html += tickerList(step.tickers);
     if (step.signal) { html += '<span class="rot-signal"><b>확인 신호</b> · ' + esc(step.signal) + "</span>"; }
     return html + "</li>";
   }
 
-  function chainHtml(chain) {
+  // 사슬 안에서 최근 3개월에 가장 많이 오른(또는 가장 덜 빠진) 단계 — 자동 갱신
+  function perfLine(chain, live) {
+    var steps = (live && live.steps) || [];
+    var best = -1;
+    var bestValue = -Infinity;
+    steps.forEach(function (row, index) {
+      if (row && typeof row.r3 === "number" && row.r3 > bestValue) {
+        bestValue = row.r3;
+        best = index;
+      }
+    });
+    if (best < 0) { return ""; }
+    var step = (chain.steps || [])[best] || {};
+    var label = bestValue > 0 ? "최근 3개월 가장 많이 오른 단계" : "최근 3개월 가장 덜 빠진 단계";
+    return '<p class="rot-live">' + esc(label) + " · <b>" + esc(circle(best)) + " " + esc(step.sector || "") +
+      "</b> " + pct(bestValue) + " <i>· 단계 종목 평균</i></p>";
+  }
+
+  // 매일 새벽에 갱신되는 그 사슬의 근거 기사
+  function newsBlock(rows) {
+    if (!rows || !rows.length) { return ""; }
+    var html = '<div class="rot-news"><h4>이 순환을 움직인 기사 <span>매일 새벽 자동 갱신 · 누르면 한국어 본문</span></h4><ul>';
+    rows.forEach(function (item) {
+      if (!item || !item.u) { return; }
+      var title = item.k || item.t || "";
+      var tip = (item.k && item.t && item.k !== item.t ? item.t + " — " : "") + "누르면 한국어 본문으로 열립니다";
+      html += "<li>" +
+        '<a class="rt" href="' + esc(readerHref(item)) + '" target="_blank" rel="noopener" title="' + esc(tip) + '">' +
+        esc(title) + "</a>" +
+        '<span class="rt-src">' + esc(item.s || "") + (item.d ? " · " + esc(item.d) : "") + "</span>" +
+        '<a class="rt-orig" href="' + esc(item.u) + '" target="_blank" rel="noopener noreferrer">원문</a>' +
+        "</li>";
+    });
+    return html + "</ul></div>";
+  }
+
+  function chainHtml(chain, live) {
     var badgeClass = "rot-badge" + (chain.badgeKind === "run" ? " run" : (chain.badgeKind === "wait" ? " wait" : ""));
     var html = '<article class="rot-card">';
     html += "<h3>" + esc(chain.title || "") +
       (chain.en ? '<span class="rot-en">' + esc(chain.en) + "</span>" : "") +
       (chain.badge ? '<span class="' + badgeClass + '">' + esc(chain.badge) + "</span>" : "") + "</h3>";
     if (chain.why) { html += '<p class="rot-why">' + esc(chain.why) + "</p>"; }
+    html += perfLine(chain, live);
     html += '<ol class="rot-steps">';
-    (chain.steps || []).forEach(function (step, index) { html += stepHtml(step, index); });
-    html += "</ol></article>";
-    return html;
+    (chain.steps || []).forEach(function (step, index) {
+      var perf = live && live.steps ? live.steps[index] : null;
+      html += stepHtml(step, index, perf);
+    });
+    html += "</ol>";
+    if (live && live.news) { html += newsBlock(live.news); }
+    return html + "</article>";
   }
 
   function drawList() {
     var host = el("rot-list");
     if (!host) { return; }
     var chains = (DATA && DATA.chains) || [];
+    var liveChains = (LIVE && LIVE.chains) || {};
     var html = "";
-    chains.forEach(function (chain) { html += chainHtml(chain); });
+    chains.forEach(function (chain) { html += chainHtml(chain, liveChains[chain.id]); });
     host.innerHTML = html || '<p class="rot-empty">순환 지도를 불러오지 못했습니다.</p>';
+    var count = el("rot-count");
+    if (count) { count.textContent = String(chains.length); }
   }
 
   function drawSignals() {
@@ -1809,6 +1900,25 @@ var ROT_DATA = {
     host.innerHTML = html;
   }
 
+  // 매일 새벽에 다시 만들어지는 rotation-data.json 을 읽어 수익률·기사만 새로 끼웁니다.
+  // (못 읽으면 index.html 에 적힌 지도를 그대로 보여 줍니다 — 화면이 비지 않습니다.)
+  function loadLive() {
+    if (!window.fetch) { return; }
+    fetch(LIVE_URL + "?ts=" + new Date().getTime(), { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) { throw new Error("HTTP " + response.status); }
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || !data.chains) { return; }
+        LIVE = data;
+        drawList();
+        var updated = el("rot-updated");
+        if (updated && data.updated) { updated.textContent = String(data.updated); }
+      })
+      .catch(function () { /* 파일이 없거나 막히면 지도만 그대로 둡니다 */ });
+  }
+
   function start() {
     if (!DATA) {
       var host = el("rot-list");
@@ -1817,6 +1927,7 @@ var ROT_DATA = {
     }
     drawList();
     drawSignals();
+    loadLive();
   }
 
   if (document.readyState === "loading") {

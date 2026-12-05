@@ -1,0 +1,212 @@
+{
+  "updated": "2026-12-05",
+  "generated": "2026-12-05 13:32 KST",
+  "source": "Yahoo Finance RSS + 일봉 차트(3개월)",
+  "chains": {
+    "power": {
+      "news": [
+        {
+          "t": "Global Busbar Systems Market to Reach US$27.6 Billion by 2036 as Data Center and Infrastructure Demand Accelerates - Profiles of ABB, Siemens, Schneider Electric, Eaton Corp., Legrand, GE Vernova and More",
+          "u": "https://finance.yahoo.com/energy/articles/global-busbar-systems-market-reach-155000677.html",
+          "s": "Yahoo Finance",
+          "d": "2026-12-05",
+          "k": "데이터 센터 및 인프라 수요가 가속화됨에 따라 글로벌 버스바 시스템 시장은 2036년까지 276억 달러에 달할 것입니다 - ABB, Siemens, Schneider Electric, Eaton Corp., Legrand, GE Vernova 등의 프로필"
+        },
+        {
+          "t": "Emerson Electric (EMR) Up 4.2% Since Last Earnings Report: Can It Continue?",
+          "u": "https://finance.yahoo.com/markets/stocks/articles/emerson-electric-emr-4-2-153023363.html",
+          "s": "Yahoo Finance",
+          "d": "2026-12-05",
+          "k": "Emerson Electric(EMR)은 지난 수익 보고서 이후 4.2% 상승: 계속될 수 있을까요?"
+        }
+      ],
+      "steps": [
+        {
+          "n": 8,
+          "r1": 0.1215,
+          "r3": -0.1832
+        },
+        {
+          "n": 9,
+          "r1": 0.0427,
+          "r3": -0.1849
+        },
+        {
+          "n": 9,
+          "r1": 0.0149,
+          "r3": -0.1096
+        },
+        {
+          "n": 9,
+          "r1": -0.0552,
+          "r3": -0.2669
+        }
+      ]
+    },
+    "hbm": {
+      "news": [
+        {
+          "t": "Alibaba (BABA) Shifts From Nvidia Chips And Signs Vehicle AI Deal",
+          "u": "https://finance.yahoo.com/technology/ai/articles/alibaba-baba-shifts-nvidia-chips-021517894.html",
+          "s": "Yahoo Finance",
+          "d": "2026-12-05",
+          "k": "Alibaba(BABA), Nvidia 칩에서 전환하고 차량 AI 계약 체결"
+        },
+        {
+          "t": "Micron vs. Taiwan Semiconductor: The Capex Supercycle Is Big Enough for Both. Here’s the Better Buy.",
+          "u": "https://www.fool.com/investing/2026/12/04/micron-vs-taiwan-semiconductor-the-capex-supercycle-is-big-enough-for-both-here-s-the-better-buy/",
+          "s": "Motley Fool",
+          "d": "2026-12-05",
+          "k": "마이크론 대 대만 반도체: Capex 슈퍼사이클은 두 가지 모두에 충분합니다. 여기 Better Buy가 있습니다."
+        }
+      ],
+      "steps": [
+        {
+          "n": 3,
+          "r1": -0.0525,
+          "r3": -0.2514
+        },
+        {
+          "n": 8,
+          "r1": -0.0116,
+          "r3": -0.2432
+        },
+        {
+          "n": 8,
+          "r1": 0.0059,
+          "r3": -0.1708
+        },
+        {
+          "n": 6,
+          "r1": 0.0077,
+          "r3": -0.2615
+        }
+      ]
+    },
+    "security": {
+      "news": [
+        {
+          "t": "The Case for Cybersecurity Stock Fortinet Getting a Billings Bump in 2027",
+          "u": "https://finance.yahoo.com/m/ed0b6655-92d0-32ba-95e9-abd5e20a6827/the-case-for-cybersecurity.html",
+          "s": "Yahoo Finance",
+          "d": "2026-12-05",
+          "k": "사이버 보안 주식의 사례 Fortinet은 2027년에 매출이 급등할 것입니다."
+        },
+        {
+          "t": "Palo Alto Networks Stocks Rise as Encryption Warning Keeps Security in Focus",
+          "u": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-stocks-rise-185809934.html",
+          "s": "Yahoo Finance",
+          "d": "2026-12-05",
+          "k": "팔로알토 네트웍스(Palo Alto Networks) 주가는 암호화 경고로 인해 보안에 초점이 맞춰져 상승"
+        }
+      ],
+      "steps": [
+        {
+          "n": 6,
+          "r1": 0.3135,
+          "r3": 0.5714
+        },
+        {
+          "n": 8,
+          "r1": 0.3531,
+          "r3": 0.499
+        },
+        {
+          "n": 3,
+          "r1": 0.2083,
+          "r3": 0.0053
+        },
+        {
+          "n": 5,
+          "r1": -0.0316,
+          "r3": -0.0807
+        }
+      ]
+    },
+    "robot": {
+      "news": [
+        {
+          "t": "Elon Musk says AI and robot companies will be ‘bigger than the US economy’ — and Tesla shares 'will be worth a lot’",
+          "u": "https://finance.yahoo.com/technology/ai/articles/elon-musk-says-ai-robot-230000808.html",
+          "s": "Yahoo Finance",
+          "d": "2026-12-05",
+          "k": "Elon Musk는 AI 및 로봇 회사가 '미국 경제보다 더 클 것'이며 Tesla 주식은 '많은 가치가 있을 것'이라고 말했습니다."
+        },
+        {
+          "t": "Tesla's Robotaxi Bet Only Pays Off if These Things Are True",
+          "u": "https://www.fool.com/investing/2026/12/04/tesla-s-robotaxi-bet-only-pays-off-if-these-things-are-true/",
+          "s": "Motley Fool",
+          "d": "2026-12-05",
+          "k": "Tesla의 Robotaxi 베팅은 이것이 사실인 경우에만 성과를 냅니다."
+        }
+      ],
+      "steps": [
+        {
+          "n": 5,
+          "r1": 0.1658,
+          "r3": -0.0171
+        },
+        {
+          "n": 6,
+          "r1": 0.1654,
+          "r3": 0.0415
+        },
+        {
+          "n": 3,
+          "r1": -0.2607,
+          "r3": -0.3435
+        },
+        {
+          "n": 4,
+          "r1": 0.0443,
+          "r3": -0.0662
+        }
+      ]
+    },
+    "market": {
+      "news": [
+        {
+          "t": "Autocallable ETFs: 15% Yields, But What's the Catch?",
+          "u": "https://finance.yahoo.com/markets/options/articles/autocallable-etfs-15-yields-whats-195600723.html",
+          "s": "Yahoo Finance",
+          "d": "2026-12-05",
+          "k": "자동 호출 가능한 ETF: 수익률 15%, 하지만 문제는 무엇입니까?"
+        },
+        {
+          "t": "Credo Technology Stock Gets Hammered as AI Chip Selloff Deepens",
+          "u": "https://finance.yahoo.com/markets/stocks/articles/credo-technology-stock-gets-hammered-185231907.html",
+          "s": "Yahoo Finance",
+          "d": "2026-12-05",
+          "k": "AI 칩 매각이 심화되면서 Credo Technology 주식이 타격을 입었습니다."
+        }
+      ],
+      "steps": [
+        {
+          "n": 4,
+          "r1": -0.0855,
+          "r3": -0.2116
+        },
+        {
+          "n": 7,
+          "r1": 0.0092,
+          "r3": -0.3306
+        },
+        {
+          "n": 7,
+          "r1": -0.0345,
+          "r3": -0.1328
+        },
+        {
+          "n": 7,
+          "r1": -0.0268,
+          "r3": -0.1183
+        },
+        {
+          "n": 6,
+          "r1": 0.0465,
+          "r3": -0.0349
+        }
+      ]
+    }
+  }
+}

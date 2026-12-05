@@ -1,0 +1,33 @@
+name: Update rotation map
+on:
+  workflow_dispatch:
+  schedule:
+    # 매일 06:40 (한국시간) = 21:40 UTC 전날.
+    # '새이슈 · 새기술 상승 후 다음 순환주' 지도의 단계별 3개월 수익률과 근거 기사를 갱신합니다.
+    # (앞 시간대의 새이슈 기사 갱신과 겹치지 않게 30분 뒤에 돌립니다 — update-newissue.yml)
+    - cron: "40 21 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: update-rotation
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      # index.html 의 ROT_DATA 를 읽어 단계별 종목 수익률을 계산하고 기사를 모읍니다.
+      - run: python Premium/news/update_rotation.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Premium/news/rotation-data.json
+          git diff --cached --quiet || git commit -m "Update daily rotation map (returns + news)"
+          # 같은 시각에 도는 다른 갱신 작업이 먼저 푸시했을 수 있으므로 리베이스 후 푸시합니다.
+          git pull --rebase --autostash origin main
+          git push
