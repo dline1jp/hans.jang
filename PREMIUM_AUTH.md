@@ -23,7 +23,9 @@
 | `api/premium-session.js` | 쿠키가 살아 있는지 확인 (200/401) |
 | `api/article.js` | 기사 번역도 쿠키 세션으로만 허용 |
 | `Premium/gate.js`, `gate.js` | 화면 쪽 (UX 그대로: 비번 입력 → 메뉴/하위 페이지) |
-| `make_premium_env.py` | 넣을 환경변수 두 줄을 만들어 줍니다 |
+| `change_premium_pass.py` | **비밀번호 바꾸기** — 해시 생성 · 클립보드 복사 · Vercel 화면 열기 · `--check` 로 확인 |
+| `change-premium-pass.cmd` | 위 스크립트를 더블클릭으로 실행 |
+| `make_premium_env.py` | 처음 설정할 때 쓸 환경변수 두 줄을 만들어 줍니다 |
 | `supabase/premium_auth.sql` | Supabase 에 남은 평문 비밀번호를 지우고 표를 잠급니다 |
 
 ## 배포 순서
@@ -110,15 +112,28 @@
 - 대입 방어: scrypt(N=16384, r=8, p=1) + 실패 350ms 지연 + 같은 IP 10분에 8회 실패 시 잠금
   (함수 인스턴스 메모리 기준이라 완벽하진 않습니다. 비밀번호가 짧으면 그만큼 약합니다.)
 
-## 비밀번호 바꾸는 법
+## 비밀번호 바꾸는 법 (한 방)
 
 ```
-python make_premium_env.py      # 새 비밀번호 입력
+change-premium-pass.cmd            # 파일 더블클릭 (또는: python change_premium_pass.py)
 ```
-→ Vercel 환경변수 `PREMIUM_PASS_HASH` 값만 새 것으로 바꾸고 Redeploy.
-→ DB 는 건드릴 것이 없고, 기존 세션은 자동으로 끊깁니다(회원은 새 비밀번호로 다시 로그인).
-   (아직 환경변수를 넣지 않은 상태라면 `premium_pass` 표의 값을 바꾸면 됩니다 — 단, 그 순간
-    60초 캐시 뒤에 반영됩니다)
+
+이 한 번이면 끝나고, 화면에 "이제 이것만 하세요"가 나옵니다:
+
+1. `PREMIUM_PASS_HASH` 자동 클립보드 복사 + Vercel 환경변수 화면 자동 열기
+   → `Edit` → 붙여넣기(Ctrl+V) → **Save**
+2. **Redeploy** (Deployments → 최상단 → ⋯ → Redeploy)
+3. 확인: `python change_premium_pass.py --check` → `mode` 가 `hash` 이고 새 비밀번호로 `200`
+
+- 바뀌는 곳은 **내 PC 스크립트 1회 실행 + Vercel 한 칸** 두 곳뿐입니다. DB(Supabase)는 건드릴 것이 없습니다.
+- `PREMIUM_SESSION_SECRET` 은 그대로 둡니다(해시만 바뀌어도 기존 로그인은 자동으로 끊깁니다).
+  → Vercel 에서 고칠 칸이 하나로 줄어듭니다.
+- 새 값은 `.premium-env.local` 에 저장되고, 예전 값은 `.premium-env.local.bak` 에 백업됩니다.
+  (둘 다 깃에 안 올라갑니다)
+- 되돌리려면 `.bak` 의 `PREMIUM_PASS_HASH` 를 Vercel 에 다시 넣고 Redeploy.
+- 아직 환경변수를 넣지 않은 옛 방식 상태라면 `premium_pass` 표의 값을 바꾸면 됩니다
+  (단, 60초 캐시 뒤에 반영됩니다).
+
 
 ## 남은 위험 (알고 있어야 할 것)
 

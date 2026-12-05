@@ -3,6 +3,6 @@ __pycache__/
 *.pyc
 
 # 프리미엄 잠금 열쇠 (make_premium_env.py 가 만듭니다. 절대 깃에 올리지 않습니다)
-.premium-env.local
+.premium-env.local*
 .env
 .env.*

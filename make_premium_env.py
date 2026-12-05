@@ -7,6 +7,9 @@ Vercel → Settings → Environment Variables 에 붙여 넣고,
   python make_premium_env.py                    # 비밀번호를 물어봅니다(화면에 안 보입니다)
   PREMIUM_PASS_NEW=... python make_premium_env.py
 
+  → **비밀번호를 "바꾸려는" 것이라면 이 파일 대신 `change_premium_pass.py` 를 쓰세요.**
+    (해시 생성 + 클립보드 복사 + Vercel 화면 열기 + 반영 확인까지 한 번에 됩니다)
+
   → **지금 회원들이 쓰는 비밀번호를 그대로 입력해도 됩니다.** 비밀번호를 바꾸는 절차가 아니라
     그 비밀번호의 해시를 만들어 두는 절차입니다. (회원은 아무것도 바꿀 필요가 없습니다)
   → 이 값을 Vercel 에 넣기 전까지는 서버가 예전 표(premium_pass)에서 비밀번호를 읽어
