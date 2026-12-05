@@ -19,7 +19,8 @@
     .stock-search button { background: #1a4fbf; color: #fff; border: 0; border-radius: 8px; padding: 12px 22px; font-size: 18px; font-weight: 700; cursor: pointer; }
     h1 { text-align: center; color: #FFFFE0; font-size: 32px; line-height: 1.35; margin: 4px 0 12px; }
     .note { color: #ccc; font-size: 18px; line-height: 1.5; max-width: 1100px; margin: 0 auto 16px; }
-    .stock-guide { max-width: 1100px; margin: 8px auto 0; color: #bbb; font-size: 15px; line-height: 1.7; text-align: left; }
+    /* 검색 설명은 페이지 맨 밑(버핏 적립보유법 아래)에 붙습니다. 위 표와 구분되게 여백만 둡니다. */
+    .stock-guide { max-width: 1100px; margin: 24px auto 0; color: #bbb; font-size: 15px; line-height: 1.7; text-align: left; }
     .stock-guide strong { color: #FFFFE0; }
     .stock-guide .guide-title { display: block; margin-bottom: 4px; color: #D8C0FF; font-weight: 700; }
     .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 1100px; margin: 0 auto; }
@@ -152,6 +153,22 @@
     <span class="menu-slot"><span class="menu-horizon">경기선행지수(월별, G20 전월비 하락폭 2달 이상 축소 전후)</span><a class="topbar-link" href="LEAD/index.html">선행지수 타점</a></span>
     <span class="menu-slot"><span class="menu-horizon">경기순환사이클 하락(일봉 RSI 30 세 번 이탈 뒤, 35 이하 저점 +2 반등)</span><a class="topbar-link" href="SOXX/index.html">SOXX 타점</a></span>
   </div>
+
+  <form class="stock-search" action="stock/index.html" method="get">
+    <input name="symbol" id="stockQ" placeholder="종목명·티커 검색 (예: 마라디지털, MARA, 우리기술투자, 041190, 삼성전자)" autocomplete="off" aria-label="종목명 또는 티커 검색">
+    <button type="submit">검색</button>
+  </form>
+
+  <script src="stock/stock-search.js"></script>
+  <script>
+    (function () {
+      var input = document.getElementById("stockQ");
+      if (!input || !window.HansStockSearch) { return; }
+      // 검색 드롭다운에서 고른 종목은 form 을 그대로 제출해 종목 정보 페이지로 넘어간다.
+      window.HansStockSearch.attach({ input: input, url: "stock/index.json" });
+    }());
+  </script>
+
 <style id="moved-css">
   /* 시장 개요 · 공포탐욕지수 · CME FedWatch — 홈에서 이동 (다크 테마) */
   .market-board, .fear-greed { max-width: 1100px; margin: 18px auto 0; }
@@ -2043,34 +2060,6 @@ var ROT_DATA = {
 </section>
 <script src="MOVE/move-data.js"></script>
 <script src="MOVE/move-chart.js"></script>
-  <form class="stock-search" action="stock/index.html" method="get">
-    <input name="symbol" id="stockQ" placeholder="종목명·티커 검색 (예: 마라디지털, MARA, 우리기술투자, 041190, 삼성전자)" autocomplete="off" aria-label="종목명 또는 티커 검색">
-    <button type="submit">검색</button>
-  </form>
-  <!-- STOCK_GUIDE_START -->
-  <p class="stock-guide">
-    <span class="guide-title">종목명·티커로 검색하면 종목 정보 페이지에서 아래 내용을 볼 수 있습니다.</span>
-    · <strong>검색 범위</strong> — 한국은 KOSPI·KOSDAQ 전 종목, 미국은 S&amp;P 500·나스닥 100·인기 종목·ETF·지수·환율. 한글명(마라, 우리기술투자)·영문명(MARA Holdings)·티커(MARA, 005930)·종목코드(041190)로 모두 찾습니다. 정식 이름과 다른 별칭(마라디지털·마라톤디지털, 구글, 삼전자, 하이닉스, 코인베이스 등)도 같이 찾습니다.<br>
-    · <strong>검색 결과의 목표주가</strong> — 후보마다 현재가·평균 목표주가·상승여력이 함께 표시됩니다.<br>
-    · <strong>주가·차트</strong> — 현재가·등락률, 장중·전일·52주 범위, 일봉/주봉 주가·거래량·RSI·MACD (1개월·3개월·6개월·1년·5년·전체)<br>
-    · <strong>주요 지표</strong> — 시가총액, PER(TTM·FWD), EPS(TTM·FWD), PBR, 배당·배당수익률, 공매도 잔량·비율, 베타<br>
-    · <strong>실적</strong> — 연간 매출과 분기 주당순이익(EPS) 실적치·추정치<br>
-    · <strong>밸류에이션</strong> — 밸류에이션·성장성·수익성·모멘텀·배당·재무건전성 팩터 등급<br>
-    · <strong>애널 평가</strong> — 증권가 의견, 평균 평점, 참여 애널리스트 수, 목표주가(평균·최고·최저)와 상승여력, 의견 분포<br>
-    · <strong>회사 정보</strong> — 국가·섹터·산업·본사·직원 수, 회사 소개<br>
-    목표주가는 Yahoo Finance 애널리스트 컨센서스이며, 커버리지가 없는 종목은 표시되지 않습니다.
-     </p>
-  <br>
-  <!-- STOCK_GUIDE_END -->
-  <script src="stock/stock-search.js"></script>
-  <script>
-    (function () {
-      var input = document.getElementById("stockQ");
-      if (!input || !window.HansStockSearch) { return; }
-      // 검색 드롭다운에서 고른 종목은 form 을 그대로 제출해 종목 정보 페이지로 넘어간다.
-      window.HansStockSearch.attach({ input: input, url: "stock/index.json" });
-    }());
-  </script>
 
   <h1>한스장 시크리컬 200주 매수타점(단 버블기는 예외)</h1>
   <!-- NOTE_START -->
@@ -2141,6 +2130,22 @@ var ROT_DATA = {
       });
     }());
   </script>
+  <!-- STOCK_GUIDE_START -->
+  <p class="stock-guide">
+    <span class="guide-title">종목명·티커로 검색하면 종목 정보 페이지에서 아래 내용을 볼 수 있습니다.</span>
+    · <strong>검색 범위</strong> — 한국은 KOSPI·KOSDAQ 전 종목, 미국은 S&amp;P 500·나스닥 100·인기 종목·ETF·지수·환율. 한글명(마라, 우리기술투자)·영문명(MARA Holdings)·티커(MARA, 005930)·종목코드(041190)로 모두 찾습니다. 정식 이름과 다른 별칭(마라디지털·마라톤디지털, 구글, 삼전자, 하이닉스, 코인베이스 등)도 같이 찾습니다.<br>
+    · <strong>검색 결과의 목표주가</strong> — 후보마다 현재가·평균 목표주가·상승여력이 함께 표시됩니다.<br>
+    · <strong>주가·차트</strong> — 현재가·등락률, 장중·전일·52주 범위, 일봉/주봉 주가·거래량·RSI·MACD (1개월·3개월·6개월·1년·5년·전체)<br>
+    · <strong>주요 지표</strong> — 시가총액, PER(TTM·FWD), EPS(TTM·FWD), PBR, 배당·배당수익률, 공매도 잔량·비율, 베타<br>
+    · <strong>실적</strong> — 연간 매출과 분기 주당순이익(EPS) 실적치·추정치<br>
+    · <strong>밸류에이션</strong> — 밸류에이션·성장성·수익성·모멘텀·배당·재무건전성 팩터 등급<br>
+    · <strong>애널 평가</strong> — 증권가 의견, 평균 평점, 참여 애널리스트 수, 목표주가(평균·최고·최저)와 상승여력, 의견 분포<br>
+    · <strong>회사 정보</strong> — 국가·섹터·산업·본사·직원 수, 회사 소개<br>
+    목표주가는 Yahoo Finance 애널리스트 컨센서스이며, 커버리지가 없는 종목은 표시되지 않습니다.
+     </p>
+  <br>
+  <!-- STOCK_GUIDE_END -->
+
   <span class="visit-counter visit-counter--fixed visit-counter--dark" data-visit-counter aria-label="오늘 방문자 수"></span>
   <script src="/visit-counter.js"></script>
 </body>
