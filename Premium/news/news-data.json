@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-05T10:49+09:00",
- "updatedLabel": "2026-12-05 10:49",
+ "updated": "2026-12-05T19:43+09:00",
+ "updatedLabel": "2026-12-05 19:43",
  "groups": [
   {
    "id": "yahoo",
@@ -11,82 +11,83 @@
      "name": "뉴스 (본문 한글 번역)",
      "items": [
       {
-       "title": "Nebius Group(NBIS)은 이 중요한 사건을 앞두고 큰 손실을 입었습니다.",
-       "url": "https://finance.yahoo.com/markets/stocks/articles/nebius-group-nbis-losing-big-012826309.html?.tsrc=rss",
-       "time": "10:28",
+       "title": "AI 매도가 더 진행된다면 Jack Bogle의 Dot-Com Peak에서의 한 가지 큰 움직임은 $800,000를 가진 67세 노인이 할 수 있는 일을 보여줍니다.",
+       "url": "https://247wallst.com/investing/2026/12/05/if-the-ai-sell-off-has-further-to-go-jack-bogles-one-big-move-at-the-dot-com-peak-shows-what-a-67-year-old-with-800000-can-do/?.tsrc=rss",
+       "time": "19:12",
        "meta": "야후파이낸스",
-       "original": "Nebius Group (NBIS) is Losing Big Ahead of This Crucial Event",
+       "original": "If the AI Sell-Off Has Further to Go, Jack Bogle’s One Big Move at the Dot-Com Peak Shows What a 67-Year-Old With $800,000 Can Do",
        "body": true
       },
       {
-       "title": "Citi는 2027년 S&P 500 목표를 재설정하고 하반기 Fed 피벗을 예측합니다.",
-       "url": "https://www.thestreet.com/investing/stocks/citigroup-2027-sp-500-target-fed-pivot?.tsrc=rss",
-       "time": "10:03",
+       "title": "억만장자 이스라엘 잉글랜드인은 AI 붐이 전개되면서 월 $500를 $614,600로 바꿀 수 있는 인덱스 펀드를 구입합니다.",
+       "url": "https://www.fool.com/investing/2026/12/05/israel-englander-buy-index-fund-turn-500-into-614600-ai-boom/?.tsrc=rss",
+       "time": "19:08",
        "meta": "야후파이낸스",
-       "original": "Citi resets 2027 S&P 500 target, predicts second-half Fed pivot"
-      },
-      {
-       "title": "검토 및 미리보기: 끝없는 변동성",
-       "url": "https://finance.yahoo.com/m/b9e906b6-1b42-3bf7-831d-2dec91d04d8e/review-%26-preview%3A-endless.html?.tsrc=rss",
-       "time": "09:55",
-       "meta": "야후파이낸스",
-       "original": "Review & Preview: Endless Volatility",
+       "original": "Billionaire Israel Englander Buys an Index Fund That Could Turn $500 Per Month Into $614,600 as the AI Boom Unfolds",
        "body": true
       },
       {
-       "title": "버핏: 대형 은행, 가구점 및 그 사이의 모든 것에 수십억 달러를 쏟아부은 투자자",
-       "url": "https://finance.yahoo.com/video/buffett-investor-poured-billions-big-000922626.html?.tsrc=rss",
-       "time": "09:09",
+       "title": "예상치 못한 촉매제가 도널드 트럼프 대통령의 경제와 AI 주도 강세장을 뒤흔들 것이라고 위협",
+       "url": "https://www.fool.com/investing/2026/12/05/an-unlikely-catalyst-threatens-to-upend-donald-trump-economy-and-ai-driven-bull-market/?.tsrc=rss",
+       "time": "18:26",
        "meta": "야후파이낸스",
-       "original": "Buffett: The Investor who Poured Billions into Big Banks, Furniture Stores and Everything in Between",
+       "original": "An Unlikely Catalyst Threatens to Upend President Donald Trump's Economy and the AI-Driven Bull Market",
        "body": true
       },
       {
-       "title": "Flex Stock의 연속적인 시장 강세는 행운일 수 있을까요?",
-       "url": "https://www.trefis.com/stock/flex/articles/631032/could-flex-stock-s-market-beating-streak-be-luck/2026-12-04?.tsrc=rss",
-       "time": "08:56",
+       "title": "2027년 이전에 \"매그니피센트 세븐\" 주식 1개만 구입할 수 있다면 이 주식을 1개로 만드세요",
+       "url": "https://www.fool.com/investing/2026/12/05/if-you-can-only-buy-1-magnificent-seven-stock-before-2027-make-it-this-1/?.tsrc=rss",
+       "time": "18:15",
        "meta": "야후파이낸스",
-       "original": "Could Flex Stock's Market-Beating Streak Be Luck?",
+       "original": "If You Can Only Buy 1 “Magnificent Seven” Stock Before 2027, Make It This 1",
        "body": true
       },
       {
-       "title": "SWK 주식이 다가오는 것을 볼 수 있었습니까?",
-       "url": "https://www.trefis.com/stock/swk/articles/631062/could-you-have-seen-swk-stock-s-run-coming/2026-12-04?.tsrc=rss",
-       "time": "08:42",
+       "title": "매도세가 악화되더라도 계속해서 배당금을 늘릴 수 있는 50년 연속 배당주 3개",
+       "url": "https://www.fool.com/investing/2026/12/05/3-dividend-stocks-with-50-year-streaks-that-can-keep-raising-payouts-even-if-the-sell-off-worsens/?.tsrc=rss",
+       "time": "18:05",
        "meta": "야후파이낸스",
-       "original": "Could You Have Seen SWK Stock's Run Coming?",
+       "original": "3 Dividend Stocks With 50-Year Streaks That Can Keep Raising Payouts, Even if the Sell-Off Worsens",
        "body": true
       },
       {
-       "title": "SPY를 한 번에 구매하면 47번의 딥 중 38번을 획득했습니다.",
-       "url": "https://www.trefis.com/stock/spy/articles/631316/buying-spy-at-once-won-38-of-47-dips/2026-12-04?.tsrc=rss",
-       "time": "08:36",
+       "title": "Goosehead Insurance(GSHD)의 분기별 신고가 어떻게 투자 스토리를 바꾸었나요?",
+       "url": "https://finance.yahoo.com/markets/stocks/articles/quarterly-filing-goosehead-insurance-gshd-081041654.html?.tsrc=rss",
+       "time": "17:10",
        "meta": "야후파이낸스",
-       "original": "Buying SPY At Once Won 38 Of 47 Dips",
+       "original": "How Late Quarterly Filing At Goosehead Insurance (GSHD) Has Changed Its Investment Story",
        "body": true
       },
       {
-       "title": "Cheniere Energy, Roivant Sciences, 분기별 재조정을 통해 S&P 500에 합류",
-       "url": "https://finance.yahoo.com/markets/stocks/articles/cheniere-energy-roivant-sciences-set-231937563.html?.tsrc=rss",
-       "time": "08:19",
+       "title": "투자를 일시 중지해야 하는 이유는 단 한 가지입니다. 그럼에도 불구하고 조심하세요",
+       "url": "https://www.fool.com/investing/2026/12/05/there-s-only-1-good-reason-to-pause-investing-and-even-then-be-careful/?.tsrc=rss",
+       "time": "15:31",
        "meta": "야후파이낸스",
-       "original": "Cheniere Energy, Roivant Sciences set to join S&P 500 in quarterly rebalance",
+       "original": "There's Only 1 Good Reason to Pause Investing -- and Even Then, Be Careful",
        "body": true
       },
       {
-       "title": "다우존스 선물: S&P 500 지지 중단, Nvidia 10분기 상장 연기; 연준 금리 인상, 23시간 거래 앞두고",
+       "title": "버핏 이후 버크셔의 주식",
+       "url": "https://finance.yahoo.com/m/11262bf6-00a0-32af-9f8b-f8dbec54560f/berkshire%E2%80%99s-stock-after.html?.tsrc=rss",
+       "time": "12:32",
+       "meta": "야후파이낸스",
+       "original": "Berkshire’s Stock After Buffett",
+       "body": true
+      },
+      {
+       "title": "다우존스 선물: S&P 500 지지 중단, Nvidia 10분기 지연; 매수 지역의 4개 주식",
        "url": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures%3A-s%26p-500.html?.tsrc=rss",
-       "time": "08:10",
+       "time": "11:58",
        "meta": "야후파이낸스",
-       "original": "Dow Jones Futures: S&P 500 Breaks Support, Nvidia Delays 10-Q Filing; Fed Rate Hike, 23-Hour Trading Ahead",
+       "original": "Dow Jones Futures: S&P 500 Breaks Support, Nvidia Delays 10-Q; Four Stocks In Buy Areas",
        "body": true
       },
       {
-       "title": "오늘, 12월 4일 주식 시장: 4분기 수익 지침이 기대치를 밑돌면서 UiPath 하락",
-       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/04/stock-market-today-dec-4-uipath-falls-after-fourth-quarter-revenue-guidance-misses-expectations/?.tsrc=rss",
-       "time": "08:10",
+       "title": "워렌 버핏은 IBM에 대해 '내가 틀렸다'고 말하고 모든 주식을 팔았습니다. 1,000주를 보유한 72세 노인은 주식이 하루 만에 9% 상승하는 것을 지켜보았고 배당금으로 85,000달러를 모았습니다.",
+       "url": "https://247wallst.com/investing/2026/12/04/warren-buffett-said-i-was-wrong-about-ibm-and-sold-every-share-a-72-year-old-who-kept-her-1000-shares-just-watched-them-jump-9-in-a-day-and-she-has-collected-85000-in-dividends/?.tsrc=rss",
+       "time": "11:47",
        "meta": "야후파이낸스",
-       "original": "Stock Market Today, Dec. 4: UiPath Falls After Fourth-Quarter Revenue Guidance Misses Expectations",
+       "original": "Warren Buffett Said ‘I Was Wrong’ About IBM and Sold Every Share. A 72-Year-Old Who Kept Her 1,000 Shares Just Watched Them Jump 9% in a Day, and She Has Collected $85,000 in Dividends",
        "body": true
       }
      ]
@@ -101,6 +102,18 @@
     {
      "name": "오늘 주요 미국 뉴스",
      "items": [
+      {
+       "title": "트럼프, 韓·中·日 거론하며 \"美 공장 안 지으면 300% 관세\"",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448185",
+       "time": "17:24",
+       "meta": "연합인포맥스"
+      },
+      {
+       "title": "엔비디아, 분기 보고서 제출 연기…\"보고 체계 중대한 결함\"",
+       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448184",
+       "time": "15:38",
+       "meta": "연합인포맥스"
+      },
       {
        "title": "엔비디아, 분기보고서 제출 결국 연기…젠슨 황 의혹·수출통제 조사",
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448162",
@@ -148,18 +161,6 @@
        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448108",
        "time": "12/04 14:39",
        "meta": "연합인포맥스"
-      },
-      {
-       "title": "머스크 \"택시 사업은 고된 일\"…테슬라 '사이버캡' 판매 속도 조절 시사",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448063",
-       "time": "12/04 10:56",
-       "meta": "연합인포맥스"
-      },
-      {
-       "title": "S&P500 선물, 11월 고용 앞둔 경계감에 약보합…美국채금리↑",
-       "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448062",
-       "time": "12/04 10:51",
-       "meta": "연합인포맥스"
       }
      ]
     }
@@ -173,6 +174,42 @@
     {
      "name": "오늘 주요 뉴스",
      "items": [
+      {
+       "title": "[PQC 논란④] ‘카더라’가 만든 비트코인 급락, 오픈AI 연구원도 “우리 연구 아니다” 부인",
+       "url": "https://www.blockmedia.co.kr/archives/1175035",
+       "time": "15:13",
+       "meta": "블록미디어"
+      },
+      {
+       "title": "비트코인 창시자 사토시, “양자컴 나와도 대비 가능” 시사⋯ 2010년 문답 재조명",
+       "url": "https://www.blockmedia.co.kr/archives/1175027",
+       "time": "12:17",
+       "meta": "블록미디어"
+      },
+      {
+       "title": "크립토퀀트 주기영 대표 “비트코인 암호체계 안전, 개인키 해독에 10조년 걸려”",
+       "url": "https://www.blockmedia.co.kr/archives/1175016",
+       "time": "11:51",
+       "meta": "블록미디어"
+      },
+      {
+       "title": "비트코인 · 엑스알피 폭락에 마진콜 확산⋯메이플파이낸스 CEO “차입자들 모두 대응 중”(종합)",
+       "url": "https://www.blockmedia.co.kr/archives/1175007",
+       "time": "11:20",
+       "meta": "블록미디어"
+      },
+      {
+       "title": "호르무즈서 美 전투기 추락⋯ 이란 공격 여부 촉각",
+       "url": "https://www.blockmedia.co.kr/archives/1174999",
+       "time": "11:13",
+       "meta": "블록미디어"
+      },
+      {
+       "title": "[블미뷰] AI로 강해지는 기업, 첫 취업도 힘들어지는 청년들",
+       "url": "https://www.blockmedia.co.kr/archives/1174347",
+       "time": "11:00",
+       "meta": "블록미디어"
+      },
       {
        "title": "엑스알피, 강제청산 0.70달러 마지노선⋯메이플파이낸스 9660만달러 대출 비상",
        "url": "https://www.blockmedia.co.kr/archives/1174985",
@@ -196,42 +233,6 @@
        "url": "https://www.blockmedia.co.kr/archives/1174911",
        "time": "08:33",
        "meta": "블록미디어"
-      },
-      {
-       "title": "머스크 “비트코인 아직 안전”⋯내년 1월 양자내성암호 마련 움직임(종합)",
-       "url": "https://www.blockmedia.co.kr/archives/1174907",
-       "time": "08:23",
-       "meta": "블록미디어"
-      },
-      {
-       "title": "디지털자산 강제청산 13억달러…롱 포지션 집중 타격",
-       "url": "https://www.blockmedia.co.kr/archives/1174880",
-       "time": "08:16",
-       "meta": "블록미디어"
-      },
-      {
-       "title": "[속보]비트코인 4만6000달러도 붕괴–투매 지속",
-       "url": "https://www.blockmedia.co.kr/archives/1174884",
-       "time": "08:04",
-       "meta": "블록미디어"
-      },
-      {
-       "title": "[뉴욕 금·채권·달러] 미 고용 쇼크에 국채금리·달러 하락…금 3786달러 급반등",
-       "url": "https://www.blockmedia.co.kr/archives/1174877",
-       "time": "06:53",
-       "meta": "블록미디어"
-      },
-      {
-       "title": "[뉴욕증시 마감] ‘고용 마이너스’에도 금리 인상론…증시 일제히 하락",
-       "url": "https://www.blockmedia.co.kr/archives/1174867",
-       "time": "06:11",
-       "meta": "블록미디어"
-      },
-      {
-       "title": "[뉴욕 코인시황/마감] 비트코인 4.8만달러대…양자컴퓨터 공포·ETF 자금 이탈",
-       "url": "https://www.blockmedia.co.kr/archives/1174856",
-       "time": "06:02",
-       "meta": "블록미디어"
       }
      ]
     }
@@ -246,63 +247,63 @@
      "name": "오늘 주요 뉴스",
      "items": [
       {
-       "title": "Texas Roadhouse CEO, 자사주 99만 달러어치 매각",
-       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200312",
-       "time": "01:31",
+       "title": "파이브 스타 뱅코프 이사 Donna Lucas, 주식 4만4,578달러어치 매도",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200431",
+       "time": "10:32",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "CrowdStrike CEO 조지 커츠, 약 495만 달러 규모 주식 매도",
-       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200313",
-       "time": "01:31",
+       "title": "Qnity Electronics 부사장 Michael Goss, 자사주 26만9,348달러 매도",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200430",
+       "time": "10:31",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "CrowdStrike CEO 조지 커츠, 자사주 8만3,397달러어치 매도",
-       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200311",
-       "time": "01:31",
+       "title": "Travel + Leisure 이사 Stephen Holmes, 주식 205만 달러어치 매각",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200429",
+       "time": "10:31",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "Tenet Healthcare 이사 Nadja West, 주식 8만5,122달러어치 매도",
-       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200310",
-       "time": "01:31",
+       "title": "Butterfly Network 임원, 자사주 1만678달러어치 매도",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200428",
+       "time": "10:31",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "[쿠팡 사태 1년, 책임의 무게를 묻다] ①쿠팡 4236억 vs SKT 1348억 vs 듀오 12억…같은 정보유출, 다른 청구서",
-       "url": "https://kr.investing.com/news/stock-market-news/article-2200308",
-       "time": "01:19",
+       "title": "Motorola Solutions CEO, 자사주 1,691만 달러어치 매도",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200426",
+       "time": "10:17",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "[분석] 美 고용 쇼크 속 ’금리 인상’ 전망…K-반도체, 긴축 경로 촉각",
-       "url": "https://kr.investing.com/news/stock-market-news/article-2200309",
-       "time": "01:19",
+       "title": "Mastech Digital 대주주 Steven A. Shaw, 주식 1만 3,353달러 매수",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200425",
+       "time": "10:17",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "Ares Management 법무총괄, 주식 약 550만 달러어치 매도",
-       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200306",
-       "time": "01:16",
+       "title": "Ameren 임원 Ajay K. Arora, 자사주 22만 9,920달러어치 매도",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200424",
+       "time": "10:16",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "Opus Genetics 주주, 보통주 230만 달러어치 매각",
-       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200305",
-       "time": "01:16",
+       "title": "GlobalFoundries 최고법률책임자, 보통주 1만3,497달러 매도",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200423",
+       "time": "10:16",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "Spire Global 이사 Stephen Messer, 주식 약 9만9천 달러어치 매도",
-       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200304",
-       "time": "01:16",
+       "title": "EOS 가격이 14% 하락",
+       "url": "https://kr.investing.com/news/cryptocurrency-news/article-2200421",
+       "time": "10:02",
        "meta": "인베스팅닷컴"
       },
       {
-       "title": "Butterfly Network 이사, 자사주 약 272만 달러어치 매각",
-       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200299",
-       "time": "01:01",
+       "title": "TPG 계열사, LifeStance Health 지분 5억8900만 달러에 전량 매각",
+       "url": "https://kr.investing.com/news/insider-trading-news/article-93CH-2200420",
+       "time": "10:02",
        "meta": "인베스팅닷컴"
       }
      ]
@@ -318,63 +319,63 @@
      "name": "오늘 주요 뉴스",
      "items": [
       {
-       "title": "직원 업무까지 챙긴다더니 \"모른다\"…젠슨 황 'AI 황제' 이미지 흔들",
-       "url": "https://www.hankyung.com/article/2026120511097",
-       "time": "09:33",
+       "title": "젠슨 황 \"내가 앨리스 황에 접근\"…청문회 회의록 공개",
+       "url": "https://www.hankyung.com/article/2026120513277",
+       "time": "15:46",
        "meta": "한국경제"
       },
       {
-       "title": "\"미 F-16, 이란인근 추락…조종사 수상드론으로 구조\"",
-       "url": "https://www.hankyung.com/article/2026120510537",
-       "time": "08:16",
+       "title": "李대통령 \"사익을 가치로 포장…좌우 선동 연합 시도 심각한 문제\"",
+       "url": "https://www.hankyung.com/article/2026120512967",
+       "time": "15:09",
        "meta": "한국경제"
       },
       {
-       "title": "200조원 부자 버핏의 마지막 길…고향 오마하에 안장",
-       "url": "https://www.hankyung.com/article/2026120510017",
-       "time": "07:34",
+       "title": "한국 여권 경쟁력 29위로 전년 대비 3계단 하락",
+       "url": "https://www.hankyung.com/article/2026120512947",
+       "time": "15:04",
        "meta": "한국경제"
       },
       {
-       "title": "엔비디아·스페이스X '우주 동맹'…삼전닉스 올라타야 할 이유",
+       "title": "\"AI 투자, 인프라 구축서 가치 창출로…에이전틱 AI 주목\"",
+       "url": "https://www.hankyung.com/article/2026120401056",
+       "time": "15:00",
+       "meta": "한국경제"
+      },
+      {
+       "title": "\"美에 공장 안 지으면 300% 관세\"…한국도 거론",
+       "url": "https://www.hankyung.com/article/2026120512407",
+       "time": "13:18",
+       "meta": "한국경제"
+      },
+      {
+       "title": "머스크·젠슨 황 '우주 동맹'…삼전닉스 올라타야 할 이유",
        "url": "https://www.hankyung.com/article/2026120495856",
        "time": "09:30",
        "meta": "한국경제"
       },
       {
-       "title": "美 공장 지으려다 中 허가에 막혀…SK하닉, 투자 철회 보도",
-       "url": "https://www.hankyung.com/article/2026120510407",
-       "time": "08:15",
+       "title": "트럼프 \"김정은과 두 번 만났다…조만간 만날 것\"",
+       "url": "https://www.hankyung.com/article/2026120513087",
+       "time": "15:10",
        "meta": "한국경제"
       },
       {
-       "title": "급락한 코스피에 산타 올까…26번 중 14번만 웃었다",
-       "url": "https://www.hankyung.com/article/2026120510077",
-       "time": "08:01",
+       "title": "월급서 꼬박꼬박 뗐는데…회사 체납에 13만명 '연금 발목'",
+       "url": "https://www.hankyung.com/article/2026120512497",
+       "time": "13:43",
        "meta": "한국경제"
       },
       {
-       "title": "예산 4분의1 국채로 메우는日...현금지원에 소비세 감세까지[도쿄나우]",
-       "url": "https://www.hankyung.com/article/202612051125i",
-       "time": "09:49",
+       "title": "겨울비에 수도권 7곳 12월 일강수량 신기록…서울 38.7㎜",
+       "url": "https://www.hankyung.com/article/2026120514087",
+       "time": "18:54",
        "meta": "한국경제"
       },
       {
-       "title": "토스트 굽는 모습에 1000만뷰…알바생에게 500만원 쐈다",
-       "url": "https://www.hankyung.com/article/2026120511197",
-       "time": "09:45",
-       "meta": "한국경제"
-      },
-      {
-       "title": "\"못생기면 어때요\"…고물가에 인기 폭발한 '1만원 삼겹살'",
-       "url": "https://www.hankyung.com/article/2026120511077",
-       "time": "09:24",
-       "meta": "한국경제"
-      },
-      {
-       "title": "\"반토막 났어요\"…비트코인 58%가 손실권",
-       "url": "https://www.hankyung.com/article/2026120510887",
-       "time": "09:13",
+       "title": "11번가 개인정보 7485명분 유출…피해자 대부분 판매자",
+       "url": "https://www.hankyung.com/article/2026120513947",
+       "time": "18:15",
        "meta": "한국경제"
       }
      ]
@@ -390,40 +391,40 @@
      "name": "많이 본 뉴스",
      "items": [
       {
-       "title": "비트코인 폭락에 투자자 '비명'…28개월 만에 5만달러선 깨져",
-       "url": "https://n.news.naver.com/article/243/0000106740",
-       "time": "09:16",
-       "meta": "이코노미스트"
-      },
-      {
-       "title": "[이번주 증시는?] 6일간 달리더니 하루 만에 '와르르'…코스피 뒤흔든 오픈AI의 경고",
-       "url": "https://n.news.naver.com/article/014/0005614672",
-       "time": "09:01",
-       "meta": "파이낸셜뉴스"
-      },
-      {
-       "title": "비트코인, 5만달러도 깨졌다…2년 4개월 만에 처음 [투자360]",
-       "url": "https://n.news.naver.com/article/016/0002732881",
-       "time": "08:33",
+       "title": "상장 한 달 만에 나스닥 입성…앤트로픽 사야 할 127억달러 ‘뭉칫돈’ [투자360]",
+       "url": "https://n.news.naver.com/article/016/0002732989",
+       "time": "17:40",
        "meta": "헤럴드경제"
       },
       {
-       "title": "\"3만9000원에 사서 23만원에 팔았다\"…워런 버핏 만난 전문가의 조언",
-       "url": "https://n.news.naver.com/article/014/0005614663",
-       "time": "08:01",
+       "title": "‘820원대 슈퍼 엔저’…5대 은행 엔화예금 1조3000억엔 돌파 [머니뭐니]",
+       "url": "https://n.news.naver.com/article/016/0002732987",
+       "time": "17:31",
+       "meta": "헤럴드경제"
+      },
+      {
+       "title": "주가 ‘50%’ 폭등했는데 “잘 먹고 갑니다”…외국인들 TSMC서 줄줄이 발 빼는 이유는",
+       "url": "https://n.news.naver.com/article/011/0004689729",
+       "time": "15:54",
+       "meta": "서울경제"
+      },
+      {
+       "title": "\"고작 월 20만원인데\" 우습게 봤다간 …30년 뒤 벌어지는 일",
+       "url": "https://n.news.naver.com/article/015/0005362302",
+       "time": "14:01",
+       "meta": "한국경제"
+      },
+      {
+       "title": "\"손절·물타기 하지 말고 버텨야\"…삼전닉스 물린 개미들에 조언 \"더 빠질 여지 없다\"",
+       "url": "https://n.news.naver.com/article/014/0005614692",
+       "time": "12:13",
        "meta": "파이낸셜뉴스"
       },
       {
-       "title": "\"AI 거품, 꺼지는 중\" 나스닥 2.4%↓…산타랠리 기대 '흔들'[월스트리트in]",
-       "url": "https://n.news.naver.com/article/018/0006420610",
-       "time": "07:04",
-       "meta": "이데일리"
-      },
-      {
-       "title": "美 기술주로 5000만원 번 직장인…연말에 주식 파는 이유 [고정삼의 절세GPT]",
-       "url": "https://n.news.naver.com/article/015/0005362258",
-       "time": "07:01",
-       "meta": "한국경제"
+       "title": "“밤잠 설치던 서학개미 희소식”…한국서도 美증시 낮 11시 매매 가능",
+       "url": "https://n.news.naver.com/article/009/0005773719",
+       "time": "11:32",
+       "meta": "매일경제"
       }
      ]
     },
@@ -431,27 +432,27 @@
      "name": "해외 뉴스",
      "items": [
       {
-       "title": "천연가스 파이프라인 긴급 공지: 테네시 가스 파이프라인의 현재 파이프라인 상태 - 파이프라인 상태",
-       "url": "https://stock.naver.com/news/worldnews/2838713?officeId=fnGuide",
-       "time": "10:33",
+       "title": "루이지 망지오네, 건강보험사 CEO 살해 사건에 대해 징역 25년을 구형",
+       "url": "https://stock.naver.com/news/worldnews/2838763?officeId=fnGuide",
+       "time": "19:30",
        "meta": "로이터"
       },
       {
-       "title": "팀 호튼스 멕시코 지사장, 사기 혐의로 체포",
-       "url": "https://stock.naver.com/news/worldnews/2838712?officeId=fnGuide",
-       "time": "10:27",
+       "title": "[속보 1] 호르무즈 해협 교란으로 카타르 ‘노스 필드’ 확장 사업 지연될 전망…장관 발표",
+       "url": "https://stock.naver.com/news/worldnews/2838762?officeId=fnGuide",
+       "time": "19:22",
        "meta": "로이터"
       },
       {
-       "title": "미국 판사, 하버드 측에 EEOC 채용 조사 배경에 대한 동기 조사 허용",
-       "url": "https://stock.naver.com/news/worldnews/2838710?officeId=fnGuide",
-       "time": "10:23",
+       "title": "[속보 1] 스카이 뉴스 보도에 따르면, 채널 4가 다큐멘터리 논란 속에서 이사회를 개편했다",
+       "url": "https://stock.naver.com/news/worldnews/2838761?officeId=fnGuide",
+       "time": "19:13",
        "meta": "로이터"
       },
       {
-       "title": "트럼프, 존 웨인 공항 명칭 논란 이후 캘리포니아의 숲과 산봉우리 이름을 변경하는 행정명령에 서명",
-       "url": "https://stock.naver.com/news/worldnews/2838709?officeId=fnGuide",
-       "time": "10:22",
+       "title": "UKMTO에 따르면, 아랍에미리트(UAE) 디바 앞바다에 정박 중이던 유조선이 발사체에 피격되었다고 한다",
+       "url": "https://stock.naver.com/news/worldnews/2838760?officeId=fnGuide",
+       "time": "18:58",
        "meta": "로이터"
       }
      ]
