@@ -18,8 +18,8 @@
  * - 응답: { url, title, originalTitle, source, byline, image, updated,
  *           paras:[한글 문단], raw:[영문 문단], translated }
  * - 본문은 한 번 번역하면 거의 바뀌지 않으므로 1일 CDN 캐시 + 7일 stale 을 씁니다.
- * - 프리미엄 전용: 페이지가 localStorage 의 비밀번호를 X-Premium-Pass 헤더로 보냅니다.
- *   (gate.js 와 같은 premium_pass 표에서 확인하고, 확인이 불가능하면 통과시킵니다)
+ * - 프리미엄 전용: 브라우저가 보낸 HttpOnly 세션 쿠키(hp_session)를 서버에서 확인합니다.
+ *   (비밀번호는 브라우저로도 서버 밖으로도 나가지 않습니다. lib/premium-auth.js 참고)
  */
 
 const TRANSLATE_URL = "https://clients5.google.com/translate_a/t";
@@ -40,8 +40,8 @@ const TRANSLATE_HEADERS = {
 };
 
 // 비밀번호 확인용 (gate.js 와 같은 Supabase 표·키)
-const SUPABASE_URL = "https://vlvblacfffkalojefjwp.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_C4BZUGCN_QyMZkVe3PIysQ_ZkqosPCL";
+// 프리미엄 세션 확인은 서버(Vercel 함수)에서만 합니다. (lib/premium-auth.js)
+const premiumAuth = require("../lib/premium-auth");
 
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
 const HANGUL = /[\uAC00-\uD7A3]/;
@@ -496,40 +496,6 @@ function remember(url, payload) {
 }
 
 
-// 프리미엄 비밀번호 확인 (gate.js 와 같은 표). 확인이 불가능하면 통과시킵니다.
-let passCache = { value: "", at: 0 };
-
-async function premiumPass() {
-  if (passCache.value && Date.now() - passCache.at < 300000) {
-    return passCache.value;
-  }
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 5000);
-  try {
-    const response = await fetch(
-      SUPABASE_URL + "/rest/v1/premium_pass?select=pass&order=created_at.desc&limit=1",
-      {
-        headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY },
-        signal: controller.signal,
-      }
-    );
-    clearTimeout(timer);
-    if (!response.ok) {
-      return null;
-    }
-    const rows = await response.json();
-    const pass = rows && rows[0] && rows[0].pass;
-    if (!pass) {
-      return null;
-    }
-    passCache = { value: String(pass), at: Date.now() };
-    return passCache.value;
-  } catch (error) {
-    clearTimeout(timer);
-    return null;
-  }
-}
-
 async function build(url) {
   const html = await fetchHtml(url);
   const title = extractTitle(html);
@@ -561,19 +527,15 @@ module.exports = async function handler(request, response) {
     return;
   }
 
-  // 프리미엄 비밀번호 확인 (확인이 안 되는 상황이면 그대로 진행합니다)
-  // 주소(?pass=)로 받은 경우에만 CDN 캐시를 씁니다. (비밀번호별로 따로 캐시되도록)
-  const queryPass = queryOf(request, "pass");
-  const given = queryPass || headerOf(request, "x-premium-pass");
-  const expected = await premiumPass();
-  if (expected && given !== expected) {
+  // 프리미엄 세션 확인 — HttpOnly 쿠키는 서버에서만 읽을 수 있습니다.
+  // (비밀번호는 이제 주소로도 헤더로도 오가지 않습니다)
+  if (!premiumAuth.verifySession(premiumAuth.tokenFromRequest(request))) {
     response.setHeader("Cache-Control", "no-store");
     response.status(403).send(JSON.stringify({ error: "프리미엄 전용입니다." }));
     return;
   }
-  const cacheControl = queryPass
-    ? "public, s-maxage=86400, stale-while-revalidate=604800"
-    : "private, no-store";
+  // 쿠키 세션으로 나가는 응답은 CDN 공용 캐시에 담지 않습니다.
+  const cacheControl = "private, no-store";
 
   const cached = memo.get(url);
   if (cached) {

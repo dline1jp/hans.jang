@@ -131,15 +131,6 @@
     }
   }
 
-  // 프리미엄 비밀번호(게이트와 같은 값)를 API 에 함께 보냅니다.
-  function premiumPass() {
-    try {
-      return window.localStorage.getItem("hans-premium") || "";
-    } catch (error) {
-      return "";
-    }
-  }
-
   function showImage(src) {
     if (!src) { return; }
     imageBox.src = src;
@@ -215,7 +206,7 @@
   // 왜 본문을 못 가져왔는지에 맞는 안내 문구. (서버가 돌려준 상태 코드로 구분합니다)
   function fallbackReason(status) {
     if (status === 403) {
-      return "프리미엄 비밀번호를 확인하지 못했습니다. 한스장 프리미엄에 다시 들어간 뒤(비밀번호 입력) 이 기사를 열어 주세요.";
+      return "프리미엄 세션을 확인하지 못했습니다. 한스장 프리미엄에 다시 들어가(비밀번호 입력) 이 기사를 열어 주세요.";
     }
     if (status === 400) {
       return "이 매체는 자동번역 대상이 아닙니다(번역은 주요 해외 매체만 됩니다). 아래 원문 기사에서 확인해 주세요.";
@@ -231,10 +222,9 @@
     if (liveStarted) { return; }
     liveStarted = true;
     showStatus("본문을 한글로 번역하는 중… 기사 길이에 따라 십여 초 걸릴 수 있습니다.", false);
-    var pass = premiumPass();
-    var apiUrl = API_URL + "?u=" + encodeURIComponent(url) +
-      (pass ? "&pass=" + encodeURIComponent(pass) : "");
-    fetch(apiUrl, { cache: "no-store" })
+    // 비밀번호는 보내지 않습니다. 같은 사이트의 HttpOnly 쿠키(프리미엄 세션)가 자동으로 함께 갑니다.
+    var apiUrl = API_URL + "?u=" + encodeURIComponent(url);
+    fetch(apiUrl, { cache: "no-store", credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) {
           var error = new Error("HTTP " + response.status);
