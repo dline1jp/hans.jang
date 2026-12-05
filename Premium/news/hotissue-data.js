@@ -1,16 +1,525 @@
 /* Premium/news/update_news.py 가 매시간 다시 만듭니다. 직접 고치지 마세요. */
 window.HANS_HOTISSUE = {
- "updated": "2026-12-05T04:05+09:00",
- "updatedLabel": "2026-12-05 04:05",
+ "updated": "2026-12-05T10:49+09:00",
+ "updatedLabel": "2026-12-05 10:49",
  "source": "Yahoo Finance RSS",
  "items": [
   {
-   "t": "회계연도 344억 5천만 달러 기록에도 불구하고 어플라이드 머티어리얼즈 주식은 6.32% 하락",
-   "o": "Applied Materials Stocks Fall 6.32% Despite Record $34.45 Billion Fiscal Year",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/applied-materials-stocks-fall-6-185910199.html?.tsrc=rss",
-   "d": "03:59",
-   "s": "장비 리더는 올해 반도체 시스템 성장이 40% 이상일 것으로 예상하지만 AI 지출에 대한 의구심으로 인해 주가가 하락했습니다.",
+   "t": "투자자들은 덤핑을 멈출 수 없습니다. Strive Inc.(ASST)",
+   "o": "Investors Just Can’t Stop Dumping Strive Inc. (ASST)",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/investors-just-t-stop-dumping-013458990.html?.tsrc=rss",
+   "d": "10:34",
+   "s": "Strive Inc.(NASDAQ:ASST)는 투자자들이 빠져나가는 10대 주식 중 하나입니다. Strive는 비트코인의 하락에 맞춰 투자자들이 주식을 처분함에 따라 금요일 3연속 연속 손실을 기록하여 11.81%의 손실을 입어 주당 10.35달러로 마감했습니다. 투자자의 비관론은 캘리포니아로 인해 약화되었습니다.",
    "tr": true
+  },
+  {
+   "t": "Nebius Group(NBIS)은 이 중요한 사건을 앞두고 큰 손실을 입었습니다.",
+   "o": "Nebius Group (NBIS) is Losing Big Ahead of This Crucial Event",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/nebius-group-nbis-losing-big-012826309.html?.tsrc=rss",
+   "d": "10:28",
+   "s": "Nebius Group NV(NASDAQ:NBIS)는 투자자들이 빠져나가는 10대 주식 중 하나입니다. 네비우스 그룹(Nebius Group)은 금요일 주가를 11.49% 하락한 101.65달러로 마감했는데, 이는 투자자들이 예상보다 부진한 고용 보고서에 실망하면서 포트폴리오를 앞서게 되면서 더 넓은 시장의 비관론을 반영한 것입니다.",
+   "tr": true
+  },
+  {
+   "t": "Citi는 2027년 S&P 500 목표를 재설정하고 하반기 Fed 피벗을 예측합니다.",
+   "o": "Citi resets 2027 S&P 500 target, predicts second-half Fed pivot",
+   "u": "https://www.thestreet.com/investing/stocks/citigroup-2027-sp-500-target-fed-pivot?.tsrc=rss",
+   "d": "10:03",
+   "s": "헤드라인 숫자 뒤에는 특이한 도박이 있습니다."
+  },
+  {
+   "t": "Google은 양자 위험 속에서 주요 기한을 밝힙니다.",
+   "o": "Google reveals major deadline amid quantum risks",
+   "u": "https://www.thestreet.com/crypto/policy/google-reveals-major-deadline-amid-quantum-risks?.tsrc=rss",
+   "d": "10:00",
+   "s": "웹사이트는 2027년 3월 15일까지 영향을 받은 키를 사용하는 인증서를 교체해야 하며 그렇지 않으면 Chrome에서 경고가 표시됩니다."
+  },
+  {
+   "t": "검토 및 미리보기: 끝없는 변동성",
+   "o": "Review & Preview: Endless Volatility",
+   "u": "https://finance.yahoo.com/m/b9e906b6-1b42-3bf7-831d-2dec91d04d8e/review-%26-preview%3A-endless.html?.tsrc=rss",
+   "d": "09:55",
+   "s": "주요 지수는 변동성에도 불구하고 거의 보합세로 한 주를 마감했습니다.",
+   "tr": true
+  },
+  {
+   "t": "트럼프 미디어, 비트코인 ​​가격 급락으로 2억 달러 대출에 대한 마진 콜에 타격을 입은 것으로 알려짐",
+   "o": "Trump Media Reportedly Hit With Margin Call On $200 Million Loan As Bitcoin Price Plummets",
+   "u": "https://247wallst.com/investing/2026/12/04/trump-media-reportedly-hit-with-margin-call-on-200-million-loan-as-bitcoin-price-plummets/?.tsrc=rss",
+   "d": "09:53",
+   "s": "한 익명의 소식통에 따르면 트럼프 미디어는 비트코인이 크래터링되는 동안 암호화폐 대출 기관에 현금을 송금했지만 회사는 아무 말도 하지 않았고 주가도 거의 움직이지 않았습니다. 헤드라인이 놓쳤다는 것을 시장은 무엇을 알고 있는가?",
+   "tr": true
+  },
+  {
+   "t": "주간 스프레드: 이번 주 미국 국채 수익률과 달러의 형성 원인",
+   "o": "The Weekly Spread: What Shaped US Treasury Yields And The Dollar This Week",
+   "u": "https://stocktwits.com/news-articles/markets/equity/the-weekly-spread-what-shaped-us-treasury-yields-and-the-dollar-this-week-3/cN5JmuXR9sn?.tsrc=rss",
+   "d": "09:41",
+   "s": "약한 고용 보고서로 인해 트레이더들이 연준의 긴축 베팅을 줄이면서 국채 수익률이 주말에 하락했습니다.",
+   "tr": true
+  },
+  {
+   "t": "비트코인의 완벽한 폭풍은 디지털 신용 판타지에서 전략을 뒤흔들었습니다.",
+   "o": "Bitcoin's Perfect Storm Jolts Strategy Out Of Digital Credit Fantasy",
+   "u": "https://finance.yahoo.com/m/0681b5e3-216d-3a88-92fd-dc2ad4529bdb/bitcoin%27s-perfect-storm-jolts.html?.tsrc=rss",
+   "d": "09:16",
+   "s": "Strategy의 640억 달러 비트코인 ​​베팅은 40% 감소했습니다.",
+   "tr": true
+  },
+  {
+   "t": "버핏: 대형 은행, 가구점 및 그 사이의 모든 것에 수십억 달러를 쏟아부은 투자자",
+   "o": "Buffett: The Investor who Poured Billions into Big Banks, Furniture Stores and Everything in Between",
+   "u": "https://finance.yahoo.com/video/buffett-investor-poured-billions-big-000922626.html?.tsrc=rss",
+   "d": "09:09",
+   "s": "워렌 버핏이 2011년 브라이언 모이니한에게 전화했을 때 뱅크 오브 아메리카 CEO는 그를 만난 적이 없었습니다. 다음날 아침 버핏은 50억 달러를 투자했고, 회사의 궤적은 하룻밤 사이에 바뀌었습니다. 모이니한은 그 신뢰 투표가 무엇을 의미하는지, 버핏이 장기 투자자로서 어땠는지에 대해 반성합니다.",
+   "tr": true
+  },
+  {
+   "t": "Standard Chartered, AI 위협에 대한 비트코인 ​​가격 목표 수정",
+   "o": "Standard Chartered revises Bitcoin price targets on AI threats",
+   "u": "https://www.thestreet.com/crypto/markets/standard-chartered-revises-bitcoin-price-targets-on-ai-threats?.tsrc=rss",
+   "d": "09:06",
+   "s": "Standard Chartered는 2030년까지 비트코인의 가격 목표를 수정합니다."
+  },
+  {
+   "t": "Michael Saylor는 Strategy의 852,500개 토큰 포트폴리오가 230억 달러를 침몰시키자 비트코인 ​​양자 패닉을 벗어났습니다.",
+   "o": "Michael Saylor brushes off bitcoin quantum panic as Strategy's 852,500-token portfolio sinks $23 billion underwater",
+   "u": "https://finance.yahoo.com/markets/crypto/articles/michael-saylor-brushes-off-bitcoin-000000669.html?.tsrc=rss",
+   "d": "09:00",
+   "s": "비트코인당 $75,000 이상을 지불하는 전략입니다. 현재 토큰이 50,000달러 미만으로 거래되고 있으므로 회사의 미실현 손실은 엄청납니다.",
+   "tr": true
+  },
+  {
+   "t": "Flex Stock의 연속적인 시장 강세는 행운일 수 있을까요?",
+   "o": "Could Flex Stock's Market-Beating Streak Be Luck?",
+   "u": "https://www.trefis.com/stock/flex/articles/631032/could-flex-stock-s-market-beating-streak-be-luck/2026-12-04?.tsrc=rss",
+   "d": "08:56",
+   "s": "Flex Ltd.는 의료 및 통신 장비부터 AI 데이터 센터 뒤의 전력 및 냉각 장비에 이르기까지 다른 회사를 위해 주문할 제품을 제작합니다. 그 회사의 주가는 지난 5년 동안 매년 S&P 500을 앞섰고, 그러한 기록은 뛰어난 회사의 증거처럼 보입니다. 얼마나 많은",
+   "tr": true
+  },
+  {
+   "t": "SWK 주식이 다가오는 것을 볼 수 있었습니까?",
+   "o": "Could You Have Seen SWK Stock's Run Coming?",
+   "u": "https://www.trefis.com/stock/swk/articles/631062/could-you-have-seen-swk-stock-s-run-coming/2026-12-04?.tsrc=rss",
+   "d": "08:42",
+   "s": "Stanley Black & Decker 주식은 2025년 12월 1일부터 2026년 12월 2일 수요일 마감 사이에 배당금을 포함해 약 65% 수익률을 올렸고, S&P 500은 약 10% 수익률을 기록했습니다. 그 결과는 거의 성장하지 못한 매출로 훨씬 더 많은 이익을 유지하는 사업으로 귀결되었습니다. 놓쳤다면 문제는",
+   "tr": true
+  },
+  {
+   "t": "SPY를 한 번에 구매하면 47번의 딥 중 38번을 획득했습니다.",
+   "o": "Buying SPY At Once Won 38 Of 47 Dips",
+   "u": "https://www.trefis.com/stock/spy/articles/631316/buying-spy-at-once-won-38-of-47-dips/2026-12-04?.tsrc=rss",
+   "d": "08:36",
+   "s": "당신이 현금 100만 달러를 보유하고 있다면 지금 주식을 살 것인지 아니면 기다릴 것인지 묻고 있을 것입니다. S&P 500을 추적하는 펀드인 SPY는 10월 초에 세운 기록보다 약 5% 낮아 가격이 예전보다 낮지만 하락이 끝났는지 여부는 아무도 모릅니다. 역사는 최선의 방법을 보여줍니다.",
+   "tr": true
+  },
+  {
+   "t": "레버리지 딥 구매자가 전멸되면서 비트코인은 2024년 2월 이후 최저치인 42,000달러까지 폭락했습니다.",
+   "o": "Bitcoin Crashes to $42K, Lowest Since February 2024, as Leveraged Dip Buyers Get Wiped Out",
+   "u": "https://cryptonews.com/exclusives/bitcoin-crashes-42000-leveraged-dip-buyers-liquidated/?.tsrc=rss",
+   "d": "08:27",
+   "s": "비트코인은 금요일 늦게 바이낸스에서 42,000달러까지 추락했는데, 이는 딥을 사기 위해 돈을 빌린 거래자들이 강제 매도로 타격을 입으면서 2024년 2월 초 이후 최저치입니다. 플러시는 30분 만에 두 다리로 나타났습니다. 첫 번째는 UTC 22:45에 비트코인을 47,400달러에서 44,800달러로 가져갔습니다. 두 번째는 ...",
+   "tr": true
+  },
+  {
+   "t": "Cheniere Energy, Roivant Sciences, 분기별 재조정을 통해 S&P 500에 합류",
+   "o": "Cheniere Energy, Roivant Sciences set to join S&P 500 in quarterly rebalance",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/cheniere-energy-roivant-sciences-set-231937563.html?.tsrc=rss",
+   "d": "08:19",
+   "s": "Investing.com -- S&P 다우존스 지수(S&P Dow Jones Indices)가 이 액화천연가스 생산업체가 이달 말 S&P 500에 편입할 것이라는 발표를 한 이후, Cheniere Energy Inc(NYSE:LNG) 주가는 금요일 시간 외 거래에서 4.7% 상승했습니다. Roivant Sciences Ltd(NASDAQ:ROIV)도 시장에 진입할 예정입니다.",
+   "tr": true
+  },
+  {
+   "t": "다우존스 선물: S&P 500 지지 중단, Nvidia 10분기 상장 연기; 연준 금리 인상, 23시간 거래 앞두고",
+   "o": "Dow Jones Futures: S&P 500 Breaks Support, Nvidia Delays 10-Q Filing; Fed Rate Hike, 23-Hour Trading Ahead",
+   "u": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures%3A-s%26p-500.html?.tsrc=rss",
+   "d": "08:10",
+   "s": "Nvidia와 OpenAI가 금요일에 AI 주식을 강타함에 따라 주요 지수는 본질적으로 주간 주식 시장 상승세를 지웠습니다.",
+   "tr": true
+  },
+  {
+   "t": "오늘, 12월 4일 주식 시장: 4분기 수익 지침이 기대치를 밑돌면서 UiPath 하락",
+   "o": "Stock Market Today, Dec. 4: UiPath Falls After Fourth-Quarter Revenue Guidance Misses Expectations",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/04/stock-market-today-dec-4-uipath-falls-after-fourth-quarter-revenue-guidance-misses-expectations/?.tsrc=rss",
+   "d": "08:10",
+   "s": "2026년 12월 4일, UiPath 주가는 예상보다 약한 수익 지침으로 인해 투자자들이 수요와 판매 주기를 주시하면서 하락했습니다.",
+   "tr": true
+  },
+  {
+   "t": "피치, 강력한 외부 완충 장치에 대한 안정적인 전망으로 'BBB-'에서 아제르바이잔 확인",
+   "o": "Fitch affirms Azerbaijan at ’BBB-’ with stable outlook on strong external buffers",
+   "u": "https://finance.yahoo.com/economy/policy/articles/fitch-affirms-azerbaijan-bbb-stable-230624448.html?.tsrc=rss",
+   "d": "08:06",
+   "s": "Investing.com -- Fitch Ratings는 금요일 안정적인 전망과 함께 아제르바이잔의 장기 발행자 기본 등급을 'BBB-'로 확인했습니다. 이는 지속적인 구조적 제약에도 불구하고 국가의 강력한 대외 대차대조표와 업계 선두의 낮은 공공 부채를 강조했습니다. 결정은 상당한 균형을 이루므로",
+   "tr": true
+  },
+  {
+   "t": "비트코인이 계속 떨어지는 이유",
+   "o": "Why Bitcoin Keeps Falling",
+   "u": "https://www.fool.com/investing/2026/12/04/why-bitcoin-keeps-falling/?.tsrc=rss",
+   "d": "08:05",
+   "s": "AI가 암호화폐 암호화를 해독할 수 있다는 우려가 계속 커지면서 비트코인은 2024년 이후 처음으로 5만 달러 아래로 떨어졌습니다.",
+   "tr": true
+  },
+  {
+   "t": "Cheniere Energy와 Roivant Sciences가 S&P 500에 합류합니다. 이 주식들은 떠납니다.",
+   "o": "Cheniere Energy and Roivant Sciences to Join the S&P 500. These Stocks Are Leaving.",
+   "u": "https://finance.yahoo.com/m/16379c55-d02a-3fb9-9295-add8a5e9be6b/cheniere-energy-and-roivant.html?.tsrc=rss",
+   "d": "08:04",
+   "s": "Cheniere Energy와 Roivant Sciences는 벤치마크 주가 지수의 올해 마지막 분기별 재조정의 일환으로 S&P 500에 합류할 예정입니다.",
+   "tr": true
+  },
+  {
+   "t": "Teck Resources 주식이 시장 위험을 증가시키고 있습니까?",
+   "o": "Is Teck Resources Stock Increasing Your Market Risk?",
+   "u": "https://www.trefis.com/stock/teck/articles/631352/is-teck-resources-stock-increasing-your-market-risk/2026-12-04?.tsrc=rss",
+   "d": "08:03",
+   "s": "이 기사나 기초 연구에 대한 질문이 있는 경우 help@trefis.com으로 이메일을 보내주세요.",
+   "tr": true
+  },
+  {
+   "t": "Cheniere Energy와 Roivant Sciences가 S&P 500에 합류할 예정입니다. 기타 S&P MidCap 400 및 S&P SmallCap 600 편입",
+   "o": "Cheniere Energy and Roivant Sciences Set to Join S&P 500; Others to Join S&P MidCap 400 and S&P SmallCap 600",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/cheniere-energy-roivant-sciences-set-225900999.html?.tsrc=rss",
+   "d": "07:59",
+   "s": "S&P 다우존스 지수는 분기별 재조정에 맞춰 2026년 12월 21일 월요일 거래 개시 이전에 S&P 500, S&P MidCap 400, S&P SmallCap 600 지수에 다음과 같은 변경 사항을 적용할 예정입니다. 이러한 변화는 각 지수가 해당 시장을 더 잘 대표하도록 보장합니다.",
+   "tr": true
+  },
+  {
+   "t": "S&P 500, Nasdaq은 Nvidia 약점으로 인해 하락 마감하고 Quantum 보안 위험은 Bitcoin을 압박합니다 — NVDA, TSLA, IBM, ANT In Focus",
+   "o": "S&P 500, Nasdaq End Lower Amid Nvidia Weakness, While Quantum Security Risks Weigh On Bitcoin — NVDA, TSLA, IBM, ANT In Focus",
+   "u": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-end-lower-amid-nvidia-weakness-while-quantum-security-risks-weigh-on-bitcoin-nvda-tsla-ibm-ant-in-focus/cN5IOXGR9sN?.tsrc=rss",
+   "d": "07:58",
+   "s": "미국 관리들과 기술 기업들이 사이버 방어 시스템을 업그레이드해 달라는 호소가 업계를 뒤흔들면서 비트코인 ​​가격이 2년 만에 최저치를 기록했습니다."
+  },
+  {
+   "t": "비트코인이 양자 공포로 인해 28개월 최저치를 기록하면서 전략은 9% 하락했습니다: 세일러는 \"신뢰할 수 있는 양자 컴퓨터가 없다\"고 말했습니다.",
+   "o": "Strategy Sinks 9% as Bitcoin Hits 28-Month Low on Quantum Fears: Saylor Says There’s “No Credible Quantum Computer”",
+   "u": "https://www.tikr.com/blog/strategy-sinks-9-as-bitcoin-hits-28-month-low-on-quantum-fears-saylor-says-theres-no-credible-quantum-computer?ref=yahoofinance&tlnk=yf-261204-9gp2mqp9&.tsrc=rss",
+   "d": "07:50",
+   "s": "핵심 사항전략은 양자 공포로 인해 비트코인이 2024년 8월 이후 최저치로 떨어지면서 오늘 9% 하락했습니다. Cerebras, Astera Labs 및 Seagate는 OpenAI의 수익이 내부 목표를 뒤쫓고 있다는 보고에 하락했습니다."
+  },
+  {
+   "t": "버핏 이후 버크셔의 주식",
+   "o": "Berkshire’s Stock After Buffett",
+   "u": "https://finance.yahoo.com/m/11262bf6-00a0-32af-9f8b-f8dbec54560f/berkshire%E2%80%99s-stock-after.html?.tsrc=rss",
+   "d": "07:50",
+   "s": "매력적인 보수적 투자를 찾고 계십니까? 전문가들은 BRK가 이에 적합할 수 있다고 말합니다."
+  },
+  {
+   "t": "이 주식은 SpaceX 기름부음으로 35% 상승했으며 62%의 잠재적 상승 여력이 있다고 한 분석가는 말합니다.",
+   "o": "This stock rose 35% on SpaceX anointment, with 62% potential upside, one analyst says",
+   "u": "https://financialpost.com/investing/stock-rose-35-spacex-anointment-potential-upside/?.tsrc=rss",
+   "d": "07:45",
+   "s": "주식 주간: CIBC의 12월 투자 아이디어 상위 10개는 무엇이며, 분석가들은 금 가격이 상승할 것으로 보고 있습니다."
+  },
+  {
+   "t": "Morgan Stanley는 Circle, Coinbase에 대해 날카로운 경고를 보냅니다.",
+   "o": "Morgan Stanley sends sharp warning on Circle, Coinbase",
+   "u": "https://www.thestreet.com/crypto/investing/morgan-stanley-sends-sharp-warning-on-circle-coinbase?.tsrc=rss",
+   "d": "07:45",
+   "s": "Morgan Stanley는 양자 공포로 인해 Coinbase, Circle 및 Gemini의 수익 추정이 위험해질 수 있다고 말합니다."
+  },
+  {
+   "t": "비트코인은 가치의 62%를 잃었습니다. 워렌 버핏의 25달러 제안은 그 어느 때보다 똑똑해 보입니다.",
+   "o": "Bitcoin Has Lost 62% of Its Value. Warren Buffett's $25 Offer Looks Smarter Than Ever.",
+   "u": "https://www.fool.com/investing/2026/12/04/bitcoin-has-lost-58-of-its-value-warren-buffett-s-usd25-offer-looks-smarter-than-ever/?.tsrc=rss",
+   "d": "07:42",
+   "s": "2022년에 워렌 버핏은 전 세계의 모든 비트코인에 대해 25달러를 지불하지 않을 것이라고 말했습니다. 버크셔는 그 이후로 비트코인을 이겼습니다."
+  },
+  {
+   "t": "양자 주식의 큰 주에 OpenAI 소문이 돌면서 비트코인은 42,000달러 아래로 추락합니다.",
+   "o": "Bitcoin crashes below $42,000 as quantum stocks' big week runs into an OpenAI rumor",
+   "u": "https://finance.yahoo.com/technology/article/bitcoin-crashes-below-42000-as-quantum-stocks-big-week-runs-into-an-openai-rumor-014623435.html?.tsrc=rss",
+   "d": "07:42",
+   "s": "확인되지 않은 OpenAI 보고서가 이번 주의 양자 주식 랠리를 뒤집으면서 비트코인의 하락세는 금요일 밤 더욱 깊어졌습니다."
+  },
+  {
+   "t": "삼성전자, AI 냉각업체 모덱서스(Modexus)를 150억 달러에 인수 검토 중",
+   "o": "Samsung Weighs Buying AI Cooling Firm Modexus for $15 Billion, Report Says",
+   "u": "https://finance.yahoo.com/m/82fd964d-1afb-3d1b-a4dd-e1b6dddfc287/samsung-weighs-buying-ai.html?.tsrc=rss",
+   "d": "07:41",
+   "s": "Modexus는 하이퍼스케일러용 냉각 시스템을 만듭니다."
+  },
+  {
+   "t": "오늘, 12월 4일 암호화폐 시장: Quantum이 암호화폐 겨울을 심화시킬 것을 우려함에 따라 비트코인이 2024년 이후 처음으로 $50,000 아래로 추락했습니다.",
+   "o": "Crypto Market Today, Dec. 4: Bitcoin Crashes Below $50,000 for the First Time Since 2024 as Quantum Fears Deepen Crypto Winter",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/04/crypto-market-today-dec-4-bitcoin-crashes-below-usd50-000-for-the-first-time-since-2024-as-quantum-fears-deepen-crypto-winter/?.tsrc=rss",
+   "d": "07:34",
+   "s": "양자 보안에 대한 우려가 커지고 시장 약세가 더욱 확대되면서 암호화폐의 또 다른 급격한 매도세가 촉발되면서 비트코인은 올해 최저치로 떨어졌습니다."
+  },
+  {
+   "t": "비트코인은 이제 사상 최고치보다 62% 낮습니다. 역사는 이것이 다음에 일어날 일이라고 말합니다.",
+   "o": "Bitcoin Is Now 62% Below Its Record High. History Says This Is What Happens Next.",
+   "u": "https://www.fool.com/investing/2026/12/04/bitcoin-is-now-62-below-its-record-high-history-says-this-is-what-happens-next/?.tsrc=rss",
+   "d": "07:31",
+   "s": "비트코인의 지난 두 번의 충돌은 이번 충돌보다 더 심각했으며 둘 다 암호화폐가 새로운 최고치로 상승하는 것으로 끝났습니다."
+  },
+  {
+   "t": "BC-Select 주가 지수",
+   "o": "BC-Select Stock Indices",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/bc-select-stock-indices-223013614.html?.tsrc=rss",
+   "d": "07:30",
+   "s": "뉴욕(AP) — 12월 4일 금요일 오후 5시 30분 기준 가격. 고저 Dow Jones 15 Utilities 1131 변경."
+  },
+  {
+   "t": "Elon Musk는 NSA의 포스트 퀀텀 지침이 업계 불안을 촉발하기 때문에 비트코인은 '현재' 안전하다고 농담합니다.",
+   "o": "Elon Musk Jokes Bitcoin Is Safe ‘For Now’ as NSA’s Post-Quantum Guidelines Trigger Industry Unease",
+   "u": "https://finance.yahoo.com/markets/crypto/articles/elon-musk-jokes-bitcoin-safe-223008520.html?.tsrc=rss",
+   "d": "07:30",
+   "s": "빠른 읽기 Elon Musk는 NSA의 포스트 양자 암호화 지침이 미래의 양자 컴퓨터가 디지털 자산을 보호하는 암호화를 약화시킬 수 있는지에 대한 우려를 다시 제기한 후 비트코인이 \"현재로서는 안전하다\"고 농담했습니다. 이 지침은 암호화폐 업계 전반에 걸쳐 논의를 촉발하고 있습니다."
+  },
+  {
+   "t": "오늘, 12월 4일 주식 시장: Goldman Sachs의 목표 삭감 및 경쟁 헤드라인에도 불구하고 Sandisk 상승",
+   "o": "Stock Market Today, Dec. 4: Sandisk Rises Despite Goldman Sachs Target Cut and Competition Headlines",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/04/stock-market-today-dec-4-sandisk-rises-despite-goldman-sachs-target-cut-and-competition-headlines/?.tsrc=rss",
+   "d": "07:26",
+   "s": "2026년 12월 4일 오늘, 투자자들이 더 낮은 가격 목표를 두고 일본과의 새로운 경쟁에 무게를 두면서 샌디스크 주가는 상승했습니다."
+  },
+  {
+   "t": "양자 위협, AI 부드러움 속에 역사적으로 나쁜 달을 보내는 비트코인",
+   "o": "Bitcoin On Pace For Historically Bad Month Amid Quantum Threats, AI Softness",
+   "u": "https://finance.yahoo.com/m/dac71a59-a73d-335e-927a-b61ddce5508f/bitcoin-on-pace-for.html?.tsrc=rss",
+   "d": "07:22",
+   "s": "양자 위협과 AI의 부드러움 속에서 투자자들이 뛰어오르면서 비트코인 ​​가격은 2년 만에 최저치로 떨어졌습니다."
+  },
+  {
+   "t": "짐 크레이머는 투자자들이 20대 후반까지 \"엄청난 위험\"을 감수해야 한다고 말합니다.",
+   "o": "Jim Cramer Says Investors Should Take “Tons of Risk” Until Their Late 20s",
+   "u": "https://247wallst.com/investing/2026/12/04/jim-cramer-says-investors-should-take-tons-of-risk-until-their-late-20s/?.tsrc=rss",
+   "d": "07:19",
+   "s": "짐 크레이머(Jim Cramer)는 20대가 편안하게 느끼는 것보다 더 큰 도박을 하기를 원하지만, 은퇴자들에게 안전한 도박을 하면 파산할 수도 있다고 경고합니다. 그의 연령별 플레이북은 두 가지 조언이 서로 일치하는 이유와 실제 위험이 어디에 있는지 설명합니다."
+  },
+  {
+   "t": "Campbell's는 10월 최저치보다 24% 상승했지만 CEO는 \"특히 상반기에\" 마진 압박에 대해 경고했습니다.",
+   "o": "Campbell’s Is Up 24% From Its October Low, but Its CEO Warned of Pressure on Margins “Particularly in the First Half”",
+   "u": "https://www.tikr.com/blog/campbells-is-up-21-from-its-october-low-but-its-ceo-warned-of-pressure-on-margins-particularly-in-the-first-half?ref=yahoofinance&tlnk=yf-261204-jv8jp3rq&.tsrc=rss",
+   "d": "07:18",
+   "s": "주요 시사점캠벨의 주가는 10월 7일 최저치보다 24% 상승했는데, 이는 주로 경쟁사의 11월 7일 저점 이후였습니다."
+  },
+  {
+   "t": "오늘, 12월 4일 주식 시장: OpenAI 수익이 500억 달러 가까이 정체된 보고서 이후 Oracle 하락",
+   "o": "Stock Market Today, Dec. 4: Oracle Falls After Report OpenAI Revenue Stalled Near $50 Billion",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/04/stock-market-today-dec-4-oracle-falls-after-report-openai-revenue-stalled-near-usd50-billion/?.tsrc=rss",
+   "d": "07:17",
+   "s": "2026년 12월 4일 오늘, 12월 14일 결과를 앞두고 오라클의 신용 스프레드가 사상 최고치를 기록함에 따라 투자자들은 한 가지 이상의 우려를 품고 있습니다."
+  },
+  {
+   "t": "헤지펀드는 8월 이후 가장 빠른 속도로 브렌트유 강세 투자를 늘렸습니다.",
+   "o": "Hedge funds boost bullish Brent oil bets at fastest pace since August",
+   "u": "https://finance.yahoo.com/energy/articles/hedge-funds-boost-bullish-brent-221504215.html?.tsrc=rss",
+   "d": "07:15",
+   "s": "Investing.com -- 중동에서 다시 발생한 폭력 사태로 석유 공급 과잉에 대한 우려가 관심에서 멀어지면서 헤지펀드는 브렌트유에 대한 강세 베팅을 8월 이후 가장 빠른 속도로 늘렸습니다."
+  },
+  {
+   "t": "Jabil(JBL)은 일반 시장보다 더 큰 하락세를 보입니다: 주요 통찰력",
+   "o": "Jabil (JBL) Suffers a Larger Drop Than the General Market: Key Insights",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/jabil-jbl-suffers-larger-drop-221502953.html?.tsrc=rss",
+   "d": "07:15",
+   "s": "가장 최근 거래 세션에서 Jabil(JBL)은 $245.68로 마감되어 이전 거래일보다 -4.68% 변동했습니다."
+  },
+  {
+   "t": "BlackRock (BLK) 주식 변동 -1.18%: 알아야 할 사항",
+   "o": "BlackRock (BLK) Stock Moves -1.18%: What You Should Know",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/blackrock-blk-stock-moves-1-221501011.html?.tsrc=rss",
+   "d": "07:15",
+   "s": "최근 거래 세션에서 BlackRock(BLK)은 전날보다 -1.18% 상승한 $1로 마감했습니다."
+  },
+  {
+   "t": "오늘, 12월 4일 주식 시장: SEC 제출 우려로 반도체 매각이 촉발되면서 Nvidia 주가가 8% 하락했습니다.",
+   "o": "Stock Market Today, Dec. 4: Nvidia Stock Sinks 8% as SEC Filing Fears Spark a Semiconductor Sell-Off",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/04/stock-market-today-dec-4-nvidia-stock-sinks-8-as-sec-filing-fears-spark-a-semiconductor-sell-off/?.tsrc=rss",
+   "d": "07:11",
+   "s": "엔비디아 주가는 SEC 제출 지연 가능성과 실망스러운 OpenAI 매출 보고서로 인해 반도체 주식 전반에 걸쳐 급격한 매도세가 촉발되면서 급락했습니다."
+  },
+  {
+   "t": "은은 2026년에 폭락했습니다. 2027년에 ETF를 구매하시겠습니까 아니면 가장 큰 채굴자를 구매하시겠습니까?",
+   "o": "Silver Crashed in 2026. Buy the ETF or Its Biggest Miner for 2027?",
+   "u": "https://www.fool.com/investing/2026/12/04/silver-crashed-in-2026-buy-the-etf-or-its-biggest-miner-for-2027/?.tsrc=rss",
+   "d": "07:07",
+   "s": "은 매도가 2027년 매수 기회를 만들었나요?"
+  },
+  {
+   "t": "비트코인이 예상 대출 청산 수준을 위반함에 따라 트럼프 미디어가 비난을 받을 수 있음",
+   "o": "Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels",
+   "u": "https://decrypt.co/384617/trump-media-could-get-rekt-bitcoin-breaches-estimated-loan-liquidation?.tsrc=rss",
+   "d": "07:06",
+   "s": "트럼프 미디어의 대출 계약에 명시된 비트코인 ​​지수는 독립적으로 추정된 청산 범위 아래로 떨어졌습니다."
+  },
+  {
+   "t": "비트코인의 대패가 암호화폐의 개척자이자 월스트리트 구매자를 뒤흔들다",
+   "o": "Bitcoin's Rout Rattles Crypto's Pioneers, Wall Street Buyers",
+   "u": "https://finance.yahoo.com/video/bitcoins-rout-rattles-cryptos-pioneers-220406980.html?.tsrc=rss",
+   "d": "07:04",
+   "s": "비트코인의 대패는 암호화폐를 1조 달러 규모의 자산으로 바꾸는 데 도움을 준 두 가지 매우 다른 지지자에게 흔적을 남기고 있습니다. 하나는 연속적인 호황과 불황의 사이클을 견뎌낸 장기 보유자이고 다른 하나는 전체 자산 클래스를 주류로 끌어올리는 데 도움을 준 새로운 화폐입니다. 손실은 월입니다"
+  },
+  {
+   "t": "알래스카 항공 그룹(ALK)이 오늘날 더 넓은 시장보다 더 하락한 이유",
+   "o": "Why Alaska Air Group (ALK) Dipped More Than Broader Market Today",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/why-alaska-air-group-alk-220002642.html?.tsrc=rss",
+   "d": "07:00",
+   "s": "최근 거래일 마감 시 알래스카 항공 그룹(ALK)은 $36.83으로 전 거래일 대비 -2.75% 상승했습니다."
+  },
+  {
+   "t": "Sphere Labs CEO는 AI가 마지막 발명일 수도 있다고 말합니다.",
+   "o": "Sphere Labs CEO says AI might be the last invention",
+   "u": "https://www.thestreet.com/crypto/innovation/sphere-labs-ceo-says-ai-might-be-the-last-invention?.tsrc=rss",
+   "d": "06:54",
+   "s": "Lee는 스테이블코인을 사용하면 신용 기록이 약한 사람들이 거래할 수 있게 하고 AI는 은행이 대출할 수 있을 만큼 스테이블코인을 신뢰할 수 있도록 도울 수 있다고 말했습니다. 이 규칙은 2027년 1월에도 여전히 유효한 규칙에 기초하고 있습니다."
+  },
+  {
+   "t": "Morgan Stanley (MS)는 더 넓은 시장보다 더 가파르게 하락합니다: 투자자가 알아야 할 사항",
+   "o": "Morgan Stanley (MS) Falls More Steeply Than Broader Market: What Investors Need to Know",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-ms-falls-more-215002179.html?.tsrc=rss",
+   "d": "06:50",
+   "s": "Morgan Stanley(MS)는 최근 거래 세션을 $169.9로 마감했는데, 이는 전날 종가보다 -2.2% 상승한 수치입니다."
+  },
+  {
+   "t": "시장이 하락했지만 오늘 Abbott(ABT)가 상승한 이유",
+   "o": "Why the Market Dipped But Abbott (ABT) Gained Today",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/why-market-dipped-abbott-abt-215001469.html?.tsrc=rss",
+   "d": "06:50",
+   "s": "Abbott(ABT)는 가장 최근 거래일을 $103.81로 마감하여 이전 거래 세션보다 1.66% 상승했습니다."
+  },
+  {
+   "t": "넷플릭스(NFLX)는 일반 시장보다 하락 폭이 더 컸습니다: 주요 통찰",
+   "o": "Netflix (NFLX) Suffers a Larger Drop Than the General Market: Key Insights",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/netflix-nflx-suffers-larger-drop-214504319.html?.tsrc=rss",
+   "d": "06:45",
+   "s": "최근 거래 세션에서 넷플릭스(NFLX)는 전날보다 -3.01% 오른 $57.98에 마감했습니다."
+  },
+  {
+   "t": "Tesla (TSLA)는 시장보다 더 큰 하락을 기록했습니다: 주목해야 할 중요한 사실",
+   "o": "Tesla (TSLA) Registers a Bigger Fall Than the Market: Important Facts to Note",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/tesla-tsla-registers-bigger-fall-214504021.html?.tsrc=rss",
+   "d": "06:45",
+   "s": "Tesla(TSLA)는 최근 거래에서 $411.11로 마감하여 전날보다 -3.21% 상승했습니다."
+  },
+  {
+   "t": "Lam Research(LRCX)가 오늘날 더 넓은 시장보다 더 하락한 이유",
+   "o": "Why Lam Research (LRCX) Dipped More Than Broader Market Today",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/why-lam-research-lrcx-dipped-214504556.html?.tsrc=rss",
+   "d": "06:45",
+   "s": "최근 거래 세션에서 Lam Research(LRCX)는 전날보다 -6.85% 상승한 196.5달러로 마감했습니다."
+  },
+  {
+   "t": "Goldman Sachs (GS)는 시장보다 더 많이 하락했습니다: 투자자를 위한 일부 정보",
+   "o": "Goldman Sachs (GS) Declines More Than Market: Some Information for Investors",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-gs-declines-more-214503879.html?.tsrc=rss",
+   "d": "06:45",
+   "s": "골드만삭스(GS)는 최근 거래를 $819.5로 마감했는데, 이는 전날 종가 대비 -2.74% 상승한 수치입니다."
+  },
+  {
+   "t": "인텔(INTC)이 오늘날 더 넓은 시장보다 더 하락한 이유",
+   "o": "Why Intel (INTC) Dipped More Than Broader Market Today",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/why-intel-intc-dipped-more-214503853.html?.tsrc=rss",
+   "d": "06:45",
+   "s": "최근 거래 세션에서 인텔(INTC)은 전날보다 -6.72% 상승한 58.83달러에 마감했습니다."
+  },
+  {
+   "t": "보잉(BA)은 시장보다 더 많이 하락했습니다: 투자자를 위한 일부 정보",
+   "o": "Boeing (BA) Declines More Than Market: Some Information for Investors",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/boeing-ba-declines-more-market-214503133.html?.tsrc=rss",
+   "d": "06:45",
+   "s": "보잉(BA)은 최근 거래일 마감 시 $169.37를 기록했는데, 이는 전 거래일 마감 대비 -2.42%의 변동폭을 반영한 것입니다."
+  },
+  {
+   "t": "Broadcom Inc.(AVGO)가 더 넓은 시장보다 더 하락한 이유는 다음과 같습니다.",
+   "o": "Here's Why Broadcom Inc. (AVGO) Fell More Than Broader Market",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/heres-why-broadcom-inc-avgo-214503218.html?.tsrc=rss",
+   "d": "06:45",
+   "s": "최근 거래일 마감 시 Broadcom Inc.(AVGO)는 $316.92로 전 거래일 대비 -7.89% 상승했습니다."
+  },
+  {
+   "t": "IBM(IBM)은 시장보다 더 큰 하락세를 기록했습니다: 주목해야 할 중요한 사실",
+   "o": "IBM (IBM) Registers a Bigger Fall Than the Market: Important Facts to Note",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/ibm-ibm-registers-bigger-fall-214503200.html?.tsrc=rss",
+   "d": "06:45",
+   "s": "IBM(IBM)은 가장 최근 거래일을 $270.61로 마감하여 이전 거래 세션보다 1.48% 상승했습니다."
+  },
+  {
+   "t": "ASML(ASML)은 더 넓은 시장보다 더 심각한 하락세를 보입니다: 알아야 할 몇 가지 사실",
+   "o": "ASML (ASML) Sees a More Significant Dip Than Broader Market: Some Facts to Know",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/asml-asml-sees-more-significant-214502828.html?.tsrc=rss",
+   "d": "06:45",
+   "s": "ASML(ASML)은 최근 거래 세션에서 전날보다 -3.28% 상승한 1달러로 마감했습니다."
+  },
+  {
+   "t": "업데이트: AI 주식 매도세로 인해 2주 만에 최악의 나스닥 종합지수가 기록되었습니다.",
+   "o": "Update: AI Stock Sell-Off Drives Worst Nasdaq Composite Day in 2 Weeks",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/ai-stock-sell-off-drives-214024795.html?.tsrc=rss",
+   "d": "06:40",
+   "s": "(하루가 끝날 때 시장 움직임에 따른 업데이트 및 기타 변경 사항이 있는 경우) Nasdaq Compposit"
+  },
+  {
+   "t": "UBS, 8개의 ETRACS Exchange Traded Notes에 대한 쿠폰 지급 선언",
+   "o": "UBS Declares Coupon Payments on 8 ETRACS Exchange Traded Notes",
+   "u": "https://finance.yahoo.com/markets/options/articles/ubs-declares-coupon-payments-8-213000417.html?.tsrc=rss",
+   "d": "06:30",
+   "s": "뉴욕, 2026년 12월 4일--UBS Investment Bank는 오늘 NYSE Arca에서 거래되는 ETRACS 상장지수채권 5개에 대한 쿠폰 지급과 NASDAQ에서 거래되는 ETRACS 상장지수채권 3개(통칭 \"ETN\")에 대한 쿠폰 지급을 발표했습니다. 이전에 발표된 환매에도 불구하고"
+  },
+  {
+   "t": "오늘의 주식 시장: S&P 500이 주요 수준을 돌파하면서 나스닥이 하락했습니다. 엔비디아, 대만 세미 텀블",
+   "o": "Stock Market Today: Nasdaq Sinks As S&P 500 Breaks A Key Level; Nvidia, Taiwan Semi Tumble",
+   "u": "https://finance.yahoo.com/m/91f40ef0-23cf-382c-9745-f3879df453dd/stock-market-today%3A-nasdaq.html?.tsrc=rss",
+   "d": "06:28",
+   "s": "OpenAI 및 Nvidia 보고서에서 AI 주식이 매도되면서 Dow 지수는 하락하고 Nasdaq은 급락했습니다. 11월에 일자리가 예상치 않게 하락했습니다."
+  },
+  {
+   "t": "TSX 마감: 기술, 비금속, 에너지 관련 주가 하락으로 지수가 7회 연속 랠리를 펼쳤습니다.",
+   "o": "TSX Closer: The Index Snaps a Seven-Session Rally as Technology, Base Metals and Energy Stocks Decline",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/tsx-closer-index-snaps-seven-212117641.html?.tsrc=rss",
+   "d": "06:21",
+   "s": "S&P/TSX 종합지수는 금요일 하락세를 보이며 정보 손실로 인해 7회 연속 랠리를 펼쳤습니다."
+  },
+  {
+   "t": "2026년 12월 4일 금요일 미국 주요 주가 지수의 흐름",
+   "o": "How major US stock indexes fared Friday 12/4/2026",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html?.tsrc=rss",
+   "d": "06:18",
+   "s": "AI 주식의 급격한 하락으로 인해 금요일 월스트리트의 이번 주 .5% 상승폭이 사라졌습니다. 하지만 지수 내에서 하락한 주식보다 상승한 주식이 더 많았음에도 불구하고 말입니다."
+  },
+  {
+   "t": "부문 업데이트: 늦은 오후 에너지 주식 혼합",
+   "o": "Sector Update: Energy Stocks Mixed Late Afternoon",
+   "u": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-mixed-afternoon-205225860.html?.tsrc=rss",
+   "d": "05:52",
+   "s": "에너지 주식은 금요일 오후 늦게 NYSE 에너지 부문 지수가 거의 변하지 않은 가운데 혼조세를 보였습니다."
+  },
+  {
+   "t": "핵심 실험실: 장기 투자자를 위한 3가지 주요 시사점",
+   "o": "Core Laboratories: 3 Key Takeaways for Long-Term Investors",
+   "u": "https://www.fool.com/earnings/takeaways/2026/12/04/core-laboratories-3-key-takeaways-for-long-term-investors/?.tsrc=rss",
+   "d": "05:38",
+   "s": "회사의 린 운영 구조는 지정학적 혼란 속에서도 무료 현금 흐름을 창출하여 막대한 자본 필요 없이 주주 수익에 자금을 지원합니다."
+  },
+  {
+   "t": "EOG Resources, Devon Energy 또는 ConocoPhillips의 몇 주가 배당금으로 한 달에 1,000달러를 지불합니까?",
+   "o": "How Many Shares of EOG Resources, Devon Energy or ConocoPhillips Pay $1,000 a Month in Dividends?",
+   "u": "https://www.tikr.com/blog/how-many-shares-of-eog-resources-devon-energy-or-conocophillips-pay-1000-a-month-in-dividends?ref=yahoofinancedividend&tlnk=yf-261204-4j4h5379&.tsrc=rss",
+   "d": "05:22",
+   "s": "주요 사항현재 가격으로 월 $1,000의 배당금은 EOG Resources의 약 $409,400, Devon Energy의 약 $436,300 또는 ConocoPhillips의 약 $444,300를 차지합니다. EOG Resources의 배당금은 세 가지 중 가장 잘 보장됩니다."
+  },
+  {
+   "t": "캐나다가 종이 파이프라인을 실제 파이프라인으로 바꾸는 방법",
+   "o": "How Canada can turn its paper pipelines into the real thing",
+   "u": "https://financialpost.com/opinion/how-canada-can-turn-its-paper-pipelines-into-the-real-thing/?.tsrc=rss",
+   "d": "05:13",
+   "s": "David Knight Legg: 캐나다는 더욱 분열되고 위험한 세계에서 글로벌 에너지 수요를 충족하는 데 도움을 줄 수 있지만 지금 당장 행동해야 합니다."
+  },
+  {
+   "t": "BC-오일",
+   "o": "BC-OILS",
+   "u": "https://finance.yahoo.com/markets/commodities/articles/bc-oils-200018672.html?.tsrc=rss",
+   "d": "05:00",
+   "s": "뉴욕(AP) — 뉴욕상업거래소(New York Mercantile Exchange)의 선물 거래 금요일: 개시 고가 정산 Chg.의 개시 int 1,852,038 up 2,520 난방유 42,000gal, gal당 센트 1월 27일 358."
+  },
+  {
+   "t": "McGlone은 AI에 대한 두려움 때문에 암호화폐 공간이 '녹고 있다'고 말합니다.",
+   "o": "Crypto Space Is 'Melting' Due to AI Fears, McGlone Says",
+   "u": "https://finance.yahoo.com/video/crypto-space-melting-ai-fears-195221563.html?.tsrc=rss",
+   "d": "04:52",
+   "s": "인공 지능과 양자 컴퓨팅의 발전으로 인한 디지털 자산 보안 위협에 대한 두려움이 암호화폐의 대패를 심화시키면서 비트코인은 급락세를 이어갔습니다. 디지털 자산의 약세는 AI 거래에 대한 새로운 우려로 인해 더욱 악화되었습니다."
   },
   {
    "t": "부문 업데이트: 금요일 오후 에너지주 하락폭",
@@ -21,38 +530,6 @@ window.HANS_HOTISSUE = {
    "tr": true
   },
   {
-   "t": "234달러에 마이크론 주식 1,000주를 구입한 64세 노인이 방금 OpenAI 수익 보고서를 보고 5% 하락했습니다. $493,000의 수익 중 남은 금액은 다음과 같습니다.",
-   "o": "A 64-Year-Old Who Bought 1,000 Micron Shares at $234 Just Watched a Report on OpenAI’s Revenue Send It Down 5%. Here’s What’s Left of His $493,000 Gain",
-   "u": "https://247wallst.com/investing/2026/12/04/a-64-year-old-who-bought-1000-micron-shares-at-234-just-watched-a-report-on-openais-revenue-send-it-down-5-heres-whats-left-of-his-493000-gain/?.tsrc=rss",
-   "d": "03:52",
-   "s": "OpenAI의 수익에 대한 월스트리트 저널의 단일 보고서는 AI 메모리 거래를 동요시켰고 Micron은 가장 큰 타격을 입지도 않았습니다. 어느 칩 거대 기업이 더 빨리 가라앉고 있고, 어느 경쟁자가 상승하고 있는지 알아보세요.",
-   "tr": true
-  },
-  {
-   "t": "베테랑 경제학자는 주식 시장 투자자들에게 엄중한 경고를 보낸다",
-   "o": "Veteran Economist Sends Stark Warning to Stock Market Investors",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/veteran-economist-sends-stark-warning-185149668.html?.tsrc=rss",
-   "d": "03:51",
-   "s": "Ed Yardeni는 주식과 기업 이익에 대한 낙관적인 예측으로 AI에 대한 두려움에 맞서고 있습니다.",
-   "tr": true
-  },
-  {
-   "t": "MSTR, COIN 주식은 '잠재적인' 비트코인 ​​바닥에서 업그레이드되지만 Monness Crespi는 매크로 사이클이 '어떤 회복도 포함할 가능성이 있다'고 말합니다.",
-   "o": "MSTR, COIN Stocks Get Upgrades On ‘Potential’ Bitcoin Bottom But Monness Crespi Says Macro Cycle 'Likely Subsumes Any Recovery'",
-   "u": "https://stocktwits.com/news-articles/markets/equity/bitcoin-crash-below-50-k-mstr-coin-stocks-upgrades-analyst-calls-bottom/cN5IdoUR9s1?.tsrc=rss",
-   "d": "03:48",
-   "s": "Monness Crespi는 코인베이스와 전략을 '매도'에서 '중립'으로 업그레이드하여 공정 가치 추정치를 90달러와 59달러로 설정했습니다.",
-   "tr": true
-  },
-  {
-   "t": "업데이트: Nvidia가 기술 하락을 주도함에 따라 주식 시장은 장중 하락했습니다.",
-   "o": "Update: Equity Markets Fall Intraday as Nvidia Leads Tech Lower",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/equity-markets-fall-intraday-nvidia-184817022.html?.tsrc=rss",
-   "d": "03:48",
-   "s": "(최신 시장 가격 및 개발 업데이트.) 미국 벤치마크 주가지수는 intr이 낮았습니다.",
-   "tr": true
-  },
-  {
    "t": "연준은 채권 시장에서 새로운 문제를 일으키고 있습니다.",
    "o": "The Federal Reserve has a new problem brewing in the bond market",
    "u": "https://www.thestreet.com/fed/the-federal-reserve-has-a-new-problem-brewing-in-the-bond-market?.tsrc=rss",
@@ -60,132 +537,18 @@ window.HANS_HOTISSUE = {
    "s": "연준이 또 다른 금리 결정을 준비하는 동안 채권 시장의 움직임으로 인해 연준의 계획이 복잡해질 위험이 있습니다."
   },
   {
-   "t": "암호화폐 공포가 사상 최저치를 기록하면서 비트코인이 5만 달러 이하로 추락합니다: 다음 단계는 무엇입니까?",
-   "o": "Bitcoin Crashes Below $50K as Crypto Fear Hits Record Low: What's Next?",
-   "u": "https://decrypt.co/384578/bitcoin-price-crashes-below-50k-crypto-fear-hits-record-low?.tsrc=rss",
-   "d": "03:44",
-   "s": "비트코인은 암호화폐 보안에 대한 두려움과 악화되는 거시 경제 상황으로 인해 이미 잔혹한 암호화폐 겨울이 깊어지면서 사상 최고치 이후 가치가 60% 이상 하락했습니다.",
-   "tr": true
+   "t": "미국의 석유, 가스 굴착 장치 수는 여전히 진흙 속에 갇혀 있습니다.",
+   "o": "U.S. Oil, Gas Rig Count Still Stuck in the Mud",
+   "u": "https://finance.yahoo.com/energy/articles/u-oil-gas-rig-count-183200156.html?.tsrc=rss",
+   "d": "03:32",
+   "s": "베이커 휴즈(Baker Hughes)가 금요일 발표한 새로운 데이터에 따르면, 미국 내 석유 및 가스 시추 장비의 총 수는 2주 연속 동일하게 유지되었습니다."
   },
   {
-   "t": "월스트리트가 AI에 집중하는 동안 내가 사고 싶은 하락세 소형주 3종",
-   "o": "3 Beaten-Down Small-Cap Stocks I’d Buy While Wall Street Is Focused On AI",
-   "u": "https://www.fool.com/investing/2026/12/04/3-beaten-down-small-cap-stocks-i-d-buy-while-wall-street-is-focused-on-ai/?.tsrc=rss",
-   "d": "03:42",
-   "s": "시장에서 가장 저렴한 가격 중 일부는 인공 지능과 관련이 없습니다.",
-   "tr": true
-  },
-  {
-   "t": "IBM CEO는 기업이 포스트 양자 암호화로 업그레이드하는 데 2년이 걸린다고 말합니다.",
-   "o": "IBM CEO Says Companies Have 2 Years To Upgrade To Post-Quantum Cryptography",
-   "u": "https://stocktwits.com/news-articles/markets/equity/ibm-ceo-says-companies-have-2-years-to-upgrade-to-post-quantum-cryptography/cN5IdSiR9sK?.tsrc=rss",
-   "d": "03:41",
-   "s": "국가안보국(NSA)은 수요일 기업들이 인공지능 보안 위험으로부터 보호하기 위해 디지털 시스템을 긴급하게 업그레이드해야 한다고 밝혔습니다.",
-   "tr": true
-  },
-  {
-   "t": "비트코인이 52,000달러 아래로 추락한 후 전략은 얼마나 많은 재정적 쿠션을 갖게 됩니까?",
-   "o": "How Much Financial Cushion Does Strategy Have After Bitcoin’s Crash Below $52,000?",
-   "u": "https://247wallst.com/investing/cryptocurrency/2026/12/04/how-much-financial-cushion-does-strategy-have-after-bitcoins-crash-below-52000/?.tsrc=rss",
-   "d": "03:37",
-   "s": "A Strategy Inc.(NASDAQ: MSTR)는 2026년 11월 29일 현재 852,500개의 비트코인(CRYPTO: BTC)을 보유하고 있다고 보고했습니다. 이 회사는 비트코인을 코인당 평균 $75,424, 총 약 643억 달러에 인수했습니다. 최근 8-K 서류에는 미화 37억 1천만 달러와 8억 1,060만 달러의 예비금이 보고되었습니다.",
-   "tr": true
-  },
-  {
-   "t": "약세장 동안 계속 투자하는 것이 현명한가요? 내가 할 일은 다음과 같습니다.",
-   "o": "Is It Smart to Keep Investing During a Bear Market? Here's What I'd Do.",
-   "u": "https://www.fool.com/investing/2026/12/04/is-it-smart-to-keep-investing-during-a-bear-market-heres-what-id-do/?.tsrc=rss",
-   "d": "03:35",
-   "s": "역사에 따르면 시장의 가장 무서운 구간은 인내심을 갖고 훈련된 구매자에게 가장 보람 있는 구간이 될 수 있습니다.",
-   "tr": true
-  },
-  {
-   "t": "오늘 Advanced Micro Devices 주식이 하락한 이유",
-   "o": "Why Advanced Micro Devices Stock Is Down Today",
-   "u": "https://www.fool.com/investing/2026/12/04/why-advanced-micro-devices-stock-is-down-today/?.tsrc=rss",
-   "d": "03:35",
-   "s": "AMD 주가는 Wall Street Journal이 AMD의 최대 AI 칩 파트너 중 하나인 OpenAI가 수익 목표를 크게 달성하고 있다고 보도한 후 하락하고 있습니다.",
-   "tr": true
-  },
-  {
-   "t": "전략 주식의 강세 사례는 비트코인 ​​그 이상입니다.",
-   "o": "The Bull Case for Strategy Stock Is About More Than Bitcoin",
-   "u": "https://247wallst.com/investing/2026/12/04/the-bull-case-for-strategy-stock-is-about-more-than-bitcoin/?.tsrc=rss",
-   "d": "03:33",
-   "s": "비트코인이 하락하고 MSCI가 지수의 문을 닫는 동안 Strategy의 주가는 대략 절반으로 줄었습니다. 그러나 좀 더 조용해진 소프트웨어와 신용 이야기는 월스트리트가 여전히 훨씬 더 많은 상승 가능성을 내다보는 이유를 설명할 수 있습니다.",
-   "tr": true
-  },
-  {
-   "t": "부문 업데이트: 오후 거래에서 금융주 하락",
-   "o": "Sector Update: Financial Stocks Decline in Afternoon Trading",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/sector-financial-stocks-decline-afternoon-183142517.html?.tsrc=rss",
-   "d": "03:31",
-   "s": "금요일 오후 거래에서 금융주는 하락했으며 NYSE 금융 지수는 0.2% 하락했습니다.",
-   "tr": true
-  },
-  {
-   "t": "이번 주에 인류 주가가 급등한 이유",
-   "o": "Why Anthropic Stock Surged This Week",
-   "u": "https://www.fool.com/coverage/market-movers/2026/12/04/why-anthropic-stock-surged-this-week/?.tsrc=rss",
-   "d": "03:26",
-   "s": "투자자들이 이 AI 주식에 더 높은 입찰을 하도록 동기를 부여하는 것은 낙관적인 목표 가격만이 아닙니다.",
-   "tr": true
-  },
-  {
-   "t": "오늘 Applied Digital 주식이 하락한 이유",
-   "o": "Why Applied Digital Stock Is Down Today",
-   "u": "https://www.fool.com/investing/2026/12/04/why-applied-digital-stock-is-down-today/?.tsrc=rss",
-   "d": "03:25",
-   "s": "OpenAI의 수익이 정체되었다는 보고가 AI 인프라 주식을 끌어내리고 있습니다.",
-   "tr": true
-  },
-  {
-   "t": "Fidelity 전문가의 말: 이번 S&P 500 조정은 \"가든 다양성\"입니다.",
-   "o": "Fidelity Expert Says: This S&P 500 Correction Is \"Garden Variety\"",
-   "u": "https://www.fool.com/investing/2026/12/04/fidelity-expert-says-this-s-and-p-500-correction-is-garden-variety/?.tsrc=rss",
-   "d": "03:20",
-   "s": "걱정스러울 수도 있지만 S&P 500이 10% 하락하는 것은 큰 문제가 아닙니다. 이 정도 규모의 주식 시장 매도는 평균적으로 매년 발생합니다.",
-   "tr": true
-  },
-  {
-   "t": "암호화폐는 '기껏해야' 향후 5개월 이내에 완전한 암호화 점검이 필요합니다.",
-   "o": "Crypto needs a full cryptography overhaul within the next 5 months 'at best'",
-   "u": "https://finance.yahoo.com/video/crypto-needs-a-full-cryptography-overhaul-within-the-next-5-months-at-best-181937878.html?.tsrc=rss",
-   "d": "03:19",
-   "s": "Kevin Kelly와 그의 전문가 패널은 암호화 문제가 업계를 휩쓸고 있는 가운데 암호화폐에 대해 무게를 두고 있습니다. 오늘 패널에는 Plancorp Wealth Management 최고 투자 책임자 Peter Lazaroff, Laffer Tengler Investments CEO 겸 CIO Nancy Tengler, Annandale Capital 설립자 겸 회장 George Seay 및 Y가 포함됩니다.",
-   "tr": true
-  },
-  {
-   "t": "기술 매도 상한 세션이지만 대부분의 게이지는 주간 이익을 유지합니다.",
-   "o": "Tech Sell-Off Caps Session but Most Gauges Hold Weekly Gains",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/tech-sell-off-caps-session-181900464.html?.tsrc=rss",
-   "d": "03:19",
-   "s": "Stock Preachers News Commentary - 미국의 주요 주식 벤치마크는 대부분의 지수가 한 주 동안 높은 수준을 유지했음에도 불구하고 대형 기술주 주도의 매도로 금요일 마감으로 급락했습니다. 이날 나스닥종합지수는 503.11포인트(2.03%) 하락했고, S&P 500지수는 81.19포인트(1.10%) 하락했다. 다우존스 인두",
-   "tr": true
-  },
-  {
-   "t": "비트코인에 암호화 공포가 닥치면서 코인베이스가 10% 하락했습니다. Jefferies는 여기서 55% 상승 여력을 봅니다.",
-   "o": "Coinbase Sank 10% as Encryption Fears Hit Bitcoin. Jefferies Sees 55% Upside From Here",
-   "u": "https://www.tikr.com/blog/coinbase-sank-10-as-encryption-fears-hit-bitcoin-jefferies-sees-55-upside-from-here?ref=yahoofinance&tlnk=yf-261204-72ccqcpf&.tsrc=rss",
-   "d": "03:18",
-   "s": "주요 사항Coinbase는 비트코인이 10위로 하락함에 따라 목요일에 9.9% 하락한 97달러를 기록했습니다.",
-   "tr": true
-  },
-  {
-   "t": "Astera Labs(ALAB)가 인덱스 자금 흐름을 감시하는 이유는 무엇입니까?",
-   "o": "Why Is Astera Labs (ALAB) Being Watched For Index Fund Flows?",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/why-astera-labs-alab-being-181549725.html?.tsrc=rss",
-   "d": "03:15",
-   "s": "Astera Labs(NasdaqGS: ALAB)는 2026년 S&P 500 지수 편입을 고려 중인 것으로 보고되었습니다. 잠재적인 S&P 500 진입을 위해서는 벤치마크를 추적하여 지수와 일치하는 Astera Labs 주식을 구매하는 패시브 인덱스 펀드가 필요합니다. 분석가들은 모든 지수 관련 매수가 집중될 것으로 예상합니다.",
-   "tr": true
-  },
-  {
-   "t": "Elon Musk는 암호화폐 보안에 대한 우려가 커지면서 비트코인이 AI로부터 '즉각적인 위험'에 직면하지 않는다고 말했습니다.",
-   "o": "Elon Musk Says Bitcoin Faces 'No Immediate Risk' From AI as Crypto Security Fears Mount",
-   "u": "https://decrypt.co/384573/elon-muskbitcoin-faces-no-immediate-risk-ai-crypto-security-fears?.tsrc=rss",
-   "d": "03:15",
-   "s": "Tesla CEO Elon Musk는 AI의 암호화 능력에 대한 경고로 인해 암호화폐 시장이 2년여 만에 최저 수준으로 하락한 후 비트코인의 장기적인 전망을 옹호했습니다.",
-   "tr": true
+   "t": "주말에 떨어지는 콩",
+   "o": "Soybeans Falling into the Weekend",
+   "u": "https://www.barchart.com/story/news/9145388/soybeans-falling-into-the-weekend?.tsrc=rss",
+   "d": "03:21",
+   "s": "대두는 금요일 장중 현재까지 정오에 8~10 ½센트의 손실을 입고 거래되고 있습니다. cmdtyView 전국 평균 Cash Bean 가격은 $12.0 1/4로 8센트 하락했습니다. 대두박 선물은 3달러 하락한 3.70달러에, 대두유 선물은 95~100포인트 하락했습니다. 있었다..."
   },
   {
    "t": "상장지수펀드, 미국 주식은 정오 이후 하락",
@@ -196,151 +559,11 @@ window.HANS_HOTISSUE = {
    "tr": true
   },
   {
-   "t": "비트코인이 $50,000 이하로 추락합니다. 이제 양자 FUD가 해결되었나요?",
-   "o": "Bitcoin Crashes Below $50,000. Is the Quantum FUD Now Cleared?",
-   "u": "https://beincrypto.com/bitcoin-crashes-below-50000-since-2024/?.tsrc=rss",
-   "d": "03:11",
-   "s": "비트코인은 처음 10만 달러에 도달한 지 2년 만인 2024년 이후 처음으로 5만 달러 아래로 추락했습니다. 이제 양자 FUD가 해결되었나요?"
-  },
-  {
-   "t": "오늘 SpaceX 주식이 하락한 이유",
-   "o": "Why SpaceX Stock Is Down Today",
-   "u": "https://www.fool.com/investing/2026/12/04/why-spacex-stock-is-down-today/?.tsrc=rss",
-   "d": "03:07",
-   "s": "SpaceX 주식은 OpenAI의 수익 속도가 정체되었다는 보고 이후 나머지 AI와 함께 하락하고 있으며 Tesla 의장은 아직 합병 계약이 없다고 말했습니다."
-  },
-  {
-   "t": "오늘의 주식 시장: Nasdaq은 OpenAI 수익에 대한 우려로 하락했습니다. AI 주식, Nvidia Get A Jolt (생중계)",
-   "o": "Stock Market Today: Nasdaq Tumbles On OpenAI Revenue Fears; AI Stocks, Nvidia Get A Jolt (Live Coverage)",
-   "u": "https://finance.yahoo.com/m/91f40ef0-23cf-382c-9745-f3879df453dd/stock-market-today%3A-nasdaq.html?.tsrc=rss",
-   "d": "03:05",
-   "s": "OpenAI 및 Nvidia 보고서에서 AI 주식이 매도되면서 Dow 지수는 하락하고 Nasdaq은 급락했습니다. 11월에는 고용이 예상치 못하게 감소했습니다."
-  },
-  {
-   "t": "Zuckerberg를 고소한 억만장자는 Cloudflare보다 Amazon을 고려합니다.",
-   "o": "Billionaire who sued Zuckerberg considers Amazon over Cloudflare",
-   "u": "https://www.thestreet.com/crypto/markets/billionaire-who-sued-zuckerberg-considers-amazon-over-cloudflare?.tsrc=rss",
-   "d": "03:03",
-   "s": "Gemini 공동 창립자 Cameron Winklevoss는 거래소가 CEO의 암호화 경고 이후 Cloudflare를 떠날 것을 고려하고 있다고 말했습니다."
-  },
-  {
-   "t": "Mark Cuban은 암호화폐가 \"길을 잃었지만 만일을 대비해\" 수백만 달러를 보유하고 있다고 말했습니다.",
-   "o": "Mark Cuban Says Crypto Has \"Lost Its Way\" but Keeps Millions in Holdings \"Just in Case\"",
-   "u": "https://www.cryptoprowl.com/releases/mark-cuban-says-crypto-has-lost-its-way-but-keeps-millions-in-holdings-just-in-case-8238?.tsrc=rss",
-   "d": "03:01",
-   "s": "억만장자 투자자 마크 큐반(Mark Cuban)은 목요일 비트코인(CRYPTO: $BTC)과 대부분의 암호화폐 산업이 &quot;..."
-  },
-  {
-   "t": "Satoshi의 비트코인 ​​동결: 양자 도둑이 결국 Bitfinex 해커처럼 될까요?",
-   "o": "Freezing Satoshi's Bitcoin: Will a Quantum Thief End Up Like the Bitfinex Hacker?",
-   "u": "https://beincrypto.com/freezing-satoshi-bitcoin-quantum-bitfinex-hack/?.tsrc=rss",
-   "d": "03:00",
-   "s": "Satoshi의 비트코인 ​​동결은 투자자를 분열시킵니다. Lyn Alden은 Strive와 Tether가 동결을 거부하면서 Bitfinex 해킹을 인용했습니다."
-  },
-  {
-   "t": "Cathie Wood의 ARK는 Coinbase와 Circle을 인수하고 Cloudflare를 판매합니다.",
-   "o": "Cathie Wood's ARK buys Coinbase, and Circle and sells Cloudflare",
-   "u": "https://finance.yahoo.com/video/cathie-woods-ark-buys-coinbase-180000004.html?.tsrc=rss",
-   "d": "03:00",
-   "s": "Scott Melker는 양자 보안 우려로 인해 비트코인(BTC-USD)이 하락한 후 Coinbase(COIN) 및 Circle(CRCL)을 구매하는 ARK(ARKK)의 최근 거래에 대해 논의합니다. '스콧 멜커와 함께하는 데일리 울프'는 매일 오후 12시에 방송된다. 암호화폐에 관한 모든 것을 일일 복용량에 맞춰보세요."
-  },
-  {
-   "t": "사토시의 비트코인이 시장의 가장 큰 공급 충격이 될 수 있을까요? 약 110만 개의 코인이 도난당하면 BTC는 어떻게 되나요?",
-   "o": "Could Satoshi’s Bitcoin Become the Market’s Biggest Supply Shock? What Happens to BTC if the Estimated 1.1 Million Coins Are Stolen?",
-   "u": "https://247wallst.com/investing/cryptocurrency/2026/12/04/could-satoshis-bitcoin-become-the-markets-biggest-supply-shock-what-happens-to-btc-if-the-estimated-1-1-million-coins-are-stolen/?.tsrc=rss",
-   "d": "02:59",
-   "s": "비트코인은 양자 도둑이 사토시의 지갑을 비울 수 있다는 우려로 인해 하락했지만 아무것도 움직이지 않았습니다. 휴면 코인이 시장에 출시된다면 오늘날의 수중 구매자는 역사상 가장 큰 매도 주문에 어떻게 대처할 것입니까?"
-  },
-  {
-   "t": "비트코인의 2026년 가격 목표는 Standard Chartered에 따라 60,000달러로 인하되었습니다: Satoshi의 코인을 포함한 200만 BTC가 양자 위협에 직면했습니다",
-   "o": "Bitcoin’s 2026 Price Target Slashed To $60K By Standard Chartered: 2M BTC Face Quantum Threat Including Satoshi's Coins",
-   "u": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-s-2026-price-target-slashed-to-60-k-by-standard-chartered-2-m-btc-face-quantum-threat-including-satoshi-s-coins/cN5IPOxR9si?.tsrc=rss",
-   "d": "02:57",
-   "s": "Standard Chartered는 2030년까지 비트코인 ​​가격 전망을 하향 조정하여 2026년 목표를 $100,000에서 $60,000로 낮추고 2030년 목표를 $500,000에서 $250,000로 낮췄습니다."
-  },
-  {
-   "t": "오늘 오라클 주식이 하락하는 이유",
-   "o": "Why Oracle Stock Is Falling Today",
-   "u": "https://www.fool.com/investing/2026/12/04/why-oracle-stock-is-falling-today/?.tsrc=rss",
-   "d": "02:55",
-   "s": "OpenAI의 11월 매출 정체에 대한 보고서는 대부분의 AI 주식보다 Oracle에 더 큰 타격을 주고 있습니다. 왜냐하면 OpenAI가 부채 지원 AI 클라우드 구축의 핵심 고객이기 때문입니다."
-  },
-  {
-   "t": "양자 컴퓨팅이 투자자 신뢰 테스트를 두려워하면서 비트코인이 50,000달러 아래로 떨어졌습니다.",
-   "o": "Bitcoin breaks below $50,000 as quantum computing fears test investor confidence",
-   "u": "https://finance.yahoo.com/markets/crypto/article/bitcoin-breaks-below-50000-as-quantum-computing-fears-test-investor-confidence-181247104.html?.tsrc=rss",
-   "d": "02:50",
-   "s": "비트코인은 양자컴퓨팅으로 인해 가격이 하락할 것이라는 우려로 인해 '신뢰의 위기'에 직면해 있습니다."
-  },
-  {
-   "t": "평생 분기마다 월급을 받기 위해 12월에 매수할 배당주 2개",
-   "o": "2 Dividend Stocks I'd Buy in December to Collect a Paycheck Every Quarter for Life",
-   "u": "https://www.fool.com/investing/2026/12/04/2-dividend-stocks-id-buy-in-december-to-collect-a-paycheck-every-quarter-for-life/?.tsrc=rss",
-   "d": "02:50",
-   "s": "Clorox와 Coca-Cola는 장기적인 배당 성장을 중시하는 투자자들에게 더 관련성이 높은 두 가지 고려 사항입니다."
-  },
-  {
-   "t": "이번 주 퀀티넘 주식이 65% 급등한 이유",
-   "o": "Why Quantinuum Stock Surged 65% This Week",
-   "u": "https://www.fool.com/coverage/market-movers/2026/12/04/why-quantinuum-stock-surged-65-this-week/?.tsrc=rss",
-   "d": "02:50",
-   "s": "Quantinuum의 주가는 업계의 주요 발전에 따라 지난 주 급등했지만 가장 큰 촉매제는 아직 몇 년 남았습니다."
-  },
-  {
-   "t": "Ripple의 2028년 양자 보안 계획: 기존 XRP 지갑이 양자 컴퓨터로부터 보호됩니까?",
-   "o": "Ripple’s 2028 Quantum Security Plan: Will Existing XRP Wallets Be Protected From Quantum Computers?",
-   "u": "https://247wallst.com/investing/cryptocurrency/2026/12/04/ripples-2028-quantum-security-plan-will-existing-xrp-wallets-be-protected-from-quantum-computers/?.tsrc=rss",
-   "d": "02:47",
-   "s": "브래드 갈링하우스(Brad Garlinghouse)는 2028년은 양자 안전 XRP 원장을 만들기에는 너무 늦었고 NSA도 경보를 울리고 있다고 말했습니다. XRP 지갑은 주소를 유지하지만 그것으로 충분하며, Q-Day가 일찍 도착하면 휴면 보유자는 어떻게 되나요?"
-  },
-  {
-   "t": "AI 보안 우려 속에 비트코인이 '죽음의 십자가' 근처로 밀려남",
-   "o": "Bitcoin Is Pushed Near a ‘Death Cross’ Amid AI Security Fears",
-   "u": "https://finance.yahoo.com/m/abd4dab2-e372-332c-8065-acdf0cd049bf/bitcoin-is-pushed-near-a.html?.tsrc=rss",
-   "d": "02:47",
-   "s": "비트코인 가격은 인공 지능이 현재의 암호화 시스템에 어떻게 위협이 되는지에 대한 우려로 인해 목요일 극심한 매도세를 보인 후 손실을 확대했습니다."
-  },
-  {
-   "t": "Nvidia 주식이 다시 하락한 이유",
-   "o": "Why Nvidia Stock Just Dropped Again",
-   "u": "https://www.fool.com/investing/2026/12/04/why-nvidia-just-dropped-again/?.tsrc=rss",
-   "d": "02:45",
-   "s": "엔비디아 주식은 일련의 나쁜 소식으로 인해 하락하고 있습니다."
-  },
-  {
-   "t": "Royal Caribbean Stock의 이야기는 어떻게 바뀌었나요?",
-   "o": "How Has Royal Caribbean Stock's Story Changed?",
-   "u": "https://www.trefis.com/stock/rcl/articles/631415/how-has-royal-caribbean-stock-s-story-changed/2026-12-04?.tsrc=rss",
-   "d": "02:42",
-   "s": "목요일 마감 현재 Royal Caribbean 주식의 가격은 지난 1년 동안 회사 수익의 약 19.5배로 S&P 500에 지불한 21.8배보다 약간 낮습니다. 그 가격은 현재 경영진이 매우 다르게 들리는 크루즈 사업을 구매합니다. 2025년 봄에는 \"불확실성이 높아질 것\"이라고 경고했습니다."
-  },
-  {
-   "t": "12월 4일 정오 주식 시장: Nvidia와 AMD가 AI 매도세를 주도하면서 Nasdaq은 거의 2% 급락했습니다.",
-   "o": "Stock Market Midday, Dec. 4: Nasdaq Plunges Nearly 2% as Nvidia and AMD Lead AI Sell-Off",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/04/stock-market-midday-dec-4-nasdaq-plunges-nearly-2-as-nvidia-and-amd-lead-ai-sell-off/?.tsrc=rss",
-   "d": "02:40",
-   "s": "나스닥은 급격한 반도체 매도세로 인해 폭락했고, AI 수익성에 대한 우려가 다시 부각되고 고용 보고서가 놀라울 정도로 부진했습니다."
-  },
-  {
    "t": "이 Fidelity Value ETF는 Nvidia, Apple 및 Microsoft를 약 17배의 수익으로 상위 3대 보유 및 거래로 간주합니다.",
    "o": "This Fidelity Value ETF Counts Nvidia, Apple and Microsoft as Its Top Three Holdings and Trades at About 17 Times Earnings",
    "u": "https://247wallst.com/investing/etf/2026/12/04/this-fidelity-value-etf-counts-nvidia-apple-and-microsoft-as-its-top-three-holdings-and-trades-at-about-17-times-earnings/?.tsrc=rss",
    "d": "02:33",
    "s": "대부분의 사람들은 가치펀드가 은행과 석유 생산자로 가득 차 있을 것으로 기대합니다. 이는 시장의 가장 큰 기술 회사에 의존하지만 여전히 가격면에서 S&P 500보다 낮으며 절충점을 놓치기 쉽습니다."
-  },
-  {
-   "t": "업데이트: OpenAI 수익 둔화 소문이 기술을 강타함에 따라 미국 주가 지수 하락",
-   "o": "Update: US Equity Indexes Drop as OpenAI Revenue Slowdown Rumors Hit Technology",
-   "u": "https://finance.yahoo.com/technology/ai/articles/us-equity-indexes-drop-openai-173212165.html?.tsrc=rss",
-   "d": "02:32",
-   "s": "(첫 번째 단락의 지수/가격 변동, 거시 경제 데이터 및 회사 뉴스 업데이트)"
-  },
-  {
-   "t": "OpenAI 둔화로 기술 슬라이드가 촉발되면서 미국 주식 하락",
-   "o": "U.S. Stocks Fall as OpenAI Slowdown Sparks Tech Slide",
-   "u": "https://www.wsj.com/finance/stocks/stock-futures-lower-as-tech-jitters-return-on-openai-revenue-concerns-fe673505?.tsrc=rss",
-   "d": "02:30",
-   "s": "미국 주식은 OpenAI의 성장 둔화 조짐으로 인해 기술주에 압박이 가해지면서 하락했습니다."
   },
   {
    "t": "엔화 상승은 국채에 좋은 소식입니다",
@@ -350,123 +573,11 @@ window.HANS_HOTISSUE = {
    "s": "예상보다 부진한 고용 보고서로 인해 미국 정부 부채가 급증했지만 채권 거래자들은 엔화의 행운에 감사해야 합니다."
   },
   {
-   "t": "Argent는 AI 인프라의 지속적인 강점에도 불구하고 Fabrinet(FN)을 종료했습니다.",
-   "o": "Argent Exited Fabrinet (FN) Despite Continued Strength in AI Infrastructure",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/argent-exited-fabrinet-fn-despite-172013271.html?.tsrc=rss",
-   "d": "02:20",
-   "s": "주식 투자 회사인 Argent Capital Management는 \"Argent SMID Cap Strategy\"에 대한 2026년 3분기 투자자 편지를 발표했습니다. 편지는 여기에서 다운로드할 수 있습니다. 해당 분기에 포트폴리오는 7.24% 감소한 반면 Russell 2500 Index의 6.37% 감소에 비해 순수수료는 87bp만큼 저조했습니다. SM"
-  },
-  {
-   "t": "Jazz Pharmaceuticals(JAZZ): 지침 인상 및 다가오는 종양학 촉매제 재확인 논문",
-   "o": "Jazz Pharmaceuticals (JAZZ): Guidance Hike and Upcoming Oncology Catalysts Reaffirm Thesis",
-   "u": "https://finance.yahoo.com/healthcare/articles/jazz-pharmaceuticals-jazz-guidance-hike-171453641.html?.tsrc=rss",
-   "d": "02:14",
-   "s": "주식 투자 회사인 Argent Capital Management는 \"Argent SMID Cap Strategy\"에 대한 2026년 3분기 투자자 편지를 발표했습니다. 편지는 여기에서 다운로드할 수 있습니다. 해당 분기에 포트폴리오는 7.24% 감소한 반면 Russell 2500 Index의 6.37% 감소에 비해 순수수료는 87bp만큼 저조했습니다. SM"
-  },
-  {
-   "t": "운송 위험으로 인해 새로운 테스트에 직면한 쉐브론 주식 및 석유 메이저",
-   "o": "Chevron Stock And Oil Majors Facing A New Test From Shipping Risks",
-   "u": "https://finance.yahoo.com/energy/articles/chevron-stock-oil-majors-facing-171206812.html?.tsrc=rss",
-   "d": "02:12",
-   "s": "석유 시장은 헤드라인에만 움직이는 경우가 거의 없습니다. 호르무즈 해협 근처의 유조선이 공격을 받고 브렌트유와 WTI가 10월 이후 가장 강력한 주간 상승세를 기록할 때 파급 효과는 원유 차트를 넘어 ExxonMobil, Shell 또는 BP와 같은 통합 거대 기업까지 확장됩니다. 이 기사에서는 다음을 안내합니다."
-  },
-  {
-   "t": "강한 분기에도 불구하고 이익 추구 압력 Comfort Systems USA (FIX)",
-   "o": "Profit-Taking Pressures Comfort Systems USA (FIX) Despite Strong Quarter",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/profit-taking-pressures-comfort-systems-170657524.html?.tsrc=rss",
-   "d": "02:06",
-   "s": "주식 투자 회사인 Argent Capital Management는 \"Argent SMID Cap Strategy\"에 대한 2026년 3분기 투자자 편지를 발표했습니다. 편지는 여기에서 다운로드할 수 있습니다. 해당 분기에 포트폴리오는 7.24% 감소한 반면 Russell 2500 Index의 6.37% 감소에 비해 순수수료는 87bp만큼 저조했습니다. SM"
-  },
-  {
-   "t": "Nvidia의 뜨거운 주식이 서류 문제에 부딪혔습니다. 분기별 보고가 지연되고 Nasdaq이 침몰하고 있는 것으로 알려졌습니다.",
-   "o": "Nvidia's red-hot stock just hit a paperwork snag: Its quarterly filing is reportedly delayed, and the Nasdaq is sinking",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/nvidias-red-hot-stock-just-170500926.html?.tsrc=rss",
-   "d": "02:05",
-   "s": "Wall Street Journal이 ChatGPT 제조사인 OpenAI가 4분기 매출 목표를 달성하지 못했다고 보도한 후 AI에 대한 우려가 커졌습니다."
-  },
-  {
-   "t": "주식 시장 리뷰: Nasdaq은 Nvidia의 주간 이익을 크게 줄였습니다. OpenAI 보고서; 강력한 사이버 보안",
-   "o": "Stock Market Review: Nasdaq Slashes Weekly Gains On Nvidia, OpenAI Reports; Cybersecurity Strong",
-   "u": "https://finance.yahoo.com/m/76064bf5-8525-30cd-9595-517acadff467/stock-market-review%3A-nasdaq.html?.tsrc=rss",
-   "d": "02:03",
-   "s": "주식 시장 지수는 이번 주 동안 상승했지만 S&P 500과 나스닥은 금요일 OpenAI와 Nvidia 뉴스에서 주요 수준을 잃었습니다."
-  },
-  {
-   "t": "일반 사람들을 위해 단순화된 워렌 버핏의 투자 철학",
-   "o": "Warren Buffett's Investment Philosophy Simplified for Regular People",
-   "u": "https://moneylion.com/trending/money/warren-buffett-investment-philosophy-simplified?.tsrc=rss",
-   "d": "02:00",
-   "s": "워렌 버핏의 투자 전략은 억만장자들만을 위한 것이 아닙니다. 일상적인 투자자들이 부를 쌓기 위해 사용할 수 있는 핵심 원칙은 다음과 같습니다."
-  },
-  {
-   "t": "3분기에 Enova International(ENVA)이 물러난 이유는 다음과 같습니다.",
-   "o": "Here’s What Pulled Back Enova International (ENVA) in Q3",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/pulled-back-enova-international-enva-165904853.html?.tsrc=rss",
-   "d": "01:59",
-   "s": "주식 투자 회사인 Argent Capital Management는 \"Argent SMID Cap Strategy\"에 대한 2026년 3분기 투자자 편지를 발표했습니다. 편지는 여기에서 다운로드할 수 있습니다. 해당 분기에 포트폴리오는 7.24% 감소한 반면 Russell 2500 Index의 6.37% 감소에 비해 순수수료는 87bp만큼 저조했습니다. SM"
-  },
-  {
-   "t": "Carpenter Technology Corp.(CRS)는 실적 부진에도 불구하고 하락했습니다.",
-   "o": "Carpenter Technology Corp. (CRS) Fell Despite Earnings Beat",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/carpenter-technology-corp-crs-fell-165126138.html?.tsrc=rss",
-   "d": "01:51",
-   "s": "주식 투자 회사인 Argent Capital Management는 \"Argent SMID Cap Strategy\"에 대한 2026년 3분기 투자자 편지를 발표했습니다. 편지는 여기에서 다운로드할 수 있습니다. 해당 분기에 포트폴리오는 7.24% 감소한 반면 Russell 2500 Index의 6.37% 감소에 비해 순수수료는 87bp만큼 저조했습니다. SM"
-  },
-  {
-   "t": "AI 에이전트 확산으로 신원 보안 수요가 증가함에 따라 Okta(OKTA) 급증",
-   "o": "Okta (OKTA) Surgesd as AI Agent Proliferation Fuels Identity Security Demand",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/okta-okta-surgesd-ai-agent-164834208.html?.tsrc=rss",
-   "d": "01:48",
-   "s": "주식 투자 회사인 Argent Capital Management는 \"Argent SMID Cap Strategy\"에 대한 2026년 3분기 투자자 편지를 발표했습니다. 편지는 여기에서 다운로드할 수 있습니다. 해당 분기에 포트폴리오는 7.24% 감소한 반면 Russell 2500 Index의 6.37% 감소에 비해 순수수료는 87bp만큼 저조했습니다. SM"
-  },
-  {
-   "t": "Hewlett Packard Enterprise(HPE): AI 주문 및 백로그 기록이 추가 성장을 촉진할 수 있습니까?",
-   "o": "Hewlett Packard Enterprise (HPE): Can Record AI Orders and Backlog Drive Further Growth?",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/hewlett-packard-enterprise-hpe-record-164450503.html?.tsrc=rss",
-   "d": "01:44",
-   "s": "주식 투자 회사인 Argent Capital Management는 \"Argent SMID Cap Strategy\"에 대한 2026년 3분기 투자자 편지를 발표했습니다. 편지는 여기에서 다운로드할 수 있습니다. 해당 분기에 포트폴리오는 7.24% 감소한 반면 Russell 2500 Index의 6.37% 감소에 비해 순수수료는 87bp만큼 저조했습니다. SM"
-  },
-  {
-   "t": "수요 우려로 인해 호르무즈 위험이 무색해 유가 폭락",
-   "o": "Oil Prices Tumble as Demand Fears Overshadow Hormuz Risks",
-   "u": "https://finance.yahoo.com/energy/articles/oil-prices-tumble-demand-fears-164400330.html?.tsrc=rss",
-   "d": "01:44",
-   "s": "미국 재고 증가와 중국 수요 약화가 지속적인 중동 위험보다 더 커지면서 유가는 주당 5달러 하락할 것으로 예상됩니다."
-  },
-  {
-   "t": "RBC 베어링(RBC)은 수익 성장 및 수익 추정치 상승에도 불구하고 하락했습니다.",
-   "o": "RBC Bearings (RBC) Fell Despite Revenue Growth and Rising Earnings Estimates",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/rbc-bearings-rbc-fell-despite-164130919.html?.tsrc=rss",
-   "d": "01:41",
-   "s": "주식 투자 회사인 Argent Capital Management는 \"Argent SMID Cap Strategy\"에 대한 2026년 3분기 투자자 편지를 발표했습니다. 편지는 여기에서 다운로드할 수 있습니다. 해당 분기에 포트폴리오는 7.24% 감소한 반면 Russell 2500 Index의 6.37% 감소에 비해 순수수료는 87bp만큼 저조했습니다. SM"
-  },
-  {
-   "t": "선도적인 시장 위치에도 불구하고 Argent Trimmed United Rentals(URI)",
-   "o": "Argent Trimmed United Rentals (URI) Despite Its Leading Market Position",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/argent-trimmed-united-rentals-uri-163827708.html?.tsrc=rss",
-   "d": "01:38",
-   "s": "주식 투자 회사인 Argent Capital Management는 \"Argent SMID Cap Strategy\"에 대한 2026년 3분기 투자자 편지를 발표했습니다. 편지는 여기에서 다운로드할 수 있습니다. 해당 분기에 포트폴리오는 7.24% 감소한 반면 Russell 2500 Index의 6.37% 감소에 비해 순수수료는 87bp만큼 저조했습니다. SM"
-  },
-  {
-   "t": "Victory Capital (VCTR)은 견실한 수익으로 상승했습니다.",
-   "o": "Victory Capital (VCTR) Rose on Solid Earnings Beat",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/victory-capital-vctr-rose-solid-163712688.html?.tsrc=rss",
-   "d": "01:37",
-   "s": "주식 투자 회사인 Argent Capital Management는 \"Argent SMID Cap Strategy\"에 대한 2026년 3분기 투자자 편지를 발표했습니다. 편지는 여기에서 다운로드할 수 있습니다. 해당 분기에 포트폴리오는 7.24% 감소한 반면 Russell 2500 Index의 6.37% 감소에 비해 순수수료는 87bp만큼 저조했습니다. SM"
-  },
-  {
-   "t": "Argent는 시가총액이 전략의 목표를 초과한 후 Vertiv Holdings(VRT)를 매각했습니다.",
-   "o": "Argent Sold Vertiv Holdings (VRT) After Its Market Cap Outgrew the Strategy’s Mandate",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/argent-sold-vertiv-holdings-vrt-163518906.html?.tsrc=rss",
-   "d": "01:35",
-   "s": "주식 투자 회사인 Argent Capital Management는 \"Argent SMID Cap Strategy\"에 대한 2026년 3분기 투자자 편지를 발표했습니다. 편지는 여기에서 다운로드할 수 있습니다. 해당 분기에 포트폴리오는 7.24% 감소한 반면 Russell 2500 Index의 6.37% 감소에 비해 순수수료는 87bp만큼 저조했습니다. SM"
-  },
-  {
-   "t": "OpenAI, Nvidia가 새로운 어려움에 직면함에 따라 Nasdaq은 2% 하락",
-   "o": "Nasdaq drops 2% as OpenAI, Nvidia face new struggles",
-   "u": "https://nypost.com/2026/12/04/business/nasdaq-drops-2-as-openai-nvidia-face-new-struggles/?.tsrc=rss",
-   "d": "01:27",
-   "s": "투자자들이 OpenAI와 Nvidia에 대한 나쁜 소식을 삼키면서 기술 중심의 나스닥은 금요일 2% 이상 하락했습니다."
+   "t": "약한 미국 급여 보고서에 달러 하락",
+   "o": "Dollar Falls on Weak US Payroll Report",
+   "u": "https://www.barchart.com/story/news/9142505/dollar-falls-on-weak-us-payroll-report?.tsrc=rss",
+   "d": "00:34",
+   "s": "달러 지수(DXY00)는 오늘 1.75년 최고치에서 -0.14% 하락했습니다. 달러화는 미국 11월 비농업 고용이 예상치 못하게 감소하면서 밤새 상승세를 꺾고 하락했습니다. 이는 노동 시장이 예상보다 약해 연준이 통화 정책을 공격적으로 긴축하는 것을 막을 수 있다는 신호입니다."
   },
   {
    "t": "달러 점프는 외국 주식에 균등한 확률을 제공합니다",
@@ -476,13 +587,6 @@ window.HANS_HOTISSUE = {
    "s": "이 기사나 기초 연구에 대한 질문이 있는 경우 help@trefis.com으로 이메일을 보내주세요."
   },
   {
-   "t": "로저 퍼거슨 전 연준 부의장은 12월 연준 금리 전망에 놀라운 일자리 보고서가 바뀌지 않을 것이라고 밝혔습니다.",
-   "o": "Surprise Jobs Report Won’t Change December Fed Rate Outlook, Says Former Fed Vice Chair Roger Ferguson",
-   "u": "https://stocktwits.com/news-articles/markets/equity/surprise-jobs-report-won-t-change-december-fed-rate-outlook-says-former-fed-vice-chair-roger-ferguson/cN54CPlR9s5?.tsrc=rss",
-   "d": "12/04 23:41",
-   "s": "퍼거슨 총리는 \"11월 급여 감소는 변칙적인 보고서\"라며 \"단일 데이터도 추세가 될 수 없다\"고 말했다."
-  },
-  {
    "t": "충격적일 정도로 나쁜 일자리 보고서로 연준의 금리 인상 우려가 약간 완화되었습니다.",
    "o": "Shockingly Bad Jobs Report Eases Fed Rate-Hike Fears — Slightly",
    "u": "https://finance.yahoo.com/m/c8ac343d-12e7-3e80-8c6c-7ada59b36e5d/shockingly-bad-jobs-report.html?.tsrc=rss",
@@ -490,81 +594,11 @@ window.HANS_HOTISSUE = {
    "s": "지난달 미국이 예상치 못하게 일자리를 잃어 연준의 금리 인상 우려가 다소 완화됐다."
   },
   {
-   "t": "24시간 주식 거래 시작: 투자자가 알아야 할 사항",
-   "o": "Around-the-clock stock trading set to begin: What investors need to know",
-   "u": "https://finance.yahoo.com/video/around-the-clock-stock-trading-set-to-begin-what-investors-need-to-know-143618533.html?.tsrc=rss",
-   "d": "12/04 23:36",
-   "s": "미국 주식(^DJI, ^IXIC, ^GSPC)은 이번 일요일에 야간 거래를 시작할 준비를 하고 있으며, 이를 통해 주 5일, 하루 23시간 주식 거래가 가능해졌습니다. 8시 30분 진행자 Julie Hyman, Jake Conley 및 Pras Subramanian은 이 새로운 23/5 거래가 시장에 어떤 의미를 가질 수 있는지 논의합니다."
-  },
-  {
-   "t": "나쁜 AI 뉴스 탱킹 기술 주식 혼합에 OpenAI 추가",
-   "o": "Add OpenAI to the Mix of Bad AI News Tanking Tech Stocks",
-   "u": "https://finance.yahoo.com/m/babf127f-e68d-3f72-a878-ce25ce534252/add-openai-to-the-mix-of-bad.html?.tsrc=rss",
-   "d": "12/04 23:32",
-   "s": "OpenAI는 투자자들이 AI 거래에 대해 걱정하는 이유가 점점 늘어나고 있으며 기술 주식이 그 대가를 치르고 있습니다."
-  },
-  {
-   "t": "당신은 10년 전에 다우 지수에서 가장 수익률이 높은 주식 50,000달러를 샀습니다. 오늘 잔액은 여기 있습니다",
-   "o": "You Bought $50,000 of the Dow’s Highest-Yielding Stock 10 Years Ago. Here’s Your Balance Today",
-   "u": "https://247wallst.com/investing/2026/12/04/verizon-is-the-highest-yielding-dow-stock-50000-purchase-10-years-ago-is-worth-x-now/?.tsrc=rss",
-   "d": "12/04 23:32",
-   "s": "Verizon의 주가는 10년 동안 거의 움직이지 않았고, 2016년 구매자는 가격만으로 서류상 손실을 입었습니다. 그렇다면 분기별 수표가 수학에 입력되면 동일한 위치가 왜 그렇게 다르게 보일까요?"
-  },
-  {
-   "t": "OpenAI 수익에 대한 우려로 인해 Exchange-Traded Funds가 하락하고 주식 선물이 Pre-Bell Friday와 혼합되었습니다.",
-   "o": "Exchange-Traded Funds Lower, Equity Futures Mixed Pre-Bell Friday as OpenAI Revenue Concerns Pressure Tech",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-lower-equity-140931016.html?.tsrc=rss",
-   "d": "12/04 23:09",
-   "s": "광범위한 시장 상장지수펀드 SPDR S&P 500 ETF Trust(SPY)는 0.3% 하락했고 활발한 거래가 이루어졌습니다."
-  },
-  {
    "t": "UiPath 3분기 실적 발표로 인해 AI 거래의 판매 주기가 길어졌습니다",
    "o": "UiPath Q3 Earnings Call Flags Longer Sales Cycles for AI Deals",
    "u": "https://finance.yahoo.com/technology/ai/articles/uipath-q3-earnings-call-flags-140000992.html?.tsrc=rss",
    "d": "12/04 23:00",
    "s": "UiPath는 대규모 AI 프로젝트의 범위가 확대됨에 따라 판매 주기가 길어짐에 따라 4분기 전망을 재편하고 판매 전략의 변화를 촉발했습니다."
-  },
-  {
-   "t": "업데이트: 거래자들이 OpenAI 수익 우려를 평가함에 따라 미국 주식 선물은 대부분 Pre-Bell을 낮추었습니다.",
-   "o": "Update: US Equity Futures Mostly Lower Pre-Bell as Traders Assess OpenAI Revenue Concerns",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/us-equity-futures-mostly-lower-135132181.html?.tsrc=rss",
-   "d": "12/04 22:51",
-   "s": "(경제 데이터, 최근 유가 동향, 세계 시장 개요 및 기업 주식 업데이트"
-  },
-  {
-   "t": "금요일 시장에 대해 알아야 할 5가지 사항",
-   "o": "5 Things You Need to Know About Friday’s Markets",
-   "u": "https://www.investopedia.com/5-things-to-know-stock-market-december-04-2026-12316005?.tsrc=rss",
-   "d": "12/04 22:40",
-   "s": "2026년 12월 4일 오늘의 뉴스"
-  },
-  {
-   "t": "2026년 12월 4일 주식 시장 뉴스",
-   "o": "Stock Market News for Dec 4, 2026",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-4-132300717.html?.tsrc=rss",
-   "d": "12/04 22:23",
-   "s": "목요일 미 증시는 기술주와 산업주에 힘입어 혼조세로 마감했습니다."
-  },
-  {
-   "t": "다우존스 선물은 상승했지만 OpenAI 뉴스가 Anthropic, Nvidia, 기타 AI 주식을 강타하면서 기술주들은 하락했습니다.",
-   "o": "Dow Jones Futures Rise But Techs Tumble As OpenAI News Hit Anthropic, Nvidia, Other AI Stocks",
-   "u": "https://finance.yahoo.com/m/5f57383d-d872-3c97-b1dd-a5bcf9a1aa43/dow-jones-futures-rise-but.html?.tsrc=rss",
-   "d": "12/04 22:13",
-   "s": "OpenAI 뉴스가 AI에 대한 새로운 두려움으로 인해 Anthropic과 Nvidia를 강타하면서 기술 미래가 하락했습니다. 일자리 보고서가 나옵니다."
-  },
-  {
-   "t": "거래자들이 OpenAI 수익 우려를 평가함에 따라 미국 주식 선물은 대부분 Pre-Bell을 낮추었습니다.",
-   "o": "US Equity Futures Mostly Lower Pre-Bell as Traders Assess OpenAI Revenue Concerns",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/us-equity-futures-mostly-lower-125532129.html?.tsrc=rss",
-   "d": "12/04 21:55",
-   "s": "거래자들이 OpenAI가 실패했다는 보고서를 평가함에 따라 미국 주식 선물은 금요일 벨 이전에 대부분 낮았습니다."
-  },
-  {
-   "t": "OpenAI Dents AI 감정에 대한 언론 보도로 주식 선물 대부분 하락; 데크의 주요 작업 보고서",
-   "o": "Equity Futures Mostly Down as Media Report on OpenAI Dents AI Sentiment; Key Jobs Report on Deck",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/equity-futures-mostly-down-media-124517373.html?.tsrc=rss",
-   "d": "12/04 21:45",
-   "s": "OpenAI에 대한 언론 보도로 인해 미국 주식 선물은 금요일에 대부분 하락세를 보였습니다."
   },
   {
    "t": "미국 달러는 11월 고용 데이터를 앞두고 금요일 초반 상승합니다.",
@@ -602,11 +636,11 @@ window.HANS_HOTISSUE = {
    "s": "미국 달러 가격 예측: DXY는 미국 급여 전 104.81 피벗을 유지하는 반면 EUR/USD는 20개월 최저치 근처에서 1.0825 미만, GBP/USD는 1.2992 미만으로 유지됩니다."
   },
   {
-   "t": "미국 고용 데이터 하락으로 인한 금리 인상 베팅 이후 달러는 20개월 최고치에서 후퇴",
-   "o": "Dollar retreats from 20-month high after US jobs data dents rate hike bets",
+   "t": "달러는 미국 고용지표 이후 후퇴했지만 6주 연속 상승",
+   "o": "Dollar retreats after US jobs data but gained for sixth straight week",
    "u": "https://finance.yahoo.com/markets/currencies/articles/dollar-20-mth-high-ahead-054038614.html?.tsrc=rss",
    "d": "12/04 14:40",
-   "s": "Investing.com - 11월 고용 지표로 인해 투자자들이 다음 주 정책 회의를 앞두고 연준의 추가 긴축에 대한 기대를 재평가하게 되면서 미국 달러는 장 초반 20개월 만에 최고치를 기록한 후 금요일 하락세를 보였습니다."
+   "s": "Investing.com - 11월 고용 지표로 인해 투자자들이 다음 주 정책 회의를 앞두고 연준의 추가 긴축에 대한 기대를 재평가하게 되면서 미국 달러는 장 초반 20개월 최고치를 경신한 후 금요일 소폭 하락했습니다."
   },
   {
    "t": "BIS는 스테이블코인이 새로운 달러 파이프라인이 되고 있다고 밝혔습니다. 테더는 경주에서 어디에 있는가?",
@@ -616,46 +650,11 @@ window.HANS_HOTISSUE = {
    "s": "BIS는 해외 스테이블코인 수요가 재무부 채권 수익률을 낮추고 달러 가치를 상승시킨다고 밝혔습니다. 테더는 기관 부문에서 4위를 차지했습니다."
   },
   {
-   "t": "UiPath 3분기 실적 발표 하이라이트",
-   "o": "UiPath Q3 Earnings Call Highlights",
-   "u": "https://www.marketbeat.com/instant-alerts/transcript-uipath-q3-earnings-call-highlights-2026-12-03/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
-   "d": "12/04 10:14",
-   "s": "UiPath(NYSE:PATH)는 2027 회계연도 3분기에 12%의 매출 성장과 5분기 연속 GAAP 수익성을 보고했지만, 미국 달러 강세와 대규모 혁신 프로젝트의 판매 주기 연장으로 인해 전망이 업데이트되었습니다. 매출은 4억 6100만 달러로 증가"
-  },
-  {
-   "t": "달러 제너럴(DG) 2026년 3분기 실적 통화 기록",
-   "o": "Dollar General (DG) Q3 2026 Earnings Call Transcript",
-   "u": "https://www.fool.com/earnings/call-transcripts/2026/12/03/dollar-general-dg-q3-2026-earnings-call-transcript/?.tsrc=rss",
-   "d": "12/04 08:43",
-   "s": "연료비와 핵심 고객의 긴장이 CEO 교체를 앞두고 전망을 짓누르고 있습니다."
-  },
-  {
    "t": "장기적으로 채권이 주식보다 좋아 보이는 3가지 이유",
    "o": "3 Reasons Why Bonds Look Better Than Stocks Over the Long Term",
    "u": "https://www.barchart.com/story/news/9086621/3-reasons-why-bonds-look-better-than-stocks-over-the-long-term?.tsrc=rss",
    "d": "12/02 05:46",
    "s": "그 이상의 상승 여력이 있는 약 5%의 금리를 고정하는 것은 매우 쉬운 결정입니다."
-  },
-  {
-   "t": "오늘 영국 주식 시장: FTSE 100 선물이 매파적인 연준과 파운드 약세로 하락",
-   "o": "UK Stock Market Today: FTSE 100 Futures Slip On Hawkish Fed And Pound Weakness",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/uk-stock-market-today-ftse-071207416.html?.tsrc=rss",
-   "d": "11/20 16:12",
-   "s": "아침 강세 - 영국 시장 아침 업데이트 2026년 11월 20일 금요일 영국 주식은 더 약한 시세를 보일 것으로 보입니다. 오늘날 지배적인 힘은 미국 금리 정책에 대한 매파적인 해석이기 때문에 FTSE 100 선물이 하락세를 가리키고 있습니다. 감정은 기회주의적 구매보다는 위험을 회피하는 방향으로 기울어집니다. 미국 10년 국채 수익률"
-  },
-  {
-   "t": "투자자들이 인류애적 IPO로 초점을 이동함에 따라 기술주 상승: AlphaCheck",
-   "o": "Tech stocks rise as investors shift focus to Anthropic IPO: AlphaCheck",
-   "u": "https://finance.yahoo.com/markets/article/tech-rises-but-nvidia-stock-gains-fade-focus-on-anthropic-ipo-alphacheck-151537370.html?.tsrc=rss",
-   "d": "11/19 00:15",
-   "s": "투자자들이 Anthropic의 다가오는 IPO에 초점을 맞추면서 수요일 주식은 혼조세를 보였습니다."
-  },
-  {
-   "t": "2026년 11월 주목해야 할 상위 3개 배당주",
-   "o": "Top 3 Dividend Stocks To Watch In November 2026",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/top-3-dividend-stocks-watch-191338452.html?.tsrc=rss",
-   "d": "11/18 04:13",
-   "s": "미국 10년 만기 국채 수익률이 5% 이상을 유지하면서 현금과 채권은 지난 몇 년간 많은 투자자들이 보아온 것보다 더 많은 수익을 창출하고 있습니다. 이는 모든 배당 포트폴리오의 기준을 높입니다. 단순히 높아 보이는 소득만으로는 더 이상 충분하지 않습니다. 이제 잘 보장되고 지속적으로 지급되는 지불금이 필요합니다."
   }
  ]
 }
