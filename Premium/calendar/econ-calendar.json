@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 20:02 KST",
+ "updated": "2026-12-05 12:07 KST",
  "source": "TradingView 경제 캘린더 · 미국 ★★★",
  "weeks": [
   {
@@ -65,9 +65,9 @@
      "title": "Non Farm Payrolls",
      "name": "비농업 고용자수",
      "period": "2026.11",
-     "actual": "",
+     "actual": "-6K",
      "forecast": "90K",
-     "previous": "165K",
+     "previous": "144K",
      "stars": 3,
      "link": "https://www.tradingview.com/symbols/ECONOMICS-USNFP/"
     },
@@ -81,7 +81,7 @@
      "title": "Unemployment Rate",
      "name": "실업률",
      "period": "2026.11",
-     "actual": "",
+     "actual": "4%",
      "forecast": "4.1%",
      "previous": "4.1%",
      "stars": 3,
@@ -97,7 +97,7 @@
      "title": "Michigan Consumer Sentiment Prel",
      "name": "미시건 소비자심리지수 (예비치)",
      "period": "2026.12",
-     "actual": "",
+     "actual": "55.7",
      "forecast": "53",
      "previous": "51",
      "stars": 3,
@@ -121,7 +121,7 @@
      "name": "기존주택판매",
      "period": "2026.11",
      "actual": "",
-     "forecast": "",
+     "forecast": "3.65M",
      "previous": "3.75M",
      "stars": 3,
      "link": "https://www.tradingview.com/symbols/ECONOMICS-USEHS/"
@@ -169,7 +169,7 @@
      "name": "근원 소비자물가지수 (전년비)",
      "period": "2026.11",
      "actual": "",
-     "forecast": "2.7%",
+     "forecast": "2.9%",
      "previous": "2.6%",
      "stars": 3,
      "link": "https://www.tradingview.com/symbols/ECONOMICS-USCIR/"
@@ -185,7 +185,7 @@
      "name": "소비자물가지수 (전월비)",
      "period": "2026.11",
      "actual": "",
-     "forecast": "0%",
+     "forecast": "-0.1%",
      "previous": "0.4%",
      "stars": 3,
      "link": "https://www.tradingview.com/symbols/ECONOMICS-USIRMM/"
@@ -201,7 +201,7 @@
      "name": "소비자물가지수 (전년비)",
      "period": "2026.11",
      "actual": "",
-     "forecast": "3.9%",
+     "forecast": "3.7%",
      "previous": "3.7%",
      "stars": 3,
      "link": "https://www.tradingview.com/symbols/ECONOMICS-USIRYY/"
