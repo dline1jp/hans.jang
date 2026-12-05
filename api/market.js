@@ -12,15 +12,28 @@
  * - 응답 형식은 Premium/market/market-data.json 과 같습니다.
  *   { updated, source, groups, rows } — 그래서 index.html 은 같은 코드로 그립니다.
  * - 종목 목록(ROWS)은 Premium/market/update_market.py 의 ROWS 와 같게 유지합니다.
+ * - 미국 국채 금리(10년·5년·6개월·3개월)는 CNBC 시세(Tradeweb)를 씁니다.
+ *   investing.com 도 같은 Tradeweb·ICAP 호가를 쓰기 때문에 값과 갱신 시각이 거의 같습니다.
+ *   (야후의 ^IRX 는 할인율 기준이라 3개월 금리가 인베스팅보다 0.1%p 낮게 나오고,
+ *    ^TNX·^FVX 는 체결 시각이 1시간쯤 늦게 찍히기도 합니다)
+ *   CNBC 가 막히면 야후로, 6개월은 야후에 종목이 없어 미국 재무부 일별 금리로 대신합니다.
  * - 미국·환율·코인은 야후파이낸스, 코스피·코스닥은 네이버 금융 지수 시세를 씁니다.
  *   (야후는 국내 지수 일봉이 하루 비는 일이 있어 변동률이 틀리게 나옵니다)
- * - 60초 동안은 CDN 캐시를 쓰고(s-maxage), 그 뒤에는 다시 받아 옵니다.
- * - 야후가 잠시 막아도(429 등) 마지막으로 성공한 값을 그대로 돌려줍니다.
+ * - 30초 동안은 CDN 캐시를 쓰고(s-maxage), 그 뒤에는 다시 받아 옵니다.
+ * - 야후·CNBC 가 잠시 막아도(429 등) 마지막으로 성공한 값을 그대로 돌려줍니다.
  */
 
 const CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/";
 const NAVER_INDEX_URL = "https://api.stock.naver.com/chart/domestic/index/";
 const NAVER_LIVE_URL = "https://polling.finance.naver.com/api/realtime/domestic/index/";
+// CNBC 시세(미국 국채 금리). symbols=A|B|C 로 여러 종목을 한 번에 받습니다.
+const CNBC_URL = "https://quote.cnbc.com/quote-html-webservice/quote.htm" +
+  "?requestMethod=quick&noform=1&partnerId=2&fund=1&exthrs=1&output=json&symbols=";
+// 미국 재무부 일별 국채금리 CSV (6개월 금리의 예비값)
+const TREASURY_CSV_URL =
+  "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/" +
+  "daily-treasury-rates.csv/%d/all?type=daily_treasury_yield_curve" +
+  "&field_tdr_date_value=%d&page&_format=csv";
 
 const HEADERS = {
   "User-Agent":
@@ -31,10 +44,12 @@ const HEADERS = {
 };
 
 // update_market.py 의 ROWS 와 같은 순서·이름입니다. (symbol 은 야후 기준)
+// cnbc 가 있는 종목(미국 국채 금리)은 CNBC 실시간 시세를 먼저 쓰고, 실패하면 야후로 넘어갑니다.
 const ROWS = [
-  { name: "미국 10년 국채 금리", code: "US10Y", symbol: "^TNX", flag: "us", digits: 3, group: "global" },
-  { name: "미국 5년 국채 금리", code: "US5Y", symbol: "^FVX", flag: "us", digits: 3, group: "global" },
-  { name: "미국 3개월 금리", code: "US3M", symbol: "^IRX", flag: "us", digits: 3, group: "global" },
+  { name: "미국 10년 국채 금리", code: "US10Y", symbol: "^TNX", cnbc: "US10Y", flag: "us", digits: 3, group: "global" },
+  { name: "미국 5년 국채 금리", code: "US5Y", symbol: "^FVX", cnbc: "US5Y", flag: "us", digits: 3, group: "global" },
+  { name: "미국 6개월 국채 금리", code: "US6M", cnbc: "US6M", treasury: "6 Mo", flag: "us", digits: 3, group: "global" },
+  { name: "미국 3개월 금리", code: "US3M", symbol: "^IRX", cnbc: "US3M", flag: "us", digits: 3, group: "global" },
   { name: "미국 달러 지수", code: "DXY", symbol: "DX-Y.NYB", flag: "us", digits: 3, group: "global" },
   { name: "WTI 원유", code: "WTI", symbol: "CL=F", flag: "us", digits: 2, group: "global" },
   { name: "US Tech 100", code: "USTECH", symbol: "^NDX", flag: "us", digits: 2, group: "global" },
@@ -188,6 +203,154 @@ async function fetchQuote(spec) {
   return null;
 }
 
+/*
+ * CNBC 시세 (미국 국채 금리)
+ *
+ * investing.com 의 '미국 10년·5년·6개월·3개월' 은 Tradeweb(ICAP) 호가입니다.
+ * CNBC 도 같은 Tradeweb 호가를 주고, 갱신 시각(last_time)이 분 단위로 찍힙니다.
+ * (야후 ^TNX·^FVX 는 체결 시각이 한 시간쯤 늦게 찍히고, ^IRX 는 할인율 기준이라
+ *  3개월 금리가 인베스팅닷컴보다 0.1%p 낮게 나옵니다)
+ * symbols=A|B|C 로 여러 종목을 한 번에 받습니다.
+ */
+async function fetchCnbcQuotes(symbols) {
+  const map = {};
+  if (!symbols.length) { return map; }
+  const url = CNBC_URL + symbols.map((symbol) => encodeURIComponent(symbol)).join("%7C");
+  const payload = await fetchJson(url);
+  const list = (((payload || {}).QuickQuoteResult || {}).QuickQuote) || [];
+  for (const item of list) {
+    if (item && item.symbol) { map[item.symbol] = item; }
+  }
+  return map;
+}
+
+// CNBC 는 시각을 "2026-12-04T17:05:00.000-0500" 로 줍니다. last_time_msec(유닉스 ms)를 먼저 씁니다.
+function cnbcStamp(item) {
+  const msec = Number(item.last_time_msec);
+  if (isNumber(msec) && msec > 0) { return msec / 1000; }
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?([+-])(\d{2})(\d{2})$/
+    .exec(String(item.last_time || ""));
+  if (!match) { return null; }
+  const offset = (match[7] === "-" ? -1 : 1) * (Number(match[8]) * 60 + Number(match[9]));
+  const utc = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]),
+    Number(match[4]), Number(match[5]), Number(match[6])) - offset * 60000;
+  return utc / 1000;
+}
+
+function parseCnbcQuote(spec, item) {
+  // 금리는 '%' 없이 숫자만 문자열로 옵니다. (예: "4.518")
+  const price = pickNumber(item.last);
+  if (!isNumber(price) || price <= 0) { return null; }
+  const digits = spec.digits;
+  let previous = pickNumber(item.previous_day_closing);
+  if (!isNumber(previous)) {
+    const change = pickNumber(item.change);
+    if (isNumber(change)) { previous = price - change; }
+  }
+  const roundedPrice = round(price, digits);
+  const row = {
+    name: spec.name,
+    code: spec.code,
+    group: spec.group,
+    digits: digits,
+    price: roundedPrice,
+    open: round(pickNumber(item.open), digits),
+    high: round(pickNumber(item.high), digits),
+    low: round(pickNumber(item.low), digits),
+    previousClose: isNumber(previous) ? round(previous, digits) : null,
+    change: isNumber(previous) ? round(roundedPrice - previous, digits) : null,
+    changePct: isNumber(previous) && previous !== 0
+      ? round(((roundedPrice - previous) / previous) * 100, 3)
+      : null,
+    volume: 0,
+    time: kstLabel(cnbcStamp(item)),
+  };
+  if (spec.flag) { row.flag = spec.flag; }
+  if (spec.icon) { row.icon = spec.icon; }
+  return row;
+}
+
+/*
+ * 미국 재무부 일별 국채금리 (6개월 금리의 예비값)
+ *
+ * 6개월 금리는 야후에 종목이 없습니다. CNBC 가 막히면 미국 재무부가 매일 발표하는
+ * 일별 금리(6 Mo)를 씁니다. 하루 한 번 갱신이지만 값은 공식 확정치입니다.
+ */
+function splitCsvLine(line) {
+  const cells = [];
+  let cell = "";
+  let quoted = false;
+  for (const ch of line) {
+    if (quoted) {
+      if (ch === '"') { quoted = false; } else { cell += ch; }
+    } else if (ch === '"') {
+      quoted = true;
+    } else if (ch === ",") {
+      cells.push(cell);
+      cell = "";
+    } else {
+      cell += ch;
+    }
+  }
+  cells.push(cell);
+  return cells;
+}
+
+// "12/03/2026" → "12/03"
+function treasuryTime(text) {
+  const match = /^(\d{1,2})\/(\d{1,2})\//.exec(String(text || ""));
+  if (!match) { return ""; }
+  return ("0" + match[1]).slice(-2) + "/" + ("0" + match[2]).slice(-2);
+}
+
+async function fetchTreasuryYield(spec) {
+  const now = new Date(Date.now() + 9 * 3600 * 1000);
+  for (let back = 0; back < 2; back += 1) {
+    const year = now.getUTCFullYear() - back;
+    const url = TREASURY_CSV_URL.replace("%d", String(year)).replace("%d", String(year));
+    let text = "";
+    try {
+      const response = await fetch(url, { headers: HEADERS });
+      if (!response.ok) { continue; }
+      text = await response.text();
+    } catch (error) {
+      continue;
+    }
+    const lines = String(text || "").split(/\r?\n/).filter((line) => line.trim());
+    if (lines.length < 3) { continue; }
+    const header = splitCsvLine(lines[0]).map((cell) => cell.trim());
+    const index = header.indexOf(spec.treasury);
+    if (index < 0) { continue; }
+    const newest = splitCsvLine(lines[1]);
+    const older = splitCsvLine(lines[2]);
+    const price = pickNumber(newest[index]);
+    const previous = pickNumber(older[index]);
+    if (!isNumber(price) || price <= 0) { continue; }
+    const digits = spec.digits;
+    const roundedPrice = round(price, digits);
+    const row = {
+      name: spec.name,
+      code: spec.code,
+      group: spec.group,
+      digits: digits,
+      price: roundedPrice,
+      open: null,
+      high: null,
+      low: null,
+      previousClose: isNumber(previous) ? round(previous, digits) : null,
+      change: isNumber(previous) ? round(roundedPrice - previous, digits) : null,
+      changePct: isNumber(previous) && previous !== 0
+        ? round(((roundedPrice - previous) / previous) * 100, 3)
+        : null,
+      volume: 0,
+      time: treasuryTime(newest[0]),
+    };
+    if (spec.flag) { row.flag = spec.flag; }
+    return row;
+  }
+  return null;
+}
+
 // 한국시간 기준 'YYYYMMDD' (offsetDays 만큼 더하거나 뺀 날)
 function kstDay(offsetDays) {
   const date = new Date(Date.now() + 9 * 3600 * 1000 + offsetDays * 86400000);
@@ -310,16 +473,23 @@ async function fetchNaverIndex(spec) {
   return row;
 }
 
-// 종목별로 받아 올 곳을 고릅니다. (네이버 지수 / 야후)
-function fetchRow(spec) {
-  return spec.naver ? fetchNaverIndex(spec) : fetchQuote(spec);
+// 종목별로 받아 올 곳을 고릅니다. (CNBC 국채 금리 / 네이버 지수 / 야후 / 재무부)
+function fetchRow(spec, cnbc) {
+  if (spec.cnbc && cnbc[spec.cnbc]) {
+    const quote = parseCnbcQuote(spec, cnbc[spec.cnbc]);
+    if (quote) { return Promise.resolve(quote); }
+  }
+  if (spec.naver) { return fetchNaverIndex(spec); }
+  if (spec.symbol) { return fetchQuote(spec); }
+  if (spec.treasury) { return fetchTreasuryYield(spec); }
+  return Promise.resolve(null);
 }
 
 function buildPayload(rows) {
   const now = kstParts();
   return {
     updated: now.ymd + " " + now.hm + " KST",
-    source: "Yahoo Finance (investing.com 시장 개요와 같은 종목)",
+    source: "Yahoo Finance · 국채 금리는 CNBC(Tradeweb) 실시간 (investing.com 시장 개요와 같은 종목)",
     groups: GROUPS,
     rows: rows,
   };
@@ -327,7 +497,9 @@ function buildPayload(rows) {
 
 module.exports = async function handler(request, response) {
   try {
-    const quotes = await Promise.all(ROWS.map((spec) => fetchRow(spec)));
+    // 국채 금리는 CNBC 에서 한 번에 받아 옵니다. (실패하면 종목별로 야후·재무부로 넘어감)
+    const cnbc = await fetchCnbcQuotes(ROWS.filter((spec) => spec.cnbc).map((spec) => spec.cnbc));
+    const quotes = await Promise.all(ROWS.map((spec) => fetchRow(spec, cnbc)));
     const rows = [];
     for (let index = 0; index < ROWS.length; index += 1) {
       const spec = ROWS[index];
@@ -348,8 +520,8 @@ module.exports = async function handler(request, response) {
     const payload = buildPayload(rows);
     lastGood = payload;
     response.setHeader("Content-Type", "application/json; charset=utf-8");
-    // 60초는 CDN 이 그대로 주고, 그 뒤 10분은 옛 값을 먼저 보여 주며 새로 받습니다.
-    response.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=600");
+    // 30초는 CDN 이 그대로 주고, 그 뒤 5분은 옛 값을 먼저 보여 주며 새로 받습니다.
+    response.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=300");
     response.status(200).send(JSON.stringify(payload));
   } catch (error) {
     response.setHeader("Content-Type", "application/json; charset=utf-8");

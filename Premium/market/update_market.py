@@ -5,14 +5,21 @@
   야후파이낸스 차트 API(https://query1.finance.yahoo.com/v8/finance/chart/...)로 받아
   종가·시가·고가·저가·변동·변동%·거래량·기준시각을 뽑습니다.
   (investing.com 본문은 Cloudflare 로 막혀 403 이 오지만, 두 사이트가 쓰는 시세 원본은 같습니다.)
+- 미국 국채 금리(10년·5년·6개월·3개월)는 CNBC 시세(Tradeweb)를 씁니다.
+  investing.com 도 같은 Tradeweb·ICAP 호가라 값과 갱신 시각이 거의 같습니다.
+  (야후 ^IRX 는 할인율 기준이라 3개월이 0.1%p 낮게 나오고, ^TNX·^FVX 는 시각이 한 시간쯤 늦습니다)
+  CNBC 가 막히면 야후로, 6개월은 야후에 종목이 없어 미국 재무부 일별 금리로 대신합니다.
 - 코스피·코스닥만 네이버 금융 지수 시세를 씁니다. 야후(^KS11·^KQ11)는 하루치
   일봉이 통째로 비는 일이 있어 전일 종가를 잘못 잡고 변동률이 두 배가 됩니다.
 - 국기 이미지는 flagcdn.com 주소를 넣어 두고, 그림은 index.html 에서 불러옵니다.
 - 결과를 Premium/market/market-data.js(window.HANS_MARKET)와 market-data.json 으로 저장합니다.
 - GitHub Actions(.github/workflows/update-market.yml)에서 매시간(05분) 실행합니다.
   (같은 시각에 도는 다른 갱신 작업과 커밋이 겹치지 않도록 분을 나눠 둡니다)
+  페이지는 이 파일을 먼저 그리고, 방문할 때마다 /api/market 에서 실시간 값을 다시 받습니다.
 """
+import csv
 import datetime
+import io
 import json
 import pathlib
 import time
@@ -27,6 +34,17 @@ OUT_JSON = HERE / "market-data.json"
 CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/%s"
 NAVER_INDEX_URL = "https://api.stock.naver.com/chart/domestic/index/%s/day"
 NAVER_LIVE_URL = "https://polling.finance.naver.com/api/realtime/domestic/index/%s"
+# CNBC 시세(미국 국채 금리). symbols=A|B|C 로 여러 종목을 한 번에 받습니다.
+CNBC_URL = (
+    "https://quote.cnbc.com/quote-html-webservice/quote.htm"
+    "?requestMethod=quick&noform=1&partnerId=2&fund=1&exthrs=1&output=json&symbols=%s"
+)
+# 미국 재무부 일별 국채금리 CSV (6개월 금리의 예비값)
+TREASURY_CSV_URL = (
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+    "daily-treasury-rates.csv/%d/all?type=daily_treasury_yield_curve"
+    "&field_tdr_date_value=%d&page&_format=csv"
+)
 
 HEADERS = {
     "User-Agent": (
@@ -41,10 +59,12 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 
 # investing.com 시장 개요와 같은 순서·이름입니다. (symbol 은 야후 기준)
 # flag 는 flagcdn.com 국기 코드, icon 은 국기 대신 쓰는 코인 아이콘입니다.
+# cnbc 가 있는 종목(미국 국채 금리)은 CNBC 실시간 시세를 먼저 쓰고, 실패하면 야후로 넘어갑니다.
 ROWS = [
-    {"name": "미국 10년 국채 금리", "code": "US10Y", "symbol": "^TNX", "flag": "us", "digits": 3, "group": "global"},
-    {"name": "미국 5년 국채 금리", "code": "US5Y", "symbol": "^FVX", "flag": "us", "digits": 3, "group": "global"},
-    {"name": "미국 3개월 금리", "code": "US3M", "symbol": "^IRX", "flag": "us", "digits": 3, "group": "global"},
+    {"name": "미국 10년 국채 금리", "code": "US10Y", "symbol": "^TNX", "cnbc": "US10Y", "flag": "us", "digits": 3, "group": "global"},
+    {"name": "미국 5년 국채 금리", "code": "US5Y", "symbol": "^FVX", "cnbc": "US5Y", "flag": "us", "digits": 3, "group": "global"},
+    {"name": "미국 6개월 국채 금리", "code": "US6M", "cnbc": "US6M", "treasury": "6 Mo", "flag": "us", "digits": 3, "group": "global"},
+    {"name": "미국 3개월 금리", "code": "US3M", "symbol": "^IRX", "cnbc": "US3M", "flag": "us", "digits": 3, "group": "global"},
     {"name": "미국 달러 지수", "code": "DXY", "symbol": "DX-Y.NYB", "flag": "us", "digits": 3, "group": "global"},
     {"name": "WTI 원유", "code": "WTI", "symbol": "CL=F", "flag": "us", "digits": 2, "group": "global"},
     {"name": "US Tech 100", "code": "USTECH", "symbol": "^NDX", "flag": "us", "digits": 2, "group": "global"},
@@ -83,6 +103,21 @@ def http_json(url, params=None, tries=4, timeout=25):
             response.raise_for_status()
             return response.json()
         except (requests.RequestException, ValueError):
+            time.sleep(0.8 * (attempt + 1))
+    return None
+
+
+def http_text(url, params=None, tries=3, timeout=30):
+    """CSV·텍스트 응답을 읽어 옵니다."""
+    for attempt in range(tries):
+        try:
+            response = requests.get(url, params=params, headers=HEADERS, timeout=timeout)
+            if response.status_code in (429, 500, 502, 503, 504):
+                time.sleep(1.0 * (attempt + 1))
+                continue
+            response.raise_for_status()
+            return response.text
+        except requests.RequestException:
             time.sleep(0.8 * (attempt + 1))
     return None
 
@@ -182,6 +217,97 @@ def fetch_quote(symbol):
         "volume": int(volume) if isinstance(volume, (int, float)) and not isinstance(volume, bool) else 0,
         "stamp": meta.get("regularMarketTime"),
     }
+
+
+def fetch_cnbc_quotes(symbols):
+    """CNBC 실시간 시세(Tradeweb) 여러 종목을 한 번에 받습니다. {symbol: 원본} 을 돌려줍니다.
+
+    investing.com 의 '미국 10년·5년·6개월·3개월' 은 Tradeweb(ICAP) 호가이고 CNBC 도 같은
+    호가를 줍니다. 갱신 시각(last_time)이 분 단위로 찍혀 야후보다 최신입니다.
+    """
+    if not symbols:
+        return {}
+    url = CNBC_URL % "%7C".join(url_quote(symbol, safe="") for symbol in symbols)
+    payload = http_json(url)
+    rows = ((payload or {}).get("QuickQuoteResult") or {}).get("QuickQuote") or []
+    result = {}
+    for item in rows:
+        if isinstance(item, dict) and item.get("symbol"):
+            result[item["symbol"]] = item
+    return result
+
+
+def cnbc_quote(item):
+    """CNBC 시세 한 종목을 fetch_quote 와 같은 모양으로 정리합니다.
+
+    금리는 '%' 없이 문자열로 옵니다(예: '4.518'). 갱신 시각은 last_time_msec(유닉스 ms)을 씁니다.
+    """
+    price = pick_number(item.get("last"))
+    if not price or price <= 0:
+        return None
+    previous = pick_number(item.get("previous_day_closing"))
+    if previous is None:
+        change = pick_number(item.get("change"))
+        if change is not None:
+            previous = price - change
+    stamp = None
+    msec = pick_number(item.get("last_time_msec"))
+    if msec and msec > 0:
+        stamp = msec / 1000.0
+    return {
+        "price": float(price),
+        "open": pick_number(item.get("open")),
+        "high": pick_number(item.get("high")),
+        "low": pick_number(item.get("low")),
+        "previousClose": float(previous) if previous else None,
+        "volume": 0,
+        "stamp": stamp,
+    }
+
+
+def treasury_day(text):
+    """'12/03/2026' → '20261203' (build_row 의 day_label 이 '12/03' 로 바꿉니다)"""
+    try:
+        month, day, year = [part.strip() for part in str(text).split("/")]
+        return "%04d%02d%02d" % (int(year), int(month), int(day))
+    except (ValueError, TypeError):
+        return ""
+
+
+def fetch_treasury_yield(spec):
+    """미국 재무부 일별 국채금리 CSV 에서 한 만기(예: '6 Mo')를 읽습니다.
+
+    6개월 금리는 야후에 종목이 없습니다. CNBC 가 막힐 때 쓰는 예비값입니다.
+    (하루 한 번 갱신이지만 값은 공식 확정치입니다)
+    """
+    today = datetime.datetime.now(KST)
+    for back in range(2):
+        year = today.year - back
+        payload = http_text(TREASURY_CSV_URL % (year, year))
+        if not payload:
+            continue
+        rows = [row for row in csv.reader(io.StringIO(payload)) if row]
+        if len(rows) < 3:
+            continue
+        header = [cell.strip() for cell in rows[0]]
+        if spec["treasury"] not in header:
+            continue
+        index = header.index(spec["treasury"])
+        price = pick_number(rows[1][index]) if len(rows[1]) > index else None
+        previous = pick_number(rows[2][index]) if len(rows[2]) > index else None
+        if not price or price <= 0:
+            continue
+        return {
+            "price": float(price),
+            "open": None,
+            "high": None,
+            "low": None,
+            "previousClose": float(previous) if previous else None,
+            "volume": 0,
+            "stamp": treasury_day(rows[1][0]),
+            "day": True,
+        }
+    return None
 
 
 def pick_number(value):
@@ -332,10 +458,20 @@ def load_previous():
 
 def main():
     previous = load_previous()
+    # 국채 금리는 CNBC 에서 한 번에 받아 옵니다. (실패하면 종목별로 야후·재무부로 넘어감)
+    cnbc = fetch_cnbc_quotes([spec["cnbc"] for spec in ROWS if spec.get("cnbc")])
     rows = []
     failed = []
     for spec in ROWS:
-        quote = fetch_naver_index(spec) if spec.get("naver") else fetch_quote(spec["symbol"])
+        quote = None
+        if spec.get("cnbc") and cnbc.get(spec["cnbc"]):
+            quote = cnbc_quote(cnbc[spec["cnbc"]])
+        if not quote and spec.get("naver"):
+            quote = fetch_naver_index(spec)
+        if not quote and spec.get("symbol"):
+            quote = fetch_quote(spec["symbol"])
+        if not quote and spec.get("treasury"):
+            quote = fetch_treasury_yield(spec)
         if quote:
             rows.append(build_row(spec, quote))
             continue
@@ -350,7 +486,7 @@ def main():
 
     payload = {
         "updated": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
-        "source": "Yahoo Finance (investing.com 시장 개요와 같은 종목)",
+        "source": "Yahoo Finance · 국채 금리는 CNBC(Tradeweb) 실시간 (investing.com 시장 개요와 같은 종목)",
         "groups": GROUPS,
         "rows": rows,
     }
