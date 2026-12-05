@@ -6,8 +6,15 @@
  *
  * 응답
  *   200 { ok:true,  expires }  세션 유효
- *   401 { ok:false }           세션 없음/만료/위조
- *   503 { ok:false, configured:false } 환경변수 미설정
+ *   401 { ok:false, mode }     세션 없음/만료/위조
+ *   503 { ok:false, configured:false, mode:"off" } 비밀번호를 확인할 재료가 없음
+ *
+ * mode 는 배포 점검용 표시입니다(비밀 값 아님).
+ *   "hash"   = PREMIUM_PASS_HASH 로 동작 (DB 를 읽지 않음)
+ *   "legacy" = 예전 premium_pass 표에서 읽는 중
+ *   "off"    = 둘 다 없음
+ * → supabase/premium_auth.sql 은 mode 가 "hash" 일 때만 실행하세요.
+ *   "legacy" 인 채로 표를 지우면 로그인이 503 이 됩니다.
  */
 const auth = require("../lib/premium-auth");
 
@@ -24,18 +31,20 @@ module.exports = async function handler(request, response) {
     return;
   }
 
-  if (!(await auth.ready())) {
+  const mode = await auth.mode();
+
+  if (mode === "off") {
     response.statusCode = 503;
-    response.end(JSON.stringify({ ok: false, configured: false, error: "unconfigured" }));
+    response.end(JSON.stringify({ ok: false, configured: false, mode: "off", error: "unconfigured" }));
     return;
   }
 
   if (!(await auth.verifySession(auth.tokenFromRequest(request)))) {
     response.statusCode = 401;
-    response.end(JSON.stringify({ ok: false }));
+    response.end(JSON.stringify({ ok: false, mode: mode }));
     return;
   }
 
   response.statusCode = 200;
-  response.end(JSON.stringify({ ok: true }));
+  response.end(JSON.stringify({ ok: true, mode: mode }));
 };

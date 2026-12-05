@@ -45,10 +45,31 @@
    넣는 순간부터 해시만 쓰고 표는 다시 읽지 않습니다. 세션 지문이 바뀌므로 회원들은
    **한 번만** 다시 로그인하면 됩니다(비밀번호는 그대로).
 
-3. **SQL — 환경변수를 넣은 뒤에 실행하세요**
-   Supabase → SQL Editor 에서 `supabase/premium_auth.sql` 실행.
-   (평문 컬럼 삭제 + RLS + 익명 권한 회수 → 이때부터 표에 남은 평문이 사라집니다)
-   ⚠️ 환경변수 없이 SQL 을 먼저 돌리면 서버가 비밀번호를 읽을 곳이 없어 로그인이 `503` 이 됩니다.
+3. **SQL — `mode` 가 `hash` 로 바뀐 것을 확인한 뒤에 실행하세요**
+
+   ```powershell
+   curl.exe -s https://hansjang.com/api/premium-session
+   ```
+   - `{"ok":false,"mode":"hash"}` → **진행해도 됩니다** (서버가 표를 읽지 않습니다)
+   - `{"ok":false,"mode":"legacy"}` → 아직 환경변수가 안 들어갔습니다. **2번으로 돌아가세요.**
+     이 상태로 SQL 을 돌리면 서버가 비밀번호를 읽을 곳이 없어 로그인이 `503` 이 됩니다.
+   - `{"ok":false,"mode":"off"}` → 둘 다 없음. 로그인 불가 상태이니 2번부터 하세요.
+
+   실행 방법 (브라우저만 있으면 됩니다):
+   1. https://supabase.com/dashboard/project/vlvblacfffkalojefjwp/sql/new 열기
+      (좌측 메뉴 **SQL Editor** → **New query**)
+   2. `supabase/premium_auth.sql` 파일 내용을 **전체 복사**해서 붙여넣기
+   3. **Run** (Ctrl+Enter). `begin; … commit;` 이라 중간에 실패하면 아무것도 바뀌지 않습니다.
+   4. 결과 확인 — 마지막 `select … from pg_policies where tablename='premium_pass'` 가
+      **0행**이면 정책이 하나도 없다는 뜻(= 익명 접근 전면 차단). "Success. No rows returned" 도 정상입니다.
+   5. 이제 다시 `curl.exe -s https://hansjang.com/api/premium-session` → 여전히 `mode`:`hash` 이고,
+      로그인 화면에서 지금 비밀번호로 들어가지는지 확인.
+
+   표를 완전히 지우고 싶으면 SQL 안의 `drop table` 두 줄 주석을 풀고 실행하세요(지금 코드는 이 표를 쓰지 않습니다).
+
+   ⚠️ 로그인이 `503` 이 되어버렸다면 되돌리기: 표를 되살리는 대신 **환경변수를 넣고 Redeploy** 하면 즉시 복구됩니다
+   (`PREMIUM_PASS_HASH` 만 있으면 표는 필요 없습니다). 표 자체를 되돌려야 하면 SQL 을 실행하기 전에
+   `create table`/`insert` 문을 따로 백업해 두세요.
 
 4. **실제로 확인**
    - `https://hansjang.com/Premium/` → 지금 쓰는 비밀번호 입력 → 메뉴가 보이면 성공
@@ -70,7 +91,9 @@
   - 맞으면 `200 { ok: true }` + `Set-Cookie: hp_session=...; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`
   - 틀리면 `401` · 너무 많이 틀리면 `429` (+`Retry-After`)
   - 비밀번호를 확인할 수단이 아예 없으면(설정도 없고 표도 못 읽으면) `503`
-- `GET /api/premium-session` → `200 { ok: true }` 또는 `401`
+- `GET /api/premium-session` → `200 { ok: true, mode }` 또는 `401 { ok:false, mode }`.
+  `mode` 는 `"hash"`(환경변수 사용) · `"legacy"`(예전 표를 읽는 중) · `"off"`(아무것도 없음) 중 하나로,
+  **SQL 실행 시점을 판단하는 신호**입니다(비밀 값이 아닙니다).
 - 쿠키 값은 `<만료시각>.<비번지문>.<HMAC-SHA256>` 이고, 지문은 지금 비밀번호(정확히는 해시)의
   `sha256` 앞 8자리입니다. **비밀번호를 바꾸면 지문이 달라져 기존 세션이 자동으로 모두 만료됩니다.**
 - 대입 방어: scrypt(N=16384, r=8, p=1) + 실패 350ms 지연 + 같은 IP 10분에 8회 실패 시 잠금

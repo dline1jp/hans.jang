@@ -10,6 +10,10 @@
 --      PREMIUM_PASS_HASH · PREMIUM_SESSION_SECRET 등록 + Redeploy
 --      ⚠️ 이 단계를 건너뛰고 이 SQL 을 먼저 실행하면 서버가 비밀번호를 읽을 곳이 없어
 --         로그인이 503 이 됩니다. (표를 지우기 전에 환경변수를 꼭 넣으세요)
+--      1-확인) curl.exe -s https://hansjang.com/api/premium-session
+--              → {"ok":false,"mode":"hash"} 이면 이 파일을 실행해도 안전합니다.
+--              → "legacy" 면 아직 환경변수가 없는 것 → 1) 로 돌아가세요.
+--              ("off" 는 둘 다 없음 → 로그인 불가)
 --   2) 이 파일을 Supabase 대시보드 → SQL Editor 에서 실행
 --   3) 확인:  GET https://<프로젝트>.supabase.co/rest/v1/premium_pass?select=*
 --            → [] 또는 403 (예전에는 평문 비밀번호가 그대로 보였습니다)
