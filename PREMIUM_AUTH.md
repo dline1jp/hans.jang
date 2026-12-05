@@ -40,8 +40,19 @@
    ```
    비밀번호를 물으면 **지금 쓰는 값을 그대로** 입력합니다(바꾸는 절차가 아닙니다).
    → `PREMIUM_PASS_HASH=scrypt$...` 와 `PREMIUM_SESSION_SECRET=...` 이 나옵니다.
-   Vercel → Settings → Environment Variables 에 두 개를 넣고 Production · Preview · Development 를
-   모두 체크한 뒤 Redeploy. (선택: `PREMIUM_SESSION_DAYS=30`)
+   (비대화식으로 하려면 `$env:PREMIUM_PASS_NEW='4213'; python make_premium_env.py`)
+
+   **Vercel 새 UI 기준 경로** (2025년 이후 화면):
+   `Project → Settings → Environments → (Production/Preview/Development) → Environment Variables → Add Environment Variable`
+   - 예전 `Settings → Environment Variables` 메뉴는 **없어졌습니다.** 사이드바의 **Environments** 안에 있습니다.
+   - Type 은 `Config` 를 고르세요. `Secret` 은 저장 후 값을 다시 볼 수 없어 점검이 어려워집니다(동작은 같습니다).
+   - Key/Value 칸에 하나씩 넣으세요. `Import .env` 전체 붙여넣기는 쓰지 마세요 —
+     scrypt 해시의 `$` 를 변수 참조로 해석할 수 있습니다.
+   - `PREMIUM_PASS_HASH`, `PREMIUM_SESSION_SECRET` (+ 선택 `PREMIUM_SESSION_DAYS=30`) 을
+     Production·Preview·Development 모두 체크하고 **Save**.
+   - ⚠️ **환경변수는 새 배포부터 적용됩니다.** 반드시 **Deployments → 최신 → ⋯ → Redeploy**
+     (또는 빈 커밋 push) 후에 확인하세요. 그러지 않으면 계속 503 입니다.
+
    넣는 순간부터 해시만 쓰고 표는 다시 읽지 않습니다. 세션 지문이 바뀌므로 회원들은
    **한 번만** 다시 로그인하면 됩니다(비밀번호는 그대로).
 
