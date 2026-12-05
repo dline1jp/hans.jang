@@ -3,11 +3,15 @@
 -- 지금부터 비밀번호 확인은 Vercel 함수(api/premium-login.js)가
 -- Vercel 환경변수(PREMIUM_PASS_HASH)로만 합니다. DB 에는 비밀번호도 해시도 두지 않습니다.
 --
--- 실행 순서 (순서를 지켜야 잠기지 않습니다)
---   1) python make_premium_env.py  → Vercel 환경변수 등록
---   2) git push (자동 배포) → hansjang.com/Premium 에서 새 비밀번호로 로그인 확인
---   3) 이 파일을 Supabase 대시보드 → SQL Editor 에서 실행
---   4) 확인:  GET https://<프로젝트>.supabase.co/rest/v1/premium_pass?select=*
+-- 실행 순서
+--   0) git push (배포) — 이것만으로도 회원들은 지금 비밀번호 그대로 쓸 수 있습니다.
+--      환경변수가 없으면 서버가 이 표를 **읽어서 대조만** 합니다(브라우저로는 나가지 않습니다).
+--   1) python make_premium_env.py → Vercel 환경변수
+--      PREMIUM_PASS_HASH · PREMIUM_SESSION_SECRET 등록 + Redeploy
+--      ⚠️ 이 단계를 건너뛰고 이 SQL 을 먼저 실행하면 서버가 비밀번호를 읽을 곳이 없어
+--         로그인이 503 이 됩니다. (표를 지우기 전에 환경변수를 꼭 넣으세요)
+--   2) 이 파일을 Supabase 대시보드 → SQL Editor 에서 실행
+--   3) 확인:  GET https://<프로젝트>.supabase.co/rest/v1/premium_pass?select=*
 --            → [] 또는 403 (예전에는 평문 비밀번호가 그대로 보였습니다)
 --
 -- 되돌리기: 잠금을 풀려면 alter table ... disable row level security (권장하지 않습니다)

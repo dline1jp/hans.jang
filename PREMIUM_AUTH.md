@@ -6,7 +6,7 @@
 
 | 항목 | 예전 | 지금 |
 | --- | --- | --- |
-| 비밀번호가 있는 곳 | Supabase `premium_pass` 표(평문, 익명 키로 누구나 SELECT) | Vercel 환경변수 `PREMIUM_PASS_HASH`(scrypt 해시) |
+| 비밀번호가 있는 곳 | Supabase `premium_pass` 표(평문, 익명 키로 누구나 SELECT) | Vercel 환경변수 `PREMIUM_PASS_HASH`(scrypt 해시). 아직 넣지 않았으면 **서버가** 예전 표를 읽어 대조합니다(브라우저로는 안 나감) |
 | 확인하는 쪽 | 브라우저 (`Premium/gate.js` 가 표를 읽어 비교) | 서버 (`api/premium-login.js`) |
 | 로그인 유지 | `localStorage["hans-premium"]` 에 평문 저장 | `hp_session` 쿠키 (HttpOnly · Secure · SameSite=Lax · 30일) |
 | 기사 번역 API | `?pass=<평문>` 쿼리로 전달 | 쿠키 검증 (`api/article.js`) |
@@ -26,36 +26,36 @@
 | `make_premium_env.py` | 넣을 환경변수 두 줄을 만들어 줍니다 |
 | `supabase/premium_auth.sql` | Supabase 에 남은 평문 비밀번호를 지우고 표를 잠급니다 |
 
-## 배포 순서 (이 순서를 지켜야 사이트가 안 잠깁니다)
+## 배포 순서
 
-1. **환경변수 만들기** (내 컴퓨터에서)
+**비밀번호를 바꾸지 않아도 됩니다.** 회원들이 지금 쓰는 값 그대로 동작합니다.
+
+1. **배포** — `git push` 만 하면 끝입니다.
+   환경변수가 아직 없으면 서버가 예전 표(`premium_pass`)에서 비밀번호를 읽어 **서버 안에서만**
+   대조합니다. 브라우저로 내려가는 값은 없습니다(예전에 그 표를 브라우저에서 읽던 코드는 삭제).
+
+2. **환경변수 넣기 (권장 · 나중에 해도 됩니다)**
    ```
    python make_premium_env.py
    ```
+   비밀번호를 물으면 **지금 쓰는 값을 그대로** 입력합니다(바꾸는 절차가 아닙니다).
    → `PREMIUM_PASS_HASH=scrypt$...` 와 `PREMIUM_SESSION_SECRET=...` 이 나옵니다.
-   같은 내용이 `.premium-env.local` 에도 적힙니다(깃에는 올라가지 않습니다).
+   Vercel → Settings → Environment Variables 에 두 개를 넣고 Production · Preview · Development 를
+   모두 체크한 뒤 Redeploy. (선택: `PREMIUM_SESSION_DAYS=30`)
+   넣는 순간부터 해시만 쓰고 표는 다시 읽지 않습니다. 세션 지문이 바뀌므로 회원들은
+   **한 번만** 다시 로그인하면 됩니다(비밀번호는 그대로).
 
-2. **Vercel 에 넣기**
-   Vercel → 프로젝트 → Settings → Environment Variables 에 두 개를 추가하고
-   Production · Preview · Development 를 모두 체크합니다.
-   (선택: `PREMIUM_SESSION_DAYS=30` 으로 로그인 유지 기간 변경)
-
-3. **배포**
-   Deployments → Redeploy 또는 `git push`.
-
-   > 환경변수를 넣기 전에 배포하면 로그인이 `503`(아직 설정되지 않았습니다)으로 막힙니다.
-   > 일부러 막아 둔 것입니다(fail-closed). 환경변수를 넣고 Redeploy 하면 바로 풀립니다.
+3. **SQL — 환경변수를 넣은 뒤에 실행하세요**
+   Supabase → SQL Editor 에서 `supabase/premium_auth.sql` 실행.
+   (평문 컬럼 삭제 + RLS + 익명 권한 회수 → 이때부터 표에 남은 평문이 사라집니다)
+   ⚠️ 환경변수 없이 SQL 을 먼저 돌리면 서버가 비밀번호를 읽을 곳이 없어 로그인이 `503` 이 됩니다.
 
 4. **실제로 확인**
-   - `https://hansjang.com/Premium/` → 새 비밀번호 입력 → 메뉴가 보이면 성공
+   - `https://hansjang.com/Premium/` → 지금 쓰는 비밀번호 입력 → 메뉴가 보이면 성공
    - `https://hansjang.com/Premium/hansjang/index.html` → 로그인 상태면 바로 열림
    - 시크릿 창(쿠키 없음)에서 같은 주소 → 비밀번호 화면으로 되돌아가면 성공
 
-5. **Supabase 잠그기**
-   Supabase → SQL Editor 에서 `supabase/premium_auth.sql` 실행.
-   (평문 컬럼 삭제 + RLS 켜기 + 익명 권한 회수)
-
-6. **확인**
+5. **표가 잠겼는지 확인**
    ```
    curl "https://<프로젝트>.supabase.co/rest/v1/premium_pass?select=*" \
         -H "apikey: sb_publishable_C4BZUGCN_QyMZkVe3PIysQ_ZkqosPCL"
@@ -64,21 +64,27 @@
 
 ## 동작 방식
 
+- 비밀번호 대조 순서: ① `PREMIUM_PASS_HASH`(scrypt) → ② 없으면 `premium_pass` 표를 **서버가** 읽어 대조.
+  어느 쪽도 브라우저로 나가지 않습니다. 표를 읽는 값은 함수 메모리에 60초 캐시합니다.
 - `POST /api/premium-login` `{ "pass": "..." }`
   - 맞으면 `200 { ok: true }` + `Set-Cookie: hp_session=...; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`
   - 틀리면 `401` · 너무 많이 틀리면 `429` (+`Retry-After`)
+  - 비밀번호를 확인할 수단이 아예 없으면(설정도 없고 표도 못 읽으면) `503`
 - `GET /api/premium-session` → `200 { ok: true }` 또는 `401`
-- 쿠키 값은 `<만료시각>.<비번지문>.<HMAC-SHA256>` 이고, 지문은 `sha256(PREMIUM_PASS_HASH)` 앞 8자리입니다.
-  **비밀번호를 바꾸면 지문이 달라져 기존 세션이 자동으로 모두 만료됩니다.**
+- 쿠키 값은 `<만료시각>.<비번지문>.<HMAC-SHA256>` 이고, 지문은 지금 비밀번호(정확히는 해시)의
+  `sha256` 앞 8자리입니다. **비밀번호를 바꾸면 지문이 달라져 기존 세션이 자동으로 모두 만료됩니다.**
 - 대입 방어: scrypt(N=16384, r=8, p=1) + 실패 350ms 지연 + 같은 IP 10분에 8회 실패 시 잠금
-  (함수 인스턴스 메모리 기준이라 완벽하진 않습니다. 비밀번호를 12자리 이상 무작위로 두는 것이 함께 필요합니다.)
+  (함수 인스턴스 메모리 기준이라 완벽하진 않습니다. 비밀번호가 짧으면 그만큼 약합니다.)
 
 ## 비밀번호 바꾸는 법
 
 ```
 python make_premium_env.py      # 새 비밀번호 입력
 ```
-→ Vercel 환경변수 `PREMIUM_PASS_HASH` 값만 새 것으로 바꾸고 Redeploy. DB 는 건드릴 것이 없습니다.
+→ Vercel 환경변수 `PREMIUM_PASS_HASH` 값만 새 것으로 바꾸고 Redeploy.
+→ DB 는 건드릴 것이 없고, 기존 세션은 자동으로 끊깁니다(회원은 새 비밀번호로 다시 로그인).
+   (아직 환경변수를 넣지 않은 상태라면 `premium_pass` 표의 값을 바꾸면 됩니다 — 단, 그 순간
+    60초 캐시 뒤에 반영됩니다)
 
 ## 남은 위험 (알고 있어야 할 것)
 
@@ -86,4 +92,9 @@ python make_premium_env.py      # 새 비밀번호 입력
    주소를 아는 사람이 받아 갈 수 있습니다(브라우저 화면만 가려질 뿐). 이번 작업으로 안전해진 것은
    **비밀번호**입니다. 내용까지 감추려면 다음 단계가 필요합니다:
    비공개 Storage 버킷으로 HTML 을 옮기고 `api/premium.js` 가 쿠키를 확인한 뒤 내용을 내려 주는 방식.
-2. 예전 4자리 PIN 은 로그·응답에 노출된 적이 있으므로 **이미 폐기된 것으로 보고** 새 비밀번호를 쓰세요.
+2. **지금 쓰는 짧은 비밀번호는 이미 새어 나간 값입니다.** 표가 익명 키로 열려 있던 동안 누구나
+   읽을 수 있었으므로, 그 값을 계속 쓰는 동안은 사실상 "공개된 비밀번호"입니다.
+   이번 변경은 앞으로 새지 않게 막는 것이고, 이미 나간 값은 교체해야만 되돌아옵니다.
+   회원 공지와 함께 교체할 시점을 정해 두는 것이 좋습니다.
+3. 환경변수를 넣지 않고 SQL 로 표를 지우면 로그인이 `503` 이 됩니다. 순서를 지키세요.
+

@@ -39,7 +39,7 @@ const TRANSLATE_HEADERS = {
   Accept: "application/json,text/plain,*/*",
 };
 
-// 비밀번호 확인용 (gate.js 와 같은 Supabase 표·키)
+// 비밀번호 확인 (예전 Supabase 표·키, gate.js 와 같은 곳)
 // 프리미엄 세션 확인은 서버(Vercel 함수)에서만 합니다. (lib/premium-auth.js)
 const premiumAuth = require("../lib/premium-auth");
 
@@ -529,7 +529,7 @@ module.exports = async function handler(request, response) {
 
   // 프리미엄 세션 확인 — HttpOnly 쿠키는 서버에서만 읽을 수 있습니다.
   // (비밀번호는 이제 주소로도 헤더로도 오가지 않습니다)
-  if (!premiumAuth.verifySession(premiumAuth.tokenFromRequest(request))) {
+  if (!(await premiumAuth.verifySession(premiumAuth.tokenFromRequest(request)))) {
     response.setHeader("Cache-Control", "no-store");
     response.status(403).send(JSON.stringify({ error: "프리미엄 전용입니다." }));
     return;

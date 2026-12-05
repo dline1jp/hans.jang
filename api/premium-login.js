@@ -59,8 +59,8 @@ module.exports = async function handler(request, response) {
     return;
   }
 
-  if (!auth.configured()) {
-    console.log("[premium-login] 환경변수 없음: PREMIUM_PASS_HASH / PREMIUM_SESSION_SECRET");
+  if (!(await auth.ready())) {
+    console.log("[premium-login] 비밀번호를 확인할 수단 없음: PREMIUM_PASS_HASH 또는 premium_pass 표");
     response.statusCode = 503;
     response.end(JSON.stringify({ ok: false, configured: false, error: "unconfigured" }));
     return;
@@ -82,7 +82,15 @@ module.exports = async function handler(request, response) {
     return;
   }
 
-  if (!auth.verifyPassword(pass)) {
+  const verdict = await auth.verifyPass(pass);
+  if (verdict === "unavailable") {
+    console.log("[premium-login] 비밀번호를 읽지 못했습니다(설정/DB)");
+    response.statusCode = 503;
+    response.end(JSON.stringify({ ok: false, configured: false, error: "unconfigured" }));
+    return;
+  }
+
+  if (verdict !== "ok") {
     auth.noteFail(ip);
     await sleep(350); // 대입 속도를 늦춥니다
     console.log("[premium-login] 불일치", ip);
@@ -91,8 +99,14 @@ module.exports = async function handler(request, response) {
     return;
   }
 
+  const session = await auth.createSession();
+  if (!session) {
+    response.statusCode = 503;
+    response.end(JSON.stringify({ ok: false, configured: false, error: "unconfigured" }));
+    return;
+  }
+
   auth.clearFails(ip);
-  const session = auth.createSession();
   response.setHeader("Set-Cookie", auth.cookieHeader(session.token));
   response.statusCode = 200;
   response.end(JSON.stringify({ ok: true, expires: session.expiresAt }));

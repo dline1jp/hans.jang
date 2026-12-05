@@ -24,13 +24,13 @@ module.exports = async function handler(request, response) {
     return;
   }
 
-  if (!auth.configured()) {
+  if (!(await auth.ready())) {
     response.statusCode = 503;
     response.end(JSON.stringify({ ok: false, configured: false, error: "unconfigured" }));
     return;
   }
 
-  if (!auth.verifySession(auth.tokenFromRequest(request))) {
+  if (!(await auth.verifySession(auth.tokenFromRequest(request)))) {
     response.statusCode = 401;
     response.end(JSON.stringify({ ok: false }));
     return;
